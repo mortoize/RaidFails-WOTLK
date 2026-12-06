@@ -1,0 +1,570 @@
+{
+  "description": "Local-only inputs excluded from Git; hashes identify existing fixtures, not download permissions. Existing research scripts and provenance documents describe origins.",
+  "files": [
+    {
+      "path": "Development/Research_Attribution_2026_11_12/26-11-01--00-42--Xions--Onyxia.7z",
+      "bytes": 3575286,
+      "sha256": "b26d399f585e7567e0a865c05449a73a4b6fe1c6347ba2457679779257d1da49"
+    },
+    {
+      "path": "Development/Research_Attribution_2026_11_12/26-11-05--22-13--Karkaros--Onyxia.7z",
+      "bytes": 3890991,
+      "sha256": "61a2638bcfa491bdcd254f0a546dc34580c835f556433a4f5afc9d517f1fa780"
+    },
+    {
+      "path": "Development/Research_Attribution_2026_11_12/26-11-05--22-34--Obscurus--Onyxia.7z",
+      "bytes": 3441140,
+      "sha256": "529d207368d115e8ed2cd2331c90e1ecf981611c8892e8e147ce8d6e775f6312"
+    },
+    {
+      "path": "Development/Research_Attribution_2026_11_12/26-11-08--20-00--Murghoul--Lordaeron.7z",
+      "bytes": 4647866,
+      "sha256": "3e94abaf3d26686044cbb3971407a1159697a017399aa425084619fe8a498288"
+    },
+    {
+      "path": "Development/Research_Counterexamples_2026_11_12/26-10-26--21-29--Impact--Onyxia.7z",
+      "bytes": 3152950,
+      "sha256": "b2b8d31136902df3c7b4adf2ff8a568a29c7309405c59fee6d294193f5514559"
+    },
+    {
+      "path": "Development/Research_Counterexamples_2026_11_12/26-10-31--20-45--Klopodav--Onyxia.7z",
+      "bytes": 3266824,
+      "sha256": "a934479787a05a0a44165a86c01ccc89af0c0c415cc0f40f7b332977b23f2c66"
+    },
+    {
+      "path": "Development/Research_ICC_ClientData_2026_11_12/locale-enus__Spell.dbc",
+      "bytes": 35452130,
+      "sha256": "4291c955801a600dfe07d8e2ad505717dc6f563a1779d5f430eaad7656bbef09"
+    },
+    {
+      "path": "Development/Research_ICC_ClientData_2026_11_12/locale-enus__SpellDuration.dbc",
+      "bytes": 1813,
+      "sha256": "93cbad8f1e85b05303755eb7439effa6de4dc2212e44571a3b7dfc732e0321cd"
+    },
+    {
+      "path": "Development/Research_ICC_ClientData_2026_11_12/patch-enus-2__Spell.dbc",
+      "bytes": 49531245,
+      "sha256": "f787eff381fb2e307c014d4f794e1fffd32e70dc9753b851b5e3526ad247eb07"
+    },
+    {
+      "path": "Development/Research_ICC_ClientData_2026_11_12/patch-enus-2__SpellDifficulty.dbc",
+      "bytes": 10721,
+      "sha256": "68c633920e07f1a56d3d06330629ee7c65eaa9a68f7f7e2f330ba3f13094210b"
+    },
+    {
+      "path": "Development/Research_ICC_ClientData_2026_11_12/patch-enus-2__SpellDuration.dbc",
+      "bytes": 2053,
+      "sha256": "70515f12e43662b704faf77879fba9bedbeb6792a4f9a29a70a56cc2d107bdd7"
+    },
+    {
+      "path": "Development/Research_ICC_ClientData_2026_11_12/patch-enus-3__Spell.dbc",
+      "bytes": 48967121,
+      "sha256": "d5cce1a83550dcfa9eb2f0251dbb11fd24c272534b2b1a9b230924a44d817ab3"
+    },
+    {
+      "path": "Development/Research_ICC_ClientData_2026_11_12/patch-enus-3__SpellDifficulty.dbc",
+      "bytes": 11641,
+      "sha256": "9173f9a8c97e690fb5a7ce1d6730c1449da214752c52a3885f79d58952bb95a4"
+    },
+    {
+      "path": "Development/Research_ICC_ClientData_2026_11_12/patch-enus-3__SpellDuration.dbc",
+      "bytes": 2101,
+      "sha256": "caa2cbec7fa711bba180af10c253ab0d111609ec2bda1c354fef09e54bc279e4"
+    },
+    {
+      "path": "Development/Research_ICC_ClientData_2026_11_12/patch-enus-s__Spell.dbc",
+      "bytes": 67763831,
+      "sha256": "f309f121079f09ce114f669d674f42c825885eb7e020ac07aa56071141a0d87b"
+    },
+    {
+      "path": "Development/Research_ICC_ClientData_2026_11_12/patch-enus__Spell.dbc",
+      "bytes": 46699377,
+      "sha256": "9f0088da35c5ed0b5106cd20e422611489e435b74043e520e02221e0ce1b1af1"
+    },
+    {
+      "path": "Development/Research_ICC_ClientData_2026_11_12/patch-enus__SpellDuration.dbc",
+      "bytes": 2021,
+      "sha256": "b4809a47228b341da4cafe1b37f75c1445015d3a816ee73e47dbf3374b85bc78"
+    },
+    {
+      "path": "Development/Research_ICC_ModeCoverage_2026_11_12/26-10-27--03-47--Terrorick--Icecrown.7z",
+      "bytes": 2188685,
+      "sha256": "d574b4e8ef13766c29bad3869bf1343494f610c950b5aa40cd34e3b80dd611c1"
+    },
+    {
+      "path": "Development/Research_ICC_ModeCoverage_2026_11_12/26-10-30--19-00--Pocetret--Icecrown.7z",
+      "bytes": 4186867,
+      "sha256": "efad379ce4bc4f3c23845e46b5f5d04c343a453159a8cabb3592dd26b6dd47de"
+    },
+    {
+      "path": "Development/Research_ICC_ModeCoverage_2026_11_12/26-10-31--21-10--Housecat--Icecrown.7z",
+      "bytes": 1296033,
+      "sha256": "4f913c91442a43f40eb9b2f1e49c72e0074e2f25add0c1a8720f4d9902db725e"
+    },
+    {
+      "path": "Development/Research_ICC_ModeCoverage_2026_11_12/26-11-02--22-27--Nullreaper--Icecrown.7z",
+      "bytes": 746893,
+      "sha256": "67a18f074160f385207826e4253f991d986ee575e79f0c6a64e048219ed801ca"
+    },
+    {
+      "path": "Development/Research_ICC_ModeCoverage_2026_11_12/26-11-04--04-40--Serenityq--Icecrown.7z",
+      "bytes": 1274806,
+      "sha256": "dd3d613379e6bf5d185213048184f29d8f7054801f4266b988f526f29af5d1c8"
+    },
+    {
+      "path": "Development/Research_ICC_ModeCoverage_2026_11_12/26-11-05--00-00--Minikiller--Icecrown.7z",
+      "bytes": 1313107,
+      "sha256": "d4f6704086ce5a6540620f7e391589acc0637f6793ae92e3427fb1620f32ad10"
+    },
+    {
+      "path": "Development/Research_ICC_ModeCoverage_2026_11_12/26-11-08--12-50--Calemx--Icecrown.7z",
+      "bytes": 1190668,
+      "sha256": "834ee8392dcbad98864de235433df135b2697fb983a0833b5fecc7a28808b786"
+    },
+    {
+      "path": "Development/Research_ICC_ModeCoverage_2026_11_12/26-11-10--19-34--Aadma--Icecrown.7z",
+      "bytes": 3034242,
+      "sha256": "137ff84f44d6f0c05e4336cbc6810fc76d5d8de18a601a330ba7787a8ccaec4a"
+    },
+    {
+      "path": "Development/Research_ICC_ModeCoverage_2026_11_12/26-11-10--20-00--Elhjpala--Icecrown.7z",
+      "bytes": 1893500,
+      "sha256": "1178e2a15924636de50500b4820656313295cdcb56e852cdbd8a8674096f1cf3"
+    },
+    {
+      "path": "Development/Research_ICC_ModeCoverage_2026_11_12/26-11-10--22-00--Cleavefury--Icecrown.7z",
+      "bytes": 1618478,
+      "sha256": "0c9b8b4bbad1050ff39681415fe3ede5dee8ee58baf5240bba07deab0833797a"
+    },
+    {
+      "path": "Development/Research_ICC_ModeCoverage_2026_11_12/26-11-11--19-26--Pocetcement--Icecrown.7z",
+      "bytes": 1889475,
+      "sha256": "48d644613cce6be33939a8cfc1adaa4f7129ee2fb4f8b29022be1e81841ceddb"
+    },
+    {
+      "path": "Development/Research_ICC_ModeCoverage_2026_11_12/26-11-11--20-07--Cazamilo--Icecrown.7z",
+      "bytes": 4863049,
+      "sha256": "c2e6e864d52bb71b3da0a32f5e6fc984dcfa1e0c384e7647f6e1ad7ba5af9ced"
+    },
+    {
+      "path": "Development/Research_ICC_ModeCoverage_2026_11_12/26-11-11--20-27--Dontcryiplz--Icecrown.7z",
+      "bytes": 3222544,
+      "sha256": "05dbcbc38702d51e523a5fbb56be1d4c77da76f278f877cf6a398e577da50df3"
+    },
+    {
+      "path": "Development/Research_ICC_ModeCoverage_2026_11_12/26-11-11--23-44--Odkolon--Icecrown.7z",
+      "bytes": 3371794,
+      "sha256": "8900342e81fc8683b55a8c350ad65e8feb121d5d245235882f8ee76e6778ba79"
+    },
+    {
+      "path": "Development/Research_ICC_ModeCoverage_2026_11_12/26-11-12--01-02--Daedeluz--Icecrown.7z",
+      "bytes": 4717668,
+      "sha256": "a649090a2793ca0193ab9d5618441716d1f2955373d8c22bdb14914310972f36"
+    },
+    {
+      "path": "Development/Research_ICC_ModeCoverage_2026_11_12/26-11-12--09-00--Torvy--Icecrown.7z",
+      "bytes": 4121197,
+      "sha256": "d9a716e7f171e25a5655231cdffab40a9ed110a5cfba5c79fec8fdb28be581f4"
+    },
+    {
+      "path": "Development/Research_ICC_RemainingChains_2026_11_12/EVIDENCE.json",
+      "bytes": 12089588,
+      "sha256": "8a87a710deb8492072d6b24bc3f0f4afd3fe5a0e4abc6f37f4546f4fbcc5f07b"
+    },
+    {
+      "path": "Development/Research_ICC_TankWindows_2026_11_12/EVIDENCE.json",
+      "bytes": 345988732,
+      "sha256": "4d8f9c2ea7c29390262b5fba1e67bbccc9f05c3e36e88c71e66ef4f687a40f9b"
+    },
+    {
+      "path": "Development/Research_ICC_Vehicles_2026_11_12/26-11-11--21-00--Salvationplz--Icecrown.7z",
+      "bytes": 3047109,
+      "sha256": "84d28a75ce33d38114bef44b890db16b553820cce122e1a20e47896c04dbfc13"
+    },
+    {
+      "path": "Development/Research_ICC_Vehicles_2026_11_12/26-11-12--12-45--Clorrus--Lordaeron.7z",
+      "bytes": 654337,
+      "sha256": "9793f28e1867efce03a94cfd9b54c378df36fcf8b5ffcd4ee843e9bd9184d237"
+    },
+    {
+      "path": "Development/Research_MissingEncounters_2026_11_12/26-11-09--21-14--Rhazien--Lordaeron.7z",
+      "bytes": 355469,
+      "sha256": "e21ca2313da897240b7c0ba0239558923180e96e795dcdf8a86abe506ee656ec"
+    },
+    {
+      "path": "Development/Research_MissingEncounters_2026_11_12/26-11-10--17-09--Marcille--Icecrown.7z",
+      "bytes": 53351,
+      "sha256": "4675f7e39fd6981eca591b41f16ac1665d1781ff18af44b704abd76a07d7c055"
+    },
+    {
+      "path": "Development/__pycache__/build_researched_observations.cpython-314.pyc",
+      "bytes": 15403,
+      "sha256": "5e8626890fbbfe24cbbfa7e70bc2c672f8c65b265dc96d66251b6b7754fd80b3"
+    },
+    {
+      "path": "Development/__pycache__/expanded_research.cpython-314.pyc",
+      "bytes": 5678,
+      "sha256": "2e35a4bee452dd6713cc3bde1ff2e321c76115dc969a27f9ece6bd594e75e711"
+    },
+    {
+      "path": "Development/__pycache__/research_legacy_boundaries.cpython-314.pyc",
+      "bytes": 9171,
+      "sha256": "46885d5edd402c80a15271eda3469b3ccc6c9c3a32b13db01fb1958b41d793c9"
+    },
+    {
+      "path": "Development/Research_Transcripts_2026_11_12/Attachments/256_Transcriptor.log",
+      "bytes": 3084853,
+      "sha256": "6f8c27b479a9ba06bbbaf3657a36d6d5b8593a51be0803be1b7f632aff4a03f2"
+    },
+    {
+      "path": "Development/Research_Transcripts_2026_11_12/Attachments/69_Transcriptor.BPC.25hc.zip",
+      "bytes": 301443,
+      "sha256": "c0c4a72c2d31fe9bda3981f2058716dc7478a9968faab356ed981409eab70143"
+    },
+    {
+      "path": "Development/Research_Transcripts_2026_11_12/Extracted/69/Transcriptor  BPC 25hc.lua",
+      "bytes": 3478705,
+      "sha256": "5e29326632b49e65beaf333d0df2f3295bb7b9deec0419a37b499ece706847fc"
+    },
+    {
+      "path": "Development/Research_RawLogs_2026_11_12/Archives/26-11-07--22-00--Kromaichant--Icecrown.7z",
+      "bytes": 3777849,
+      "sha256": "56b13280f67951dea7b4ed2e244b1b1e48b65d888aa826f5d6f862351f03b3e7"
+    },
+    {
+      "path": "Development/Research_RawLogs_2026_11_12/Archives/26-11-07--23-45--Binoire--Icecrown.7z",
+      "bytes": 1329755,
+      "sha256": "d7b9fc9712d11a62f7a785cbe058adb422d448b243101937e9c3854e512ba004"
+    },
+    {
+      "path": "Development/Research_RawLogs_2026_11_12/Archives/26-11-08--22-00--Shigiklatya--Icecrown.7z",
+      "bytes": 931964,
+      "sha256": "537dac850cfaefcc730d77f1c34b04745133e203bce687fa119353bb53883840"
+    },
+    {
+      "path": "Development/Research_RawLogs_2026_11_12/Archives/26-11-09--01-25--Noedtt--Icecrown.7z",
+      "bytes": 1855122,
+      "sha256": "107f57c74a60d50785f9b71a17ae2cf3bde0ba99c5ec4c46d05e15ce56b49dfa"
+    },
+    {
+      "path": "Development/Research_RawLogs_2026_11_12/Archives/26-11-09--13-13--Iccktwo--Icecrown.7z",
+      "bytes": 1821713,
+      "sha256": "820924f951b4b54e3174725d14e7e19309e05f2d5ac4ae1392ae6a6039240189"
+    },
+    {
+      "path": "Development/Research_RawLogs_2026_11_12/Archives/26-11-09--19-14--Actiive--Icecrown.7z",
+      "bytes": 339348,
+      "sha256": "52e0c343471945b437d14d09b136cd5ea2afd822bcd48e41742f3809ffc2f5e4"
+    },
+    {
+      "path": "Development/Research_RawLogs_2026_11_12/Archives/26-11-09--21-00--Senia--Lordaeron.7z",
+      "bytes": 4655381,
+      "sha256": "e382941358934e7c43ba5f870196ceafbe49e54b8b66bc86d62641adbee3ccf5"
+    },
+    {
+      "path": "Development/Research_RawLogs_2026_11_12/Archives/26-11-09--22-00--Dapiro--Lordaeron.7z",
+      "bytes": 6325591,
+      "sha256": "0e60b7f79df858f744f90afa16859b83387df54e304e8a58763e472c54df92ed"
+    },
+    {
+      "path": "Development/Research_RawLogs_2026_11_12/Archives/26-11-11--12-22--Frgo--Icecrown.7z",
+      "bytes": 91723,
+      "sha256": "d07e685275d680f7044d7847cc91b0c44306070010156530a7bb0c8d3d715b61"
+    },
+    {
+      "path": "Development/Research_RawLogs_2026_11_12/Archives/26-11-11--20-06--Jbj--Icecrown.7z",
+      "bytes": 121903,
+      "sha256": "3eeb0e27787a3cbc7a2bf8fae1918acc1d9e97655b3764db9e2678e2e59256ef"
+    },
+    {
+      "path": "Development/Research_RawLogs_2026_11_12/Archives/26-11-11--20-31--Frgo--Icecrown.7z",
+      "bytes": 6237980,
+      "sha256": "b3dfe9b74c0beb6811c86a24a6b8927536e09da1565fcbb4916cc6cd7e844bdc"
+    },
+    {
+      "path": "Development/Research_RawLogs_2026_11_12/Archives/26-11-11--23-14--Pinkfloid--Icecrown.7z",
+      "bytes": 506889,
+      "sha256": "df7e66d9df6a2e8965c6b60fe79d3ed03d5d2b9e62575404566d9e199108edb8"
+    },
+    {
+      "path": "Development/Research_RawLogs_2026_11_12/Extracted/26-11-07--22-00--Kromaichant--Icecrown/26-11-07--22-00--Kromaichant--Icecrown.txt",
+      "bytes": 146165571,
+      "sha256": "945a42ebc79f0eb38d606ffa99288e2fd7bd009bead3436c9d92e5abd8bf1673"
+    },
+    {
+      "path": "Development/Research_RawLogs_2026_11_12/Extracted/26-11-07--23-45--Binoire--Icecrown/26-11-07--23-45--Binoire--Icecrown.txt",
+      "bytes": 51536020,
+      "sha256": "0467922b023d881d556087d7b4783fdaf602c864ee60d12a0a206fd0d02f4409"
+    },
+    {
+      "path": "Development/Research_RawLogs_2026_11_12/Extracted/26-11-08--22-00--Shigiklatya--Icecrown/26-11-08--22-00--Shigiklatya--Icecrown.txt",
+      "bytes": 33993610,
+      "sha256": "06c12fb014e311e4074fee7e16a75a04af8541785201fdff99764a7442c6cf50"
+    },
+    {
+      "path": "Development/Research_RawLogs_2026_11_12/Extracted/26-11-09--01-25--Noedtt--Icecrown/26-11-09--01-25--Noedtt--Icecrown.txt",
+      "bytes": 70249117,
+      "sha256": "41d2ec469cdfd7058375768079185ea8d7606dfb4e39262a7e8a45fd08550cb1"
+    },
+    {
+      "path": "Development/Research_RawLogs_2026_11_12/Extracted/26-11-09--13-13--Iccktwo--Icecrown/26-11-09--13-13--Iccktwo--Icecrown.txt",
+      "bytes": 70474577,
+      "sha256": "ca5a3b1f3b0a949b85ae8dfdd327dc84b9cd66c476d81106eeee1b99481a964b"
+    },
+    {
+      "path": "Development/Research_RawLogs_2026_11_12/Extracted/26-11-09--19-14--Actiive--Icecrown/26-11-09--19-14--Actiive--Icecrown.txt",
+      "bytes": 11608894,
+      "sha256": "2e9bb7312be3393e3337edab96019163690c968ab80ad4a5f8f2fc77ebd99dbe"
+    },
+    {
+      "path": "Development/Research_RawLogs_2026_11_12/Extracted/26-11-09--21-00--Senia--Lordaeron/26-11-09--21-00--Senia--Lordaeron.txt",
+      "bytes": 164578920,
+      "sha256": "59d0e3cf8c9f3bc1150485b715efe0fde98bf631381e973441eaaf8601d9e034"
+    },
+    {
+      "path": "Development/Research_RawLogs_2026_11_12/Extracted/26-11-09--22-00--Dapiro--Lordaeron/26-11-09--22-00--Dapiro--Lordaeron.txt",
+      "bytes": 228353801,
+      "sha256": "705a21a7a2abd6ea1ab11f639a3a410dd106e4f6a40e07892e376df074badc1e"
+    },
+    {
+      "path": "Development/Research_RawLogs_2026_11_12/Extracted/26-11-11--12-22--Frgo--Icecrown/26-11-11--12-22--Frgo--Icecrown.txt",
+      "bytes": 3233132,
+      "sha256": "457ff38001490eb83cacf4dc1bcc81c2456bddaf0bce43b63ed37a9956ce4a5a"
+    },
+    {
+      "path": "Development/Research_RawLogs_2026_11_12/Extracted/26-11-11--20-06--Jbj--Icecrown/26-11-11--20-06--Jbj--Icecrown.txt",
+      "bytes": 3979637,
+      "sha256": "028dbd5603948c3886255452c2eca6e676d0e0fc325c6f24228ec0d51496405c"
+    },
+    {
+      "path": "Development/Research_RawLogs_2026_11_12/Extracted/26-11-11--20-31--Frgo--Icecrown/26-11-11--20-31--Frgo--Icecrown.txt",
+      "bytes": 233300306,
+      "sha256": "4bb3e8dd252fd5f5ed13cffa8599f6fe6c8321ae882eb14dfe5fd1268d9e538a"
+    },
+    {
+      "path": "Development/Research_RawLogs_2026_11_12/Extracted/26-11-11--23-14--Pinkfloid--Icecrown/26-11-11--23-14--Pinkfloid--Icecrown.txt",
+      "bytes": 17778580,
+      "sha256": "b56fcfc29b6348f30c3dcc76dfffe4e8c62a1de85e3b55ca91d1b3acdaa6f207"
+    },
+    {
+      "path": "Development/Research_MissingEncounters_2026_11_12/Extracted/26-11-09--21-14--Rhazien--Lordaeron/26-11-09--21-14--Rhazien--Lordaeron.txt",
+      "bytes": 12602368,
+      "sha256": "3355976b44bfad096fd957f9cb851ccac98988ac5dffce77e9b3084151ffac05"
+    },
+    {
+      "path": "Development/Research_MissingEncounters_2026_11_12/Extracted/26-11-10--17-09--Marcille--Icecrown/26-11-10--17-09--Marcille--Icecrown.txt",
+      "bytes": 1783940,
+      "sha256": "2f601cb4b6e0143018df0fe723b7d1bfe434fe93c928611467b5c7ded74700f0"
+    },
+    {
+      "path": "Development/Research_ICC_Vehicles_2026_11_12/Extracted/26-11-11--21-00--Salvationplz--Icecrown/26-11-11--21-00--Salvationplz--Icecrown.txt",
+      "bytes": 111332661,
+      "sha256": "0a2b349341477c6ae66246588503556077912b6919bbd6d6fc6a7e8a7d5d50b6"
+    },
+    {
+      "path": "Development/Research_ICC_Vehicles_2026_11_12/Extracted/26-11-12--12-45--Clorrus--Lordaeron/26-11-12--12-45--Clorrus--Lordaeron.txt",
+      "bytes": 23165609,
+      "sha256": "103fdb49f4db69b8fd93c858fec0be0ef48d5b60f3392af5bf9130f480e31705"
+    },
+    {
+      "path": "Development/Research_ICC_ModeCoverage_2026_11_12/Extracted/26-10-27--03-47--Terrorick--Icecrown.txt",
+      "bytes": 77747389,
+      "sha256": "8414f42eb8e7c9cd6741978ccd9c18e31785c8aec2b71d442d9b690ee15a7b8a"
+    },
+    {
+      "path": "Development/Research_ICC_ModeCoverage_2026_11_12/Extracted/26-10-30--19-00--Pocetret--Icecrown.txt",
+      "bytes": 151641038,
+      "sha256": "36c95d6ae0634250b190c0389ea50739d104a7da6a6a7d985a3f9ed85cce6a52"
+    },
+    {
+      "path": "Development/Research_ICC_ModeCoverage_2026_11_12/Extracted/26-10-31--21-10--Housecat--Icecrown.txt",
+      "bytes": 45302726,
+      "sha256": "1e9ba7a46d7d82fa7d019a2dc1f6e7ba6ad8ba3e0d294edba9577f4bc617416b"
+    },
+    {
+      "path": "Development/Research_ICC_ModeCoverage_2026_11_12/Extracted/26-11-02--22-27--Nullreaper--Icecrown.txt",
+      "bytes": 26049499,
+      "sha256": "d4957fd166fb29b16e2985d72da632fa338448153a61086712c3360507212c8e"
+    },
+    {
+      "path": "Development/Research_ICC_ModeCoverage_2026_11_12/Extracted/26-11-04--04-40--Serenityq--Icecrown.txt",
+      "bytes": 46209938,
+      "sha256": "dde2eb1bd474f8849d1b609e6fccb041bf8c292a535db5b75463dd7a836140f0"
+    },
+    {
+      "path": "Development/Research_ICC_ModeCoverage_2026_11_12/Extracted/26-11-05--00-00--Minikiller--Icecrown.txt",
+      "bytes": 44814197,
+      "sha256": "6c365372285b51a98c61cf3671415bfd41ff80df3004c965e516c01e5b9903eb"
+    },
+    {
+      "path": "Development/Research_ICC_ModeCoverage_2026_11_12/Extracted/26-11-08--12-50--Calemx--Icecrown.txt",
+      "bytes": 41564462,
+      "sha256": "3312f21b0204565f000b08f3774d9440d688e84d6b902feb98cade0071c9e1f8"
+    },
+    {
+      "path": "Development/Research_ICC_ModeCoverage_2026_11_12/Extracted/26-11-10--19-34--Aadma--Icecrown.txt",
+      "bytes": 111416932,
+      "sha256": "c6d799db008e8510ce25fc330c7362a22d7a3063315a9c227bf0a2c647a5bd0a"
+    },
+    {
+      "path": "Development/Research_ICC_ModeCoverage_2026_11_12/Extracted/26-11-10--20-00--Elhjpala--Icecrown.txt",
+      "bytes": 68386034,
+      "sha256": "f4824a1b4b16f5ea92cdcd3db58891118e7cfd1476df6a16cdab2713a6e27814"
+    },
+    {
+      "path": "Development/Research_ICC_ModeCoverage_2026_11_12/Extracted/26-11-10--22-00--Cleavefury--Icecrown.txt",
+      "bytes": 56380784,
+      "sha256": "6a8b53516cb0a30a3a486bed9e1498f9270e372b142221b78ee4dc02b75ea6f5"
+    },
+    {
+      "path": "Development/Research_ICC_ModeCoverage_2026_11_12/Extracted/26-11-11--19-26--Pocetcement--Icecrown.txt",
+      "bytes": 68282858,
+      "sha256": "d4dcfee89722e0b06c3c6951f67a566a88b5dd36c4c9baa904ba3217ec216a5c"
+    },
+    {
+      "path": "Development/Research_ICC_ModeCoverage_2026_11_12/Extracted/26-11-11--20-07--Cazamilo--Icecrown.txt",
+      "bytes": 177676223,
+      "sha256": "e6875c783e6ce85bfc7c98effae7942fbee850cec72a8498388e65e94b77ddf6"
+    },
+    {
+      "path": "Development/Research_ICC_ModeCoverage_2026_11_12/Extracted/26-11-11--20-27--Dontcryiplz--Icecrown.txt",
+      "bytes": 118137184,
+      "sha256": "9f7dd5aaf9cd16c2f9f8b6698036e3de6211da96801487b14afb2c0c3b40dc64"
+    },
+    {
+      "path": "Development/Research_ICC_ModeCoverage_2026_11_12/Extracted/26-11-11--23-44--Odkolon--Icecrown.txt",
+      "bytes": 124558572,
+      "sha256": "89c7380c8856ac3c946e20fd287cdd4bbadc00ffa5a67a4e9650b0679a1b2b4f"
+    },
+    {
+      "path": "Development/Research_ICC_ModeCoverage_2026_11_12/Extracted/26-11-12--01-02--Daedeluz--Icecrown.txt",
+      "bytes": 193445691,
+      "sha256": "58c1b31a73774f39555dc47e647d1b928382317857d9ff99bf2402ef07cc0219"
+    },
+    {
+      "path": "Development/Research_ICC_ModeCoverage_2026_11_12/Extracted/26-11-12--09-00--Torvy--Icecrown.txt",
+      "bytes": 151954389,
+      "sha256": "f2bc44bacce1b3f38d16e86089309ea47730a8ade21fa54fee02b7858df902e3"
+    },
+    {
+      "path": "Development/Research_ICC_ClientData_2026_11_12/Vendor/bin/mpyq.exe",
+      "bytes": 108359,
+      "sha256": "d85aa1143ed1ea757f1da9b378c739c162858a4469ce6e2c9486a2a846b6be75"
+    },
+    {
+      "path": "Development/Research_ICC_ClientData_2026_11_12/Vendor/__pycache__/mpyq.cpython-314.pyc",
+      "bytes": 20406,
+      "sha256": "b8bf41fdbf5085cb8e9d166fb14f942939901e70d917b1edfba7603e59b2c01e"
+    },
+    {
+      "path": "Development/Research_Counterexamples_2026_11_12/Extracted/26-10-26--21-29--Impact--Onyxia/26-10-26--21-29--Impact--Onyxia.txt",
+      "bytes": 116310322,
+      "sha256": "01e6375b8c3eeb28f68da1bd03086162a60ead8a681183180cf77cc0bce93c6b"
+    },
+    {
+      "path": "Development/Research_Counterexamples_2026_11_12/Extracted/26-10-31--20-45--Klopodav--Onyxia/26-10-31--20-45--Klopodav--Onyxia.txt",
+      "bytes": 119996366,
+      "sha256": "ff0a7f1dd8a6543c7f1a89a0ace16e93fa28850719c23b2427d3e301244d324e"
+    },
+    {
+      "path": "Development/Research_Attribution_2026_11_12/Extracted/26-11-01--00-42--Xions--Onyxia/26-11-01--00-42--Xions--Onyxia.txt",
+      "bytes": 124610308,
+      "sha256": "17b0ee0a8737b643d0c46c0a35f2130ee5acfc26a29070589dc77135ae3d192a"
+    },
+    {
+      "path": "Development/Research_Attribution_2026_11_12/Extracted/26-11-05--22-13--Karkaros--Onyxia/26-11-05--22-13--Karkaros--Onyxia.txt",
+      "bytes": 137149960,
+      "sha256": "1b2ba9ef1ea7cf4f67f675fb016191820b2f75dfa4b3109a66b5d5ebb6d3c6cc"
+    },
+    {
+      "path": "Development/Research_Attribution_2026_11_12/Extracted/26-11-05--22-34--Obscurus--Onyxia/26-11-05--22-34--Obscurus--Onyxia.txt",
+      "bytes": 120724959,
+      "sha256": "96333ab0ce84fb98705edcd6a5a73c6ca5ae9398fe8bb1a071f385400cd33981"
+    },
+    {
+      "path": "Development/Research_Attribution_2026_11_12/Extracted/26-11-08--20-00--Murghoul--Lordaeron/26-11-08--20-00--Murghoul--Lordaeron.txt",
+      "bytes": 171705596,
+      "sha256": "d64fb001eb7161b4f2350029bb30bba0a1dea8e4a5db75bfd9b76ca029bcc1ba"
+    }
+  ],
+  "ui_verification_dependencies": [
+    {
+      "path": "<external-local-fixture>/Skins.lua",
+      "bytes": 31031,
+      "sha256": "37ca54a0e9be3a77d3be372b7eda479cf09b5710912f0425b445a9a27a6e9422",
+      "bundled": false
+    },
+    {
+      "path": "<external-local-fixture>/Toolkit.lua",
+      "bytes": 10939,
+      "sha256": "0ff96cc5d2340c17c4ad9b2c62ac06d9bc1a5949ab62d8e4577675de0009db2f",
+      "bundled": false
+    },
+    {
+      "path": "<external-local-fixture>/PTSansNarrow.ttf",
+      "bytes": 316044,
+      "sha256": "130561a9534af4d953cf51f3c360820fda2f73024441d6673a7e4fb53204cff3",
+      "bundled": false
+    },
+    {
+      "path": "<external-local-fixture>/AceConfigRegistry-3.0.lua",
+      "bytes": 13090,
+      "sha256": "47d1fd421d96755959caadb1cc9d8060d21da343b7a5f396948b6742f7210510",
+      "bundled": false
+    },
+    {
+      "path": "<external-local-fixture>/AceConfigDialog-3.0.lua",
+      "bytes": 61938,
+      "sha256": "6b5e9f165d93b2ce5dcd7d57cc4bc2a50c6afe9ab3f14123024feb249c19eaed",
+      "bundled": false
+    }
+  ],
+  "design_verification_dependencies": {
+    "read_only_sibling_harness": "<external-local-fixture>/test_input_focus.py",
+    "native_library_sources": "<external-local-fixture>/LibDBIcon-1.0",
+    "purpose": "Original AceGUI single/multiline/range pool and DBIcon20 tests; no runtime dependency or sibling writes; native C primitive model only"
+  },
+  "native_dropdown_verification": {
+    "path": "<external-local-fixture>/UIDropDownMenu.lua",
+    "sha256": "d83c1d450884a8319045f671b3b81da442250ca9402dc94e85a542e7f1068a6a",
+    "source": "Original 3.3.5 FrameXML; read-only sibling fixture, not bundled",
+    "purpose": "Execute original ToggleDropDownMenu to reproduce the unbounded height/flip defect with the unchanged beta1 ZIP; C/template geometry remains modeled"
+  },
+  "tank_falsepositive_research_dependencies": {
+    "script": "Development/research_tank_falsepositives.py",
+    "private_snapshot": "<external-local-fixture>/Mortoizes_RaidFails.lua",
+    "snapshot_sha256": "bbccda308a3d748808cde8905586f6a54170ffda1b95ea7c867c02c64f038644",
+    "access": "read-only; no raw copy or player identities exported",
+    "legacy_source": "Development/Research_FullContent_2026_11_12/Ensidia_Source",
+    "portable_ci": false
+  },
+  "dropdown_layer_dependencies": {
+    "baseline_zip": "Package/Mortoizes_RaidFails_v0.6.0-beta2.zip",
+    "native_helpers": "Same installed ElvUI inputs as test_dropdown.py",
+    "framelevel_129": "Conservative stress model from documented historical Windows behavior; not verified exact build-12340 C semantics"
+  },
+  "tank_mechanic_test_dependencies": {
+    "baseline_zip": "Package/Mortoizes_RaidFails_v0.6.0-beta3.zip",
+    "baseline_sha256": "aeb429e91fc0c3d63e0ad41f1fa69356ebd51e20e31231238b9d1d0c94d6dc4a",
+    "native_helpers": "Same installed ElvUI inputs as test_dropdown.py",
+    "role_threat_model": "Native assigned roles/MAINTANK, GUID-validated unit tokens, source-specific threat and optional UnitBuff; no live client",
+    "private_history_required": false
+  },
+  "raid_module_test_dependencies": {
+    "baseline_zip": "Package/Mortoizes_RaidFails_v0.7.0-beta1.zip",
+    "baseline_sha256": "66fdc653bbcc1ce67d2f04bacbe43deeae8a677f85b5e3cd52a057724d1d7510",
+    "loader_fixture": "Development/raid_loader_fixture.py executes only requested native addon TOCs",
+    "private_history_required": false,
+    "native_helpers": "Existing read-only local ElvUI skin/font fixture inputs",
+    "zone_alias_sources": [
+      "DBM-Icecrown",
+      "DBM-Ulduar",
+      "DBM-Naxx",
+      "DBM-Coliseum",
+      "DBM-VoA",
+      "DBM-ChamberOfAspects",
+      "DBM-EyeOfEternity",
+      "DBM-Onyxia"
+    ]
+  }
+}

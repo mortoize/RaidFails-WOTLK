@@ -1,0 +1,1 @@
+-- Compatibility placeholder for cached 0.2.1 TOCs. Implementation now lives in UI.lua.

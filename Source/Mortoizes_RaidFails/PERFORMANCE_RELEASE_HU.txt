@@ -1,0 +1,5 @@
+Mortoizes_RaidFails 0.9.1-RC1 – 2026-12-06
+
+1–3 teljes RAID run (alap: 2), az aktív raid beszámít. Minden megtartott raid összes pullja és bizonyítéka együtt marad; review nem teszi korlátlanná a régi történetet. Tartós run-ID, reload/DC utáni folytatás. Raidváltás vagy 30 másodperc igazolt raidcsoport-kilépés lezár; az instance-ből kisétálás/Release nem zárja le a még létező raidcsoportot. Azonos instance külön látogatásához End current raid gomb. Régi run-ID nélküli történet a felhasználó engedélye alapján egyszer eldobódik; az éppen megszakadt pull és a beállítások megmaradnak. Schema 3: visszalépéshez migráció előtti SavedVariables-mentés is kell. Archive olvasó/író és régi UI-kijelölések biztonságos megszakítása törléskor.
+
+Csak forrás és javítócsomag. Nincs élő telepítés vagy külső WTF-írás. Offline Lua5.1/widget ellenőrzés; natív Dalaran/ICC/egér/kurzor elfogadás külön szükséges. Teljes kliensrestart az új TOC-modulokhoz.
