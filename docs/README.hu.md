@@ -1,6 +1,6 @@
 # RaidFails-WOTLK
 
-> A `0.10.0-RC4` verzió dokumentációja (RC előkiadás).
+> A `0.10.0-RC5` verzió dokumentációja (RC előkiadás).
 
 Raid-run history, encounter observations and reviewable incident evidence.
 

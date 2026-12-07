@@ -1,6 +1,6 @@
 # Mortoizes_RaidFails — Magyar
 
-> A `0.10.0-RC4` verzió dokumentációja (RC előkiadás).
+> A `0.10.0-RC5` verzió dokumentációja (RC előkiadás).
 
 - [Telepítés és frissítés](installation.md)
 - [Kezdődik.](chapter-1.md)

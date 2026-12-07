@@ -1,6 +1,6 @@
 # Mortoizes_RaidFails — 한국어
 
-> 버전 `0.10.0-RC4` 문서 (RC 사전 출시 버전).
+> 버전 `0.10.0-RC5` 문서 (RC 사전 출시 버전).
 
 - [설치 및 업데이트](installation.md)
 - [시작하기](chapter-1.md)
