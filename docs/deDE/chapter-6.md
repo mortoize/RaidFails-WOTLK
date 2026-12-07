@@ -1,0 +1,9 @@
+# Geschichte und Archivierung
+
+Wählen Sie Pulls Selects behaltene Begegnungen. Demo und reale Daten bleiben getrennt. Übersicht kann Kills und Wischtücher kombinieren und nach Spieler oder Mechaniker gruppieren; Klicken auf eine Reihe bohrt in den entsprechenden Incidents-Filter. Eine Auswahl enthält nur gespeicherte Aufzeichnungen, nicht unbedingt den gesamten Raid-Abend.
+
+Die normale Historie ist standardmäßig auf 20 Pulls eingestellt, die von 5 bis 50 konfigurierbar sind. Ausstehende Überprüfungen und genehmigte ungelöste Strafen behalten ihren Schutz. Die Sammlung stoppt bei 200 beibehaltenen echten Ziehungen, anstatt Entscheidungen stillschweigend zu verwerfen. Reload bewahrt unterbrochene Beweise mit einem Coverage-Gap-Marker.
+
+Später und die Fenster schließen-Taste bewahren Sie die Überprüfungsdaten auf. Mit einer ausgewählten Begegnung, Keine Strafen - Nahbegegnung ist direkt in der unteren Aktionsreihe und in der kompakten Begegnungszusammenfassung verfügbar. Ohne genehmigte Strafen zeichnet ein Klick keine Strafe für jeden unentschlossenen beteiligten Spieler im gesamten Kampf auf, einschließlich Vorfällen, die durch Filter verborgen sind, und schließt das Überprüfungsfenster ohne Grund oder Dialog. Bestehende Ausschlüsse und ihre Gründe bleiben erhalten; andere Begegnungen sind unverändert. Es wird für Mehrfach-Pull-Auswahlen ausgeblendet und nach dem Schließen oder ohne Überprüfungszugriff deaktiviert.
+
+Das Clearing bestehender genehmigter Strafen verwendet den separaten Dialog Schließen ohne Strafen und erfordert dennoch einen Grund. Beweise und audit-historie bleiben bestehen, während die begegnung für eine normale aufräumung der bindung in frage kommt. Das Schließen nur eines Vorfalls archiviert die Begegnung nicht. Exportieren Sie alles, was Sie vor der Archivierung aufbewahren müssen.

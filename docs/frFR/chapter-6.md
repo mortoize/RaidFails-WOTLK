@@ -1,0 +1,9 @@
+# Histoire et archivage
+
+Choisissez Tire sélectionne les rencontres conservées. La démo et les données réelles restent séparées. Survol peut combiner des tueries et des essuie-glaces et groupe par joueur ou mécanicien; en cliquant sur une ligne de forages dans le filtre Incidents correspondant.  Une sélection ne contient que des dossiers conservés, pas nécessairement toute la soirée de raid.
+
+L'historique ordinaire est par défaut de 20 pulls, configurable de 5 à 50. En attendant les examens et les approbations, les peines non réglées conservent leur protection. La collecte s'arrête à 200 tirages réels retenus au lieu de rejeter silencieusement les décisions. Recharger conserve les preuves interrompues avec un marqueur de couverture.
+
+Plus tard et le bouton de fermeture de la fenêtre préserver les données de l'examen.  Avec une rencontre sélectionnée, Pas de pénalités - rencontre rapprochée est directement disponible dans la ligne d'action inférieure et dans le résumé de rencontre compact.  Sans pénalité approuvée, un clic enregistre Aucune pénalité pour chaque joueur impliqué indécis dans l'ensemble du combat, y compris les incidents cachés par des filtres, et ferme la fenêtre de révision sans raison ni dialogue. Les exclusions existantes et leurs raisons sont préservées; les autres rencontres sont inchangées. Il est caché pour les sélections multi-pull et désactivé après la fermeture ou sans accès de révision.
+
+Effacer les pénalités approuvées existantes utilise le dialogue distinct de Close sans pénalités et nécessite toujours une raison. Il reste des preuves et des antécédents de vérification, tandis que la rencontre devient admissible au nettoyage ordinaire de la rétention. La fermeture d'un seul incident n'archive pas la rencontre. Exportez tout ce que vous devez conserver avant d'archiver.

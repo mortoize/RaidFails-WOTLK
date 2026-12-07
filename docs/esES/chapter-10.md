@@ -1,0 +1,11 @@
+# Comandos / integraciones
+
+Los módulos Raid se cargan automáticamente en la entrada de instancia física o antes de que comience un encuentro. Instalar el núcleo y las nueve carpetas de módulos juntos, luego reiniciar al cliente después de agregar las carpetas. ElvUI > Los módulos Raid muestran el estado y un módulo de carga individual ahora acción. Ajustes, demo y retenido trabajo de revisión sin cargar cada redada. Los módulos perdidos o desajustados reportan un error.
+
+Los roles mecánicos en la configuración ElvUI configuran los mecánicos de tanques esperados y empapados asignados antes de un tirón. El papel nativo MAINTANK/TANK más la amenaza de fuente fresca identifica el tanque activo; la clase o solo una defensiva es insuficiente. El tanque activo puede tener predeterminados de posición ON para Blistering Cold, Slime Spray y Panzachancro Malleable Goo. Los cotanks y otros soakers pueden ser seleccionados por mecánico. Las firmas y la estrategia se capturan para el próximo tirador, nunca se aplican a la historia vieja. Los efectos esperados, asignados, prevenidos y sub-guardados permanecen en Incidentes > Context sin recuentos personales de Pending. La evidencia /source es un contexto desconocido; una revisión manual razonada sigue siendo posible. Defile, Sombra Trap, Twilight Cutter y Escarcha Bomb no tienen exención de tanque general.
+
+/mrf abre el espacio de trabajo completo. /mrf after abre el resumen compacto del encuentro. /mrf help abre esta guía de búsqueda English dentro de ElvUI. /mrf demo cargas/resets encuentros ficticios; /mrf cleardemo los elimina. /mrf start <DBM mod ID> inicia un manual de observación de combate exterior compatible; /mrf stop lo termina. La terminación manual no es un jefe verificado matar.
+
+ElvUI proporciona medios de perfil, fuentes, pieles y ajustes. ElvUI_OptionsUI es deliberadamente cargado a demanda, nunca una dependencia de TOC. DBM suministra ciclo de vida y es dueña de la tala de combate; Raid Fails nunca comienza o detiene el archivo de lucha-log.
+
+Raid Cooldowns utiliza la API de resultados locales versionado. GuardarVariables nombres/schema y los consumidores heredados se mantienen. GuildDKP posee todos los datos financieros. No hay sincronización de revisión remota, comandos financieros entrantes arbitrarios, escritura de notas, bucle de inspección o reemplazo de LibFail.

@@ -1,0 +1,9 @@
+# Review Schritt für Schritt
+
+Wählen Sie einen Vorfall aus und verwenden Sie dann Review neben dem Spieler, den Sie bewerten möchten. Kein Spieler wird für eine Strafe vorgewählt. Genehmigen Strafe erfordert den Betrag abzuziehen und einen Grund. Keine Strafe zeichnet eine EXCLUDE-Entscheidung mit Nullabzug auf; es ist kein Grund erforderlich, aber eine optionale Erklärung bleibt erhalten. Das Feld lautet Reason (nur für Strafen erforderlich).
+
+Wenn keine Strafe für diesen Vorfall genehmigt wird, Keine Strafen - schließen Sie Vorfallaufzeichnungen Keine Strafe für die verbleibenden unentschlossenen beteiligten Spieler und schließt diese Vorfallüberprüfung sofort, ohne Grund oder Auswahl jedes Spielers. Bestehende Ausschlüsse und ihre Gründe bleiben bestehen. Die letzte Pro-Spieler-Keine Strafe schließt auch die Incident Review, wenn alle beteiligten Spieler überprüft werden und keine genehmigten Strafen verbleiben. Die Hauptliste oder die kompakte Zusammenfassung bleibt verfügbar. Andere vorfälle und begegnungsabschluss sind unverändert; bestehende genehmigte strafen müssen zuerst einzeln überprüft werden.
+
+Die vollständige liste anzeigen ermöglicht die manuelle zuweisung an einen anderen begegnungsteilnehmer. Diese Entscheidung bleibt als manuell gekennzeichnet und ändert nichts am Kampfbeweis. Beim Bearbeiten einer Entscheidung bleibt die vorherige Version im Audit erhalten. Menge und Grundentwürfe werden beim Navigieren im Gedächtnis gehalten. Korrigierte externe Beweise entkräften veraltete Entwürfe und Entscheidungen.
+
+Echte Überprüfung erfordert RL/Assist Autorität außerhalb des Kampfes und eine letzte Begegnung. Nur kontextbezogene, zurückgezogene und post-end-beobachtungen können keine genehmigten strafen erhalten. Demo-Review ist für die Praxis verfügbar. Die Genehmigung einer Strafe führt nicht zu einem Abzug.

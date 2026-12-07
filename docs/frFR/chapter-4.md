@@ -1,0 +1,9 @@
+# Examen étape par étape
+
+Sélectionnez un incident, puis utilisez Review à côté du joueur que vous voulez évaluer.  Aucun joueur n'est présélectionné pour une pénalité. L'approbation de la pénalité exige que le montant soit déduit et qu'il y ait un motif.  Aucune pénalité n'enregistre une décision EXCLUDE avec aucune déduction; aucune raison n'est requise, mais une explication facultative est conservée. Le champ indique la raison (requise pour une pénalité seulement).
+
+Si aucune pénalité n'est approuvée pour cet incident, Aucune pénalité - fermer les dossiers de l'incident Aucune pénalité pour les joueurs qui restent indécis impliqués et clôture immédiatement cet examen de l'incident, sans raison ni sélection de chaque joueur. Les exclusions existantes et leurs raisons demeurent. Le dernier par joueur Aucune pénalité ne clôture également l'examen de l'incident lorsque tous les joueurs concernés sont examinés et qu'aucune pénalité approuvée ne subsiste. La liste principale ou résumé compact reste disponible. D'autres incidents et l'achèvement de la rencontre sont inchangés; les pénalités approuvées existantes doivent d'abord être examinées individuellement.
+
+Afficher la liste complète permet l'attribution manuelle à un autre participant de rencontre.  Cette décision demeure manuelle et ne modifie pas les preuves de combat.  Modifier une décision conserve la version précédente de la vérification. Les tirants d'eau sont gardés en mémoire lors de la navigation. Les preuves externes corrigées invalident les projets et décisions en suspens.
+
+Un examen réel exige l'autorité RL/Assist en dehors du combat et une rencontre finale.  Seuls les observations contextuelles, rétractées et postérieures ne peuvent pas recevoir de pénalités approuvées.  Une revue de démonstration est disponible pour la pratique. L'approbation d'une pénalité n'exécute pas de déduction.

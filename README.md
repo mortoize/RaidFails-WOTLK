@@ -1,5 +1,8 @@
 # RaidFails-WOTLK
 
+> Documentation for local development candidate `0.10.0-RC3`. The published installer remains `0.9.1-RC2`; newer language/help features described here are not yet in that download.
+
+
 Raid-run history, encounter observations and reviewable incident evidence.
 
 **Original World of Warcraft 3.3.5a · build 12340 · Interface 30300 · Lua 5.1.**
@@ -32,3 +35,23 @@ CI validates original Lua 5.1, the explicit TOC/XML/asset manifest and selected 
 Original Mortoize code and publication tooling use MIT. Inherited code, data, fonts, media and bundled libraries retain their own notices and terms. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). This is not a blanket relicensing of third-party components.
 
 Report reproducible issues without posting account data or complete private saved variables. See [SUPPORT.md](SUPPORT.md).
+
+<!-- BEGIN LOCALIZATION DOCUMENTATION -->
+Full manuals: [documentation index](docs/README.md), [English](docs/enUS/README.md), [Magyar](docs/huHU/README.md).
+
+Language choices: English, Deutsch, Français, Español (España), Español (Latinoamérica), Русский, 한국어, 简体中文, 繁體中文 and Magyar. Fresh installations follow the original WotLK client locale; enGB uses enUS. Manual selection is saved. Open `/ec` -> this addon -> Help, or `/mguide Mortoizes_RaidFails`.
+
+Hungarian retains English WoW names and terms. Other locales use verified original-client dictionaries where available. New languages use machine translation with protected commands and format placeholders; native-speaker review remains welcome. Custom messages, player names and native game data retain their own language.
+
+If these addons help you, you can support their development on [Buy Me a Coffee](https://buymeacoffee.com/mortoize). Thank you! Donations are optional.
+<!-- END LOCALIZATION DOCUMENTATION -->
+
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-Support-ffdd00?logo=buymeacoffee&logoColor=000)](https://buymeacoffee.com/mortoize)
+
+## Screenshots
+
+Screenshots captured on 2026-12-07 from original WoW 3.3.5a with the local development candidate `0.10.0-RC3`. The published download remains `0.9.1-RC2`. Images are unmodified native-client captures.
+
+![Demo incident list](docs/screenshots/raid-fails-demo-incidents-en.png)
+
+[View the screenshots and explanations](docs/SCREENSHOTS.md).
