@@ -1,6 +1,6 @@
 # RaidFails-WOTLK
 
-> A helyi `0.10.0-RC3` fejlesztői verzió dokumentációja. A publikált telepítő továbbra is `0.9.1-RC2`; az itt leírt új nyelvi és súgófunkciók még nem részei annak a letöltésnek.
+> A `0.10.0-RC4` verzió dokumentációja (RC előkiadás).
 
 Raid-run history, encounter observations and reviewable incident evidence.
 

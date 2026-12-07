@@ -1,6 +1,6 @@
 # Mortoizes_RaidFails
 
-> Documentation for local development candidate `0.10.0-RC3`. The published installer remains `0.9.1-RC2`; newer language/help features described here are not yet in that download.
+> Documentation for version `0.10.0-RC4` (RC prerelease).
 
 - [English](enUS/README.md)
 - [Magyar](huHU/README.md)

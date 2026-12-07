@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["Mortoizes_RaidFails_DocumentationLocale"];return L and L:Source(value)or value end
 local M=MortoizesRaidFails
 local frame=CreateFrame("Frame");M.frame=frame
 local function clock() return GetTime() end
@@ -131,15 +132,15 @@ local launcherIcon="Interface\\AddOns\\Mortoizes_RaidFails\\Media\\Launcher.tga"
 function M:LauncherTooltip(t)
     local title="|cff76b8e7Mortoize's|r |cffd7b56dRaid Fails|r · v"..(self.version or "")
     if t.SetText then t:SetText(title,215/255,181/255,109/255) else t:AddLine(title,215/255,181/255,109/255) end
-    t:AddLine("Left click: Open Raid Fails",.85,.85,.85)
-    t:AddLine("Right click: "..(self.char.launcherRightAction=="open" and "Open Raid Fails" or "Quick menu"),.85,.85,.85)
-    t:AddLine("Alt + Left: Settings",.85,.85,.85);t:AddLine("Shift + Left: Latest encounter summary",.85,.85,.85)
+    t:AddLine(__m("Left click: Open Raid Fails"),.85,.85,.85)
+    t:AddLine(__m("Right click: ")..(self.char.launcherRightAction=="open" and __m("Open Raid Fails") or __m("Quick menu")),.85,.85,.85)
+    t:AddLine(__m("Alt + Left: Settings"),.85,.85,.85);t:AddLine(__m("Shift + Left: Latest encounter summary"),.85,.85,.85)
     local b=self.minimapButton
-    t:AddLine(b and b:GetParent()~=Minimap and "Position owned by the button dock." or "Drag to move the minimap icon.",118/255,184/255,231/255)
+    t:AddLine(b and b:GetParent()~=Minimap and __m("Position owned by the button dock.") or __m("Drag to move the minimap icon."),118/255,184/255,231/255)
 end
 function M:OpenLatestEncounter()
     local p=self:UIPulls()[1]
-    if p then self:ShowAfterEncounter(p) else self:Print("No recorded encounter is available.") end
+    if p then self:ShowAfterEncounter(p) else self:Print(__m("No recorded encounter is available.")) end
 end
 function M:LauncherClick(button,mouse)
     if button and (button.mrfDragging or button.isMoving or GetTime()<(button.mrfSuppressClickUntil or 0)) then return end
@@ -270,7 +271,7 @@ SlashCmdList.MORTOIZESRAIDFAILS=function(msg)
     if cmd=="start" then
         if InCombatLockdown() or not M:CanReview() then return end
         local supported=false;for _,r in pairs(M.rules) do if r.boss==arg then supported=true end end
-        if not supported then M:Print("/mrf start Halion|Mimiron|Jaraxxus|Champions|Emalon|GeneralVezax|Kel'Thuzad|Anub'arak_Coliseum");return end
+        if not supported then M:Print(__m("/mrf start Halion|Mimiron|Jaraxxus|Champions|Emalon|GeneralVezax|Kel'Thuzad|Anub'arak_Coliseum"));return end
         M:Begin(arg,arg,"manual",0)
     elseif cmd=="stop" then
         if not M:CanReview() then return end;M:End("MANUAL",clock())

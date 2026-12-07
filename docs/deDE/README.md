@@ -1,6 +1,6 @@
 # Mortoizes_RaidFails — Deutsch
 
-> Dokumentation des lokalen Entwicklungskandidaten `0.10.0-RC3`. Das veröffentlichte Installationspaket bleibt `0.9.1-RC2`; die hier beschriebenen neuen Sprach- und Hilfefunktionen sind darin noch nicht enthalten.
+> Dokumentation für Version `0.10.0-RC4` (RC-Vorabversion).
 
 - [Installation und Aktualisierungen](installation.md)
 - [Angefangen haben](chapter-1.md)

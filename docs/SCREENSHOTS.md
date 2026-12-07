@@ -1,6 +1,6 @@
 # Screenshots
 
-Screenshots captured on 2026-12-07 from original WoW 3.3.5a with the local development candidate `0.10.0-RC3`. The published download remains `0.9.1-RC2`. Images are unmodified native-client captures.
+Screenshots captured on 2026-12-07 from original WoW 3.3.5a with the local development candidate `0.10.0-RC3`. The current RC installer is `0.10.0-RC4`. Images are unmodified native-client captures.
 
 ## Demo incident list
 

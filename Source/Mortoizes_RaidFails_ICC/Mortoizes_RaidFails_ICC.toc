@@ -2,7 +2,7 @@
 ## Title: Mortoize's Raid Fails - Icecrown Citadel
 ## Notes: Automatically loaded raid observations for Icecrown Citadel.
 ## Author: Mortoize
-## Version: 0.9.1-RC2
+## Version: 0.10.0-RC4
 ## LoadOnDemand: 1
 ## Dependencies: Mortoizes_RaidFails
 ## X-Part-Of: ElvUI

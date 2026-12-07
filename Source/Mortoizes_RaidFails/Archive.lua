@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["Mortoizes_RaidFails_DocumentationLocale"];return L and L:Source(value)or value end
 local M = MortoizesRaidFails
 -- Opt-in, lossless cold history. Schema 2 makes older readers fail closed.
 local FORMAT, MAX_BYTES = "MRFArchive1", 8388608
@@ -153,8 +154,8 @@ local showAfter=M.ShowAfterEncounter
 if showAfter then
     function M:ShowAfterEncounter(p)
         if self:IsArchivedPull(p) then
-            if rawget(p,"archiveError") then self:Print("Stored pull unavailable; original archive retained");return nil end
-            if self.archivePendingAfter~=p then self:Print("Loading retained encounter data...") end
+            if rawget(p,"archiveError") then self:Print(__m("Stored pull unavailable; original archive retained"));return nil end
+            if self.archivePendingAfter~=p then self:Print(__m("Loading retained encounter data...")) end
             self.archivePendingAfter=p;self:QueueHistoryRead(p);return
         end
         self.archivePendingAfter=nil
@@ -171,8 +172,8 @@ if refresh then
     function M:RefreshUI()
         refresh(self)
         if self.status then
-            if self.archiveUIUnavailable then self.status:SetText("Selected encounter data unavailable. Original archive retained.")
-            elseif self.archiveUILoading then self.status:SetText("Loading retained encounter data...") end
+            if self.archiveUIUnavailable then self.status:SetText(__m("Selected encounter data unavailable. Original archive retained."))
+            elseif self.archiveUILoading then self.status:SetText(__m("Loading retained encounter data...")) end
         end
     end
 end
@@ -299,7 +300,7 @@ SlashCmdList.MORTOIZESRAIDFAILS=function(msg)
         if command=="stop" then M:StopArchive()
         elseif command=="compact" or command=="expand" then
             local ok,why=M:StartArchive(command);if not ok then M:Print(why) end
-        else local s=M:ArchiveStatus();M:Print(string.format("Archive: %d packed / %d hot / %d bytes / %d unavailable; %s",s.packed,s.hot,s.bytes,s.broken,M.archiveLastResult or "ready")) end
+        else local s=M:ArchiveStatus();M:Print(string.format(__m("Archive: %d packed / %d hot / %d bytes / %d unavailable; %s"),s.packed,s.hot,s.bytes,s.broken,M.archiveLastResult or "ready")) end
         return
     end
     if (msg or ""):lower():match("^%s*after%s*$") then
