@@ -1,5 +1,5 @@
 -- Original 3.3.5a, Lua 5.1. No LibFail global or external saved data writes.
-local M = { version = "0.10.0-RC5", schema = 3, rules = {}, listeners = {} }
+local M = { version = "0.10.0-RC6", schema = 3, rules = {}, listeners = {} }
 MortoizesRaidFails = M
 M.title = "Mortoize's |cffd7b56dRaid|r |cff76b8e7Fails|r"
 M.severityAmounts={MINOR=10,MEDIUM=25,MAJOR=50,WIPE=100}

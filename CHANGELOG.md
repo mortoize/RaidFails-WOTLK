@@ -1,3 +1,9 @@
+## 0.10.0-RC6 - 2026-12-07 (local, unpublished)
+
+
+
+Cold startup retains help chapter metadata; complete help bodies load on first read from an optional addon. All ten languages, saved choices, search and EC help remain supported. Message tables instantiate only on first access per locale. Keep all installer folders together.
+
 ## 0.10.0-RC3 — local locale display fix
 
 ## 0.10.0-RC5 — 2026-12-07

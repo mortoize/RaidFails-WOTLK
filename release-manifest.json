@@ -1,8 +1,8 @@
 {
   "addon": "Mortoizes_RaidFails",
   "repository": "mortoize/RaidFails-WOTLK",
-  "version": "0.10.0-RC5",
-  "previous_version": "0.10.0-RC4",
+  "version": "0.10.0-RC6",
+  "previous_version": "0.10.0-RC5",
   "roots": [
     "Mortoizes_RaidFails",
     "Mortoizes_RaidFails_EyeOfEternity",
@@ -13,7 +13,8 @@
     "Mortoizes_RaidFails_RubySanctum",
     "Mortoizes_RaidFails_TrialOfTheCrusader",
     "Mortoizes_RaidFails_Ulduar",
-    "Mortoizes_RaidFails_VaultOfArchavon"
+    "Mortoizes_RaidFails_VaultOfArchavon",
+    "Mortoizes_RaidFails_Documentation"
   ],
   "main_toc": "Mortoizes_RaidFails/Mortoizes_RaidFails.toc",
   "version_field": "Version",
@@ -204,6 +205,8 @@
     "Mortoizes_RaidFails/docs/zhTW/chapter-9.md": "docs/zhTW/chapter-9.md",
     "Mortoizes_RaidFails/docs/zhTW/installation.md": "docs/zhTW/installation.md",
     "Mortoizes_RaidFails/docs/zhTW/localization.md": "docs/zhTW/localization.md",
+    "Mortoizes_RaidFails_Documentation/GuideData.lua": "Source/Mortoizes_RaidFails_Documentation/GuideData.lua",
+    "Mortoizes_RaidFails_Documentation/Mortoizes_RaidFails_Documentation.toc": "Source/Mortoizes_RaidFails_Documentation/Mortoizes_RaidFails_Documentation.toc",
     "Mortoizes_RaidFails_EyeOfEternity/Mortoizes_RaidFails_EyeOfEternity.toc": "Source/Mortoizes_RaidFails_EyeOfEternity/Mortoizes_RaidFails_EyeOfEternity.toc",
     "Mortoizes_RaidFails_EyeOfEternity/Raid.lua": "Source/Mortoizes_RaidFails_EyeOfEternity/Raid.lua",
     "Mortoizes_RaidFails_ICC/Mortoizes_RaidFails_ICC.toc": "Source/Mortoizes_RaidFails_ICC/Mortoizes_RaidFails_ICC.toc",
@@ -260,10 +263,19 @@
       "Development",
       "-p",
       "test_display_labels.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_lazy_documentation.py"
     ]
   ],
   "ci_dependencies": [],
   "dependency_addons": [],
-  "release_notes": "README and visual identity RC for original WoW 3.3.5a.\n\n- Product-specific gold/blue logo and wordmark, with light/dark artwork and local PNG/SVG assets.\n- Centered README header with live CI, prerelease version, client, language, issue and support badges.\n- Short features and quick start, direct installer links, ten-language manual navigation and collapsible folder/developer details.\n- Existing original screenshots, accepted emblems and upstream credits are retained. The complete logo assets accompany the installable documentation.\n\nThis is an RC prerelease. This revision changes documentation, artwork and release-version metadata; gameplay behavior, saved-data schemas and integration ownership are unchanged. Existing localization and searchable EC help are retained. No additional native-client acceptance or live installation is claimed.\n",
+  "release_notes": "Local performance RC, 2026-12-07. Not published to GitHub.\n\n\n\nCold startup retains help chapter metadata; complete help bodies load on first read from an optional addon. All ten languages, saved choices, search and EC help remain supported. Message tables instantiate only on first access per locale. Keep all installer folders together.\n\nOriginal WoW3.3.5a/build12340/Lua5.1. Offline regression proof is separate from native FPS/disconnect acceptance. SavedVariables schemas and financial/alias/role ownership remain unchanged.",
   "previous_local_candidate": "0.10.0-RC2"
 }

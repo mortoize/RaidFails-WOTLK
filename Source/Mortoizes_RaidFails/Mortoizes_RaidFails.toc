@@ -2,7 +2,7 @@
 ## Title: |cff1784d1ElvUI|r Mortoize's |cffd7b56dRaid|r |cff76b8e7Fails|r
 ## Notes: Evidence-based raid observations and encounter-end review. /mrf
 ## Author: Mortoize
-## Version: 0.10.0-RC5
+## Version: 0.10.0-RC6
 ## X-Part-Of: ElvUI
 ## X-Category: Raid
 ## OptionalDeps: ElvUI, DBM-Core, ElvUI_GuildDKP

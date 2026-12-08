@@ -1,0 +1,6 @@
+## Interface: 30300
+## Title: Mortoizes_RaidFails - Documentation
+## Version: 0.10.0-RC6
+## Dependencies: Mortoizes_RaidFails
+## LoadOnDemand: 1
+GuideData.lua

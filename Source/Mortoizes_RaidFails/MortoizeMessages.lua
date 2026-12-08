@@ -1,6 +1,11 @@
 -- Generated from docs/messages.json; run Development/localization.py.
 local L=_G["Mortoizes_RaidFails_DocumentationLocale"]
-L.catalogs["enUS"]={
+local factories={}
+setmetatable(L.catalogs,{__index=function(t,code)
+ local build=factories[code];if not build then return end
+ local value=build();factories[code]=nil;rawset(t,code,value);return value
+end})
+factories["enUS"]=function()return {
  ["ACTIVE_TANK_MAY_HOLD_POSITION_4A3EE2E3"]="Active tank may hold position",
  ["AFTER_ENCOUNTER_2CD93AB2"]="After encounter",
  ["ALL_RETAINED_D81AE686"]="All retained",
@@ -146,8 +151,8 @@ L.catalogs["enUS"]={
  ["SHOW_MINIMAP_BUTTON_9F2D9805"]="Show minimap button",
  ["STORED_PULL_UNAVAILABLE_ORIGINAL_ARCHIVE_RETAINED_458DCD5E"]="Stored pull unavailable; original archive retained",
  ["SUMMARY_TIMING_BA0FD43B"]="Summary timing",
-}
-L.catalogs["huHU"]={
+} end
+factories["huHU"]=function()return {
  ["ACTIVE_TANK_MAY_HOLD_POSITION_4A3EE2E3"]="Az aktív tartály megtarthatja a helyzetét",
  ["AFTER_ENCOUNTER_2CD93AB2"]="Találkozás után",
  ["ALL_RETAINED_D81AE686"]="Minden megtartott",
@@ -293,8 +298,8 @@ L.catalogs["huHU"]={
  ["SHOW_MINIMAP_BUTTON_9F2D9805"]="A minimumbeállító gomb megjelenítése",
  ["STORED_PULL_UNAVAILABLE_ORIGINAL_ARCHIVE_RETAINED_458DCD5E"]="Tárolt húzza nem érhető el; eredeti archívum megtartva",
  ["SUMMARY_TIMING_BA0FD43B"]="Összefoglaló időzítés",
-}
-L.catalogs["deDE"]={
+} end
+factories["deDE"]=function()return {
  ["ACTIVE_TANK_MAY_HOLD_POSITION_4A3EE2E3"]="Aktiver Tank kann Position halten",
  ["AFTER_ENCOUNTER_2CD93AB2"]="Nach der Begegnung",
  ["ALL_RETAINED_D81AE686"]="Alle Einbehaltenen",
@@ -440,8 +445,8 @@ L.catalogs["deDE"]={
  ["SHOW_MINIMAP_BUTTON_9F2D9805"]="Schaltfläche „Minikarte anzeigen“.",
  ["STORED_PULL_UNAVAILABLE_ORIGINAL_ARCHIVE_RETAINED_458DCD5E"]="Gespeicherter Pull nicht verfügbar; Originalarchiv beibehalten",
  ["SUMMARY_TIMING_BA0FD43B"]="Zusammenfassender Zeitplan",
-}
-L.catalogs["frFR"]={
+} end
+factories["frFR"]=function()return {
  ["ACTIVE_TANK_MAY_HOLD_POSITION_4A3EE2E3"]="La citerne active peut rester en position",
  ["AFTER_ENCOUNTER_2CD93AB2"]="Après la rencontre",
  ["ALL_RETAINED_D81AE686"]="Tous conservés",
@@ -587,8 +592,8 @@ L.catalogs["frFR"]={
  ["SHOW_MINIMAP_BUTTON_9F2D9805"]="Afficher le bouton de la mini-carte",
  ["STORED_PULL_UNAVAILABLE_ORIGINAL_ARCHIVE_RETAINED_458DCD5E"]="Tire stocké non disponible; archive originale conservée",
  ["SUMMARY_TIMING_BA0FD43B"]="Calendrier sommaire",
-}
-L.catalogs["esES"]={
+} end
+factories["esES"]=function()return {
  ["ACTIVE_TANK_MAY_HOLD_POSITION_4A3EE2E3"]="El tanque activo puede mantener la posición",
  ["AFTER_ENCOUNTER_2CD93AB2"]="Después del encuentro",
  ["ALL_RETAINED_D81AE686"]="Todos los retenidos",
@@ -734,8 +739,8 @@ L.catalogs["esES"]={
  ["SHOW_MINIMAP_BUTTON_9F2D9805"]="Mostrar botón de minimapa",
  ["STORED_PULL_UNAVAILABLE_ORIGINAL_ARCHIVE_RETAINED_458DCD5E"]="Guardado tira indisponible; archivo original retenido",
  ["SUMMARY_TIMING_BA0FD43B"]="Calendario sinóptico",
-}
-L.catalogs["esMX"]={
+} end
+factories["esMX"]=function()return {
  ["ACTIVE_TANK_MAY_HOLD_POSITION_4A3EE2E3"]="El tanque activo puede mantener la posición",
  ["AFTER_ENCOUNTER_2CD93AB2"]="Después del encuentro",
  ["ALL_RETAINED_D81AE686"]="Todos los retenidos",
@@ -881,8 +886,8 @@ L.catalogs["esMX"]={
  ["SHOW_MINIMAP_BUTTON_9F2D9805"]="Mostrar botón de minimapa",
  ["STORED_PULL_UNAVAILABLE_ORIGINAL_ARCHIVE_RETAINED_458DCD5E"]="Guardado tira indisponible; archivo original retenido",
  ["SUMMARY_TIMING_BA0FD43B"]="Calendario sinóptico",
-}
-L.catalogs["ruRU"]={
+} end
+factories["ruRU"]=function()return {
  ["ACTIVE_TANK_MAY_HOLD_POSITION_4A3EE2E3"]="Активный танк может удерживать положение",
  ["AFTER_ENCOUNTER_2CD93AB2"]="После встречи",
  ["ALL_RETAINED_D81AE686"]="Все сохраненные",
@@ -1028,8 +1033,8 @@ L.catalogs["ruRU"]={
  ["SHOW_MINIMAP_BUTTON_9F2D9805"]="Показать кнопку мини-карты",
  ["STORED_PULL_UNAVAILABLE_ORIGINAL_ARCHIVE_RETAINED_458DCD5E"]="Хранилище недоступно; оригинальный архив сохранен",
  ["SUMMARY_TIMING_BA0FD43B"]="Сроки представления резюме",
-}
-L.catalogs["koKR"]={
+} end
+factories["koKR"]=function()return {
  ["ACTIVE_TANK_MAY_HOLD_POSITION_4A3EE2E3"]="능동 탱크는 위치를 붙들지도 모릅니다",
  ["AFTER_ENCOUNTER_2CD93AB2"]="만남 후",
  ["ALL_RETAINED_D81AE686"]="모든 유지",
@@ -1175,8 +1180,8 @@ L.catalogs["koKR"]={
  ["SHOW_MINIMAP_BUTTON_9F2D9805"]="미니맵 버튼 표시",
  ["STORED_PULL_UNAVAILABLE_ORIGINAL_ARCHIVE_RETAINED_458DCD5E"]="저장된 잡아당기기 unavailable; 본래 아치 유지되는",
  ["SUMMARY_TIMING_BA0FD43B"]="회사 소개",
-}
-L.catalogs["zhCN"]={
+} end
+factories["zhCN"]=function()return {
  ["ACTIVE_TANK_MAY_HOLD_POSITION_4A3EE2E3"]="现役坦克可保持位置",
  ["AFTER_ENCOUNTER_2CD93AB2"]="遇到后",
  ["ALL_RETAINED_D81AE686"]="全部保留",
@@ -1322,8 +1327,8 @@ L.catalogs["zhCN"]={
  ["SHOW_MINIMAP_BUTTON_9F2D9805"]="显示小地图按钮",
  ["STORED_PULL_UNAVAILABLE_ORIGINAL_ARCHIVE_RETAINED_458DCD5E"]="无法保存拖曳; 保留了原始归档",
  ["SUMMARY_TIMING_BA0FD43B"]="总结时间",
-}
-L.catalogs["zhTW"]={
+} end
+factories["zhTW"]=function()return {
  ["ACTIVE_TANK_MAY_HOLD_POSITION_4A3EE2E3"]="現役坦克可保持位置",
  ["AFTER_ENCOUNTER_2CD93AB2"]="遇到後",
  ["ALL_RETAINED_D81AE686"]="全部保留",
@@ -1469,7 +1474,7 @@ L.catalogs["zhTW"]={
  ["SHOW_MINIMAP_BUTTON_9F2D9805"]="顯示小地圖按鈕",
  ["STORED_PULL_UNAVAILABLE_ORIGINAL_ARCHIVE_RETAINED_458DCD5E"]="無法儲存拖曳; 保留了原始歸檔",
  ["SUMMARY_TIMING_BA0FD43B"]="總結時間",
-}
+} end
 L.englishIndex={
  [" DKP."]="DKP_F674CE64",
  [" Evidence and decision history are retained."]="EVIDENCE_AND_DECISION_HISTORY_ARE_RETAINED_5DCD7EDA",

@@ -2,7 +2,7 @@
 ## Title: Mortoize's Raid Fails - Naxxramas
 ## Notes: Automatically loaded raid observations for Naxxramas.
 ## Author: Mortoize
-## Version: 0.10.0-RC5
+## Version: 0.10.0-RC6
 ## LoadOnDemand: 1
 ## Dependencies: Mortoizes_RaidFails
 ## X-Part-Of: ElvUI
