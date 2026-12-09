@@ -16,6 +16,7 @@ Addonordner:
 - `Mortoizes_RaidFails_TrialOfTheCrusader`
 - `Mortoizes_RaidFails_Ulduar`
 - `Mortoizes_RaidFails_VaultOfArchavon`
+- `Mortoizes_RaidFails_Documentation`
 
 Sichern Sie SavedVariables mit dem Client, der vor einem Update geschlossen wurde. Primär gespeicherte Variablen: MortoizesRaidFailsDB, MortoizesRaidFailsCharDB. Modulordner und alte Einstellungen aufbewahren; WTF nicht mit Dateien anderer überschreiben.
 

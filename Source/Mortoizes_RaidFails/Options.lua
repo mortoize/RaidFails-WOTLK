@@ -113,7 +113,7 @@ function M:DesignOptions(root)
             note={type="description",order=2,width="full",name=function() return __m("Own 32 px round artwork. An active button dock owns its position; existing minimap position is retained.") end}}),
         mouse=group("Mouse actions",2,{
             left={type="description",order=1,width="full",name=function() return __m("Left click: Open Raid Fails") end},
-            right={type="select",order=2,name=function() return __m("Right click") end,values={menu="Quick menu",open="Open Raid Fails"},get=function() return M.char.launcherRightAction or "menu" end,set=function(_,v) M.char.launcherRightAction=v end},
+            right={type="select",order=2,name=function() return __m("Right click") end,values=function() return {settings=M:Text("Settings","Beállítások"),open=__m("Open Raid Fails")} end,get=function() return M:LauncherRightAction() end,set=function(_,v) if v=="settings" or v=="open" then M.char.launcherRightAction=v end end},
             modifiers={type="description",order=3,width="full",name=function() return __m("Alt + Left: Settings\nShift + Left: Latest encounter summary\nMultiple modifiers and middle click have no action.") end}}),
         window=group("Window appearance",3,{
             note={type="description",order=1,width="full",name=function() return __m("Native ElvUI profile font and templates. Gold sections, blue selection and active text input. Existing window size and position are retained; fonts are not scaled down.") end}})

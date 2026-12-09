@@ -16,6 +16,7 @@ Carpetas de los addons:
 - `Mortoizes_RaidFails_TrialOfTheCrusader`
 - `Mortoizes_RaidFails_Ulduar`
 - `Mortoizes_RaidFails_VaultOfArchavon`
+- `Mortoizes_RaidFails_Documentation`
 
 Retrocede GuardarVariables con el cliente cerrado antes de una actualización. Principales variables almacenadas: MortoizasRaidFailsDB, MortoizesRaidFailsCharDB. Preserve carpetas de módulos y configuraciones antiguas; no sobreescribir WTF con los archivos de otra persona.
 

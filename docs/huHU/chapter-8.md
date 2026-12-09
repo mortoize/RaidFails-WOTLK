@@ -1,7 +1,7 @@
-# Demo / vizuális vizsgálat
+# Demó és vizuális próba
 
-Használjon több > Load demo vagy /mrf demo külső harc és egy aktív találkozás. Három kitalált húzás elég megfigyelések görgetés, közös részvétel, részleges jóváhagyott/excluded Példák, idővonal feljegyzések és a megbízási eredmények. Nincs valós történelem, szabály vagy sorozatszám változik.
+Harcon és aktív encounteren kívül válaszd a Továbbiak > Demó betöltése lehetőséget vagy a /mrf demo parancsot. Három kitalált pull ad görgethető megfigyeléseket, közös érintettséget, részlegesen jóváhagyott és kizárt példákat, idővonalat és kiosztási eredményt. Valódi előzmény, szabály vagy sorszám nem változik.
 
-Próbálja felül! > egy játékos > Előfordulások > Egy játékos áttekintése > indoklás > Büntetés jóváhagyása. Vizsgáld meg a negatívot DKP szankció DKP büntetések. Használja More > Összefoglaló, vagy /mrf after, hogy nyissa meg a kompakt ablak. Teljes felülvizsgálat visszatér ugyanarra a találkozási és döntési adatok. Átméretezi a fő ablakot, és ellenőrizze, hogy a natív profil betűtípus olvasható marad.
+Próbáld ki: Áttekintés > játékos > Incidensek > játékos ellenőrzése > indoklás > Büntetés jóváhagyása. A DKP-büntetések nézetben ellenőrizd a negatív összeget. A Továbbiak > Encounterösszefoglaló vagy a /mrf after a kompakt ablakot nyitja. A Teljes ellenőrzés ugyanahhoz az encounterhez és döntésekhez tér vissza. Méretezd át a főablakot, és ellenőrizd a profilfont olvashatóságát.
 
-A tiszta demo csak a kitalált példákat távolítja el. A betöltés újra visszaállítja őket. Minden demo adat csak memory- és eltűnik az újratöltés során; nem lehet levonni a demo büntetést. ElvUI profilbetűtípus és a villa őshonos bőrsegítő.
+A Demó törlése csak a kitalált példákat távolítja el. Új betöltéskor alaphelyzetbe kerülnek. A demó csak memóriában él, reloadkor eltűnik, és büntetéséből nem lehet levonás. A felület az ElvUI profilfontját és a fork natív skinsegédeit használja.

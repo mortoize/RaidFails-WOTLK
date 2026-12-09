@@ -1,6 +1,7 @@
 -- Generated raid payload; no frames, SavedVariables, polling or protected operations.
 local M=MortoizesRaidFails
-local ok,why=M:RegisterRaidPack("Onyxia","0.9.1-RC2",{
+local ok,why=M:RegisterRaidPack("Onyxia","0.10.0-RC8",{
+["apiVersion"]=1,
 ["contextSpells"]={[68868]=true,[68958]=true,[68970]=true,[69286]=true},
 ["damageRules"]={},
 ["destinationNPC"]={},

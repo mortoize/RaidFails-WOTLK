@@ -1,8 +1,8 @@
 ## Interface: 30300
-## Title: Mortoize's Raid Fails - The Ruby Sanctum
+## Title: |cff76b8e7Mortoize's|r |cffd7b56dRaid Fails|r - The Ruby Sanctum
 ## Notes: Automatically loaded raid observations for The Ruby Sanctum.
 ## Author: Mortoize
-## Version: 0.10.0-RC6
+## Version: 0.10.1
 ## LoadOnDemand: 1
 ## Dependencies: Mortoizes_RaidFails
 ## X-Part-Of: ElvUI

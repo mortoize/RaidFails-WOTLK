@@ -1,6 +1,6 @@
 # Mortoizes_RaidFails — Español (España)
 
-> Documentación de la versión `0.10.0-RC5` (versión preliminar RC).
+> Documentación de la versión `0.10.1` (versión estable).
 
 - [Instalación y actualizaciones](installation.md)
 - [Comenzar](chapter-1.md)

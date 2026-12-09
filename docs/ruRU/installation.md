@@ -16,6 +16,7 @@
 - `Mortoizes_RaidFails_TrialOfTheCrusader`
 - `Mortoizes_RaidFails_Ulduar`
 - `Mortoizes_RaidFails_VaultOfArchavon`
+- `Mortoizes_RaidFails_Documentation`
 
 Резервное копирование сохраненных переменных с клиентом, закрытым перед обновлением. Основные хранимые переменные: MortoizesRaidFailsDB, MortoizesRaidFailsCharDB. Сохраните папки модулей и старые настройки; не перезаписывайте WTF с чужими файлами.
 

@@ -1,6 +1,7 @@
 -- Generated raid payload; no frames, SavedVariables, polling or protected operations.
 local M=MortoizesRaidFails
-local ok,why=M:RegisterRaidPack("RubySanctum","0.9.1-RC2",{
+local ok,why=M:RegisterRaidPack("RubySanctum","0.10.0-RC8",{
+["apiVersion"]=1,
 ["contextSpells"]={},
 ["damageRules"]={[74648]="Fail_Halion_MeteorStrike",[75877]="Fail_Halion_MeteorStrike",[75878]="Fail_Halion_MeteorStrike",[75879]="Fail_Halion_MeteorStrike",[75947]="Fail_Halion_MeteorStrike",[75948]="Fail_Halion_MeteorStrike",[75949]="Fail_Halion_MeteorStrike",[75950]="Fail_Halion_MeteorStrike",[75951]="Fail_Halion_MeteorStrike",[75952]="Fail_Halion_MeteorStrike",[77846]="HALION_CUTTER"},
 ["destinationNPC"]={},

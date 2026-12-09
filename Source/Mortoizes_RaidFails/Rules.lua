@@ -2,15 +2,18 @@ local M=MortoizesRaidFails
 -- Native 3.3.5 LoadOnDemand manager. Kept in Rules.lua for cached core TOCs.
 M.damageRules={};M.researchRoutes={};M.contextSpells={};M.mechanicRules={}
 M.raidPacks={};M.raidModuleErrors={};M.loadingRaidModules={}
+M.raidPackApiVersion=1
 function M:RegisterRaidPack(key,version,data)
     local descriptor=self.raidModules and self.raidModules[key]
-    if not descriptor or version~=self.version then return nil,'Raid module version mismatch; install the complete matching package and restart the client' end
+    if not descriptor then return nil,'Unknown raid module' end
+    -- Release labels are provenance. The payload ABI and catalog define compatibility.
+    if type(data)~='table' or data.apiVersion~=nil and data.apiVersion~=self.raidPackApiVersion then return nil,'Unsupported raid module API' end
     if self.raidPacks[key] then return true end
     if type(data)~='table' or type(data.rules)~='table' then return nil,'Invalid raid module payload' end
     local function owned(id) return descriptor.rules[id] and data.rules[id] end
     for id in pairs(descriptor.rules) do
         local rule=data.rules[id];local meta=self.rules[id]
-        if type(rule)~='table' or type(rule.spells)~='table' or rule.en~=meta.en or rule.boss~=meta.boss or (rule.supported~=false)~=(meta.supported~=false) then return nil,'Raid catalog mismatch: '..id end
+        if type(rule)~='table' or type(meta)~='table' or type(rule.spells)~='table' or rule.en~=meta.en or rule.boss~=meta.boss or (rule.supported~=false)~=(meta.supported~=false) then return nil,'Raid catalog mismatch: '..id end
     end
     for id in pairs(data.rules) do if not descriptor.rules[id] then return nil,'Foreign raid rule: '..tostring(id) end end
     for _,field in ipairs({'damageRules','researchRoutes','contextSpells','mechanicRules','numericGates','sharedRules','episodeKeys','destinationNPC','specialRoutes','positiveRules'}) do
@@ -49,6 +52,7 @@ function M:RegisterRaidPack(key,version,data)
     end
     for spell in pairs(data.contextSpells) do self.contextSpells[spell]=true end
     for id,spec in pairs(data.mechanicRules) do self.mechanicRules[id]=spec end
+    data.sourceVersion=version
     self.raidPacks[key]=data;self.raidModuleErrors[key]=nil;self:Notify();return true
 end
 function M:EnsureRaidPack(key)

@@ -16,6 +16,7 @@
 - `Mortoizes_RaidFails_TrialOfTheCrusader`
 - `Mortoizes_RaidFails_Ulduar`
 - `Mortoizes_RaidFails_VaultOfArchavon`
+- `Mortoizes_RaidFails_Documentation`
 
 在更新前关闭客户端后备份SavedVariables.  主存储变量:莫托izesRaidFailsDB,莫托izesRaidFailsCharDB. 保存模块文件夹和旧设置; 不要覆盖其它文件的 WTF 。
 

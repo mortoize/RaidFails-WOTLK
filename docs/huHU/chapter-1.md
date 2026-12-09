@@ -1,7 +1,7 @@
-# Kezdődik.
+# Első lépések
 
-Raid Fails rögzíti razziás megfigyelések és támogatja a kézi felülvizsgálat után főnök találkozások. Nyílt /mrf áttekintés, incidensek és DKP büntetések. Az alapértelmezett fő panel 760 x 520 UI egységek kompakt egysoros áttekintő sorokkal. Hoover egy sor a mechanika; kattintson a megfelelő incidensek ellenőrzésére. Válassza ki, hogy kiválaszt egy vagy több megtartott találkozás, beleértve a kills és törli, egy szomszédos dokkban. Csak rögzített, tárolt adatok szerepelnek; ez nem bizonyítja a teljes raid lefedettség.
+A Raid Fails raidmegfigyeléseket rögzít, és bossencounter után kézi ellenőrzést biztosít. A /mrf az Áttekintés, Incidensek és DKP-büntetések nézetet nyitja. Az alapablak 760 x 520 UI-egység, kompakt, egysoros áttekintéssel. Rámutatással a mechanikák, kattintással a kapcsolódó incidensek láthatók. A Pullok kiválasztása oldalsó panelen egy vagy több megőrzött kill és wipe választható. Csak a megőrzött adatok szerepelnek; ez nem igazol teljes raidlefedettséget.
 
-A megfigyelések és a kívánt szabályok összegyűjtése az alábbi címen: ElvUI beállítások. DBM biztosítja a találkozás életciklusa és tulajdonosa harci naplózás. Töltse demo alatt More, vagy használat /mrf demo, hogy vizsgálja meg három elszigetelt fikciós találkozások. Demo döntések soha nem módosítja a valódi történelem vagy egyensúlyok.
+Az ElvUI beállításaiban engedélyezd a Megfigyelések gyűjtése opciót és a kívánt Szabályokat. Az encounter életciklusát és a combat log rögzítését a DBM kezeli. A Továbbiak > Demó betöltése vagy a /mrf demo három elkülönített, kitalált encountert ad a próbához. A demódöntések nem módosítják a valódi előzményeket vagy egyenlegeket.
 
-A rögzített megfigyelési kapcsolat a játékosok egy hatást. Ez nem automatikusan azonosítja a személyes felelősség. Ez a kiadás tárolja felülvizsgálati döntések és büntető előzetes; nem vonja le DKP vagy szinkronizálja az ügyfelek közötti értékeléseket.
+A megfigyelés egy hatáshoz kapcsol játékosokat; a személyes felelősséget nem állapítja meg automatikusan. Ez a kiadás ellenőrzési döntéseket és büntetési előnézetet tárol. DKP-t nem von le, és az ellenőrzést nem szinkronizálja a kliensek között.

@@ -133,7 +133,7 @@ function M:LauncherTooltip(t)
     local title="|cff76b8e7Mortoize's|r |cffd7b56dRaid Fails|r · v"..(self.version or "")
     if t.SetText then t:SetText(title,215/255,181/255,109/255) else t:AddLine(title,215/255,181/255,109/255) end
     t:AddLine(__m("Left click: Open Raid Fails"),.85,.85,.85)
-    t:AddLine(__m("Right click: ")..(self.char.launcherRightAction=="open" and __m("Open Raid Fails") or __m("Quick menu")),.85,.85,.85)
+    t:AddLine(__m("Right click: ")..(self:LauncherRightAction()=="open" and __m("Open Raid Fails") or self:Text("Settings","Beállítások")),.85,.85,.85)
     t:AddLine(__m("Alt + Left: Settings"),.85,.85,.85);t:AddLine(__m("Shift + Left: Latest encounter summary"),.85,.85,.85)
     local b=self.minimapButton
     t:AddLine(b and b:GetParent()~=Minimap and __m("Position owned by the button dock.") or __m("Drag to move the minimap icon."),118/255,184/255,231/255)
@@ -142,6 +142,10 @@ function M:OpenLatestEncounter()
     local p=self:UIPulls()[1]
     if p then self:ShowAfterEncounter(p) else self:Print(__m("No recorded encounter is available.")) end
 end
+function M:LauncherRightAction()
+    if self.char.launcherRightAction~="open" then self.char.launcherRightAction="settings" end
+    return self.char.launcherRightAction
+end
 function M:LauncherClick(button,mouse)
     if button and (button.mrfDragging or button.isMoving or GetTime()<(button.mrfSuppressClickUntil or 0)) then return end
     local shift=IsShiftKeyDown and IsShiftKeyDown();local ctrl=IsControlKeyDown and IsControlKeyDown();local alt=IsAltKeyDown and IsAltKeyDown()
@@ -149,7 +153,7 @@ function M:LauncherClick(button,mouse)
     if mouse=="LeftButton" then
         if alt then self:OpenConfiguration("appearance") elseif shift then self:OpenLatestEncounter() else self:ShowUI() end
     elseif mouse=="RightButton" and not shift and not alt then
-        if self.char.launcherRightAction=="open" then self:ShowUI() else self:ToggleLauncherMenu(button) end
+        if self:LauncherRightAction()=="open" then self:ShowUI() else self:OpenConfiguration("appearance") end
     end
 end
 function M:StyleMinimap()

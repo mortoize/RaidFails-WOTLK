@@ -1,6 +1,7 @@
 -- Generated raid payload; no frames, SavedVariables, polling or protected operations.
 local M=MortoizesRaidFails
-local ok,why=M:RegisterRaidPack("ObsidianSanctum","0.9.1-RC2",{
+local ok,why=M:RegisterRaidPack("ObsidianSanctum","0.10.0-RC8",{
+["apiVersion"]=1,
 ["contextSpells"]={[56908]=true,[57491]=true,[57581]=true},
 ["damageRules"]={},
 ["destinationNPC"]={},

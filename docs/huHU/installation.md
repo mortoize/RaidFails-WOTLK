@@ -16,6 +16,7 @@ Addonmappák:
 - `Mortoizes_RaidFails_TrialOfTheCrusader`
 - `Mortoizes_RaidFails_Ulduar`
 - `Mortoizes_RaidFails_VaultOfArchavon`
+- `Mortoizes_RaidFails_Documentation`
 
 Frissítés előtt bezárt kliens mellett mentsd a SavedVariables-fájlokat. A fő mentett változók: MortoizesRaidFailsDB, MortoizesRaidFailsCharDB. A modulmappák és beállítások megőrzendők; más játékos WTF-fájljaival ne írd felül őket.
 

@@ -1,3 +1,21 @@
+## 0.10.1 - 2026-12-09
+
+Stable release of the latest maintained 0.10.0-RC9 candidate, with audited documentation and installer metadata. Original-WotLK APIs, storage ownership, protocols and optional capability contracts are preserved; addon release labels may differ. Required interoperability and product regressions are rerun for this release. Native server/raid/render acceptance is documented separately.
+
+# 0.10.0-RC8 — local raid integration repair, 2026-12-09
+
+## 0.10.0-RC9 (local candidate)
+
+Unified product display colors in configuration, runtime headings and addon labels; preserve original names, locales and profile fonts. Remove minimap quick menu; migrate its legacy binding to settings while retaining explicit Open and modifier actions.
+
+Validation: portable Lua 5.1 and product CI; native-client rendering remains separate.
+
+Accept independently versioned raid packs through payload ABI1 and complete catalog validation; regenerate all9 pack payloads.
+
+## 0.10.0-RC7 — 2026-12-09 (local RC)
+
+Hungarian terminology and help corrections; preserve English WoW terms and multilingual aliases. Bound addon-owned button captions without changing the profile font. Existing gameplay/data/protocol contracts remain unchanged. Offline checks and native-client acceptance are separate.
+
 ## 0.10.0-RC6 - 2026-12-07 (local, unpublished)
 
 

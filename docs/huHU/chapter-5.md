@@ -1,7 +1,7 @@
-# DKP szankciók és engedélyek
+# DKP-büntetések és jogosultságok
 
-DKP a szankciók kijelzése jóváhagyott levonások mínusz jelöléssel, mint például -25 DKP, és nem levonható státusz. A találkozás perlejátszó sapkája érvényes a jóváhagyott összegekre. Ha több húzást is kiválasztottak, minden egyes húzást először zárnak le, és ezek az eredmények hozzáadódnak. Nincs egyetlen kupak az egész razziák kiválasztása során.
+A DKP-büntetések a jóváhagyott levonásokat mínuszjellel, például -25 DKP, és Nincs levonva állapottal mutatja. A játékosonkénti korlát encounterenként érvényes. Több pullnál előbb külön alkalmazza a korlátot, majd összeadja az eredményeket. A teljes raidkijelölésre nincs közös korlát.
 
-A szankciók alkalmazása nem lehetséges: ennek az építménynek nincs kompatibilis GuildDKP büntető adapter. Tiszti Megjegyzés engedély és RL rang nem hoz létre egyet. Meglévő pénzügyi politika értékek megmaradnak, de nincs cild megjegyzés, egyenleg vagy tranzakció van írva.
+A Büntetések alkalmazása letiltott: ebben a kiadásban nincs kompatibilis GuildDKP-büntetésadapter. Officer Note jog és RL-rang ezt nem pótolja. A korábbi pénzügyi szabályok megmaradnak, de az addon nem ír guildnote-ot, egyenleget vagy tranzakciót.
 
-A jövőbeli író kell ellenőrizni hatóság, banki feltérképezése, folyó egyenlege és elismerést keresztül GuildDKP. Raid Fails nem kerüli meg azt. Jóváhagyott, függőben lévő és már végrehajtott levonások külön kell maradnia, ha a pénzügyi integráció hozzá. Demo adatok soha nem pénzügyi támogatható.
+Egy későbbi pénzügyi írónak a GuildDKP-n keresztül kell ellenőriznie a jogosultságot, bankkötést, aktuális egyenleget és visszaigazolást. A Raid Fails ezt nem kerülheti meg. A jóváhagyott, függő és már végrehajtott levonást külön kell kezelni. Demóadatból soha nem lehet pénzügyi művelet.

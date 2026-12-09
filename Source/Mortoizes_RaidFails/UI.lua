@@ -35,6 +35,7 @@ local function button(parent,title,width,fn)
     local b=CreateFrame("Button",nil,parent,"UIPanelButtonTemplate");b:SetSize(width or 110,22);b:SetText(title)
     local s=skins();if s and s.HandleButton then s:HandleButton(b) elseif b.SetTemplate then b:SetTemplate("Default") end
     local fs=b:GetFontString();if fs then font(fs);U.fonts[#U.fonts+1]=fs end;b:SetScript("OnClick",fn)
+    local L=_G["Mortoizes_RaidFails_DocumentationLocale"];if L then L:FitButton(b)end
     b:HookScript("OnLeave",function() if b.mrfSelected then b:SetBackdropBorderColor(unpack(C.blue)) end end);return b
 end
 local function selectedButton(b,on)
@@ -842,16 +843,8 @@ end
 M:Subscribe("RaidFailsPresentation",function(event) if event=="PULL_OPEN" then M:HideSidekick();for _,f in pairs({M.window,M.afterWindow,M.archiveWindow,M.pullPicker}) do f:Hide() end;M.deferredAfterReview=nil;M.scopeIds=nil;M.scopeAnchor=nil end end)
 
 function M:ToggleLauncherMenu(anchor)
-    local f=self.launcherMenu
-    if f and f:IsShown() then f:Hide();return end
-    if not f then
-        f=window("MortoizesRaidFailsLauncherMenu",245,174,"launcherMenu");self.launcherMenu=f;f.titlebar:SetText(self.title)
-        local actions={{"Open Raid Fails",function() M:ShowUI() end},{"Latest encounter summary",function() M:OpenLatestEncounter() end},{"Settings",function() M:OpenConfiguration("appearance") end},{"Help",function() M:ShowHelp() end}}
-        f.buttons={};for n,entry in ipairs(actions) do local run=entry[2];local b=button(f,entry[1],220,function() f:Hide();run() end);f.buttons[n]=b end
-        f.layout=function() M:Section(f,"navigation","Quick menu",4,42,f:GetWidth()-8,126);for n,b in ipairs(f.buttons) do point(b,f,10,51+(n-1)*27,f:GetWidth()-20,23) end end
-    end
-    if anchor and anchor.GetCenter then f:ClearAllPoints();f:SetPoint("TOPRIGHT",anchor,"BOTTOMLEFT",-4,-4) end
-    f.layout();f:Show();f:Raise()
+    if self.launcherMenu then self.launcherMenu:Hide() end
+    return self:OpenConfiguration("appearance")
 end
 
 function M:ShowExport(value)

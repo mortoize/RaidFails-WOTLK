@@ -1,19 +1,19 @@
 # Mortoizes_RaidFails — Magyar
 
-> A `0.10.0-RC5` verzió dokumentációja (RC előkiadás).
+> A `0.10.1` verzió dokumentációja (stabil kiadás).
 
 - [Telepítés és frissítés](installation.md)
-- [Kezdődik.](chapter-1.md)
-- [Razzia / főnök szabályai](chapter-2.md)
-- [Incidensek és részvétel](chapter-3.md)
-- [Felülvizsgálat lépésről lépésre](chapter-4.md)
-- [DKP szankciók és engedélyek](chapter-5.md)
-- [Történelem és archiválás](chapter-6.md)
-- [Harci környezet és export](chapter-7.md)
-- [Demo / vizuális vizsgálat](chapter-8.md)
-- [Problémamegoldás](chapter-9.md)
-- [Parancsok / integrációk](chapter-10.md)
-- [A találkozás után és a külső addíciók](chapter-11.md)
+- [Első lépések](chapter-1.md)
+- [Szabályok raid és boss szerint](chapter-2.md)
+- [Incidensek és érintett játékosok](chapter-3.md)
+- [Ellenőrzés lépésenként](chapter-4.md)
+- [DKP-büntetések és jogosultságok](chapter-5.md)
+- [Előzmények és archiválás](chapter-6.md)
+- [Combatkontextus és export](chapter-7.md)
+- [Demó és vizuális próba](chapter-8.md)
+- [Hibaelhárítás](chapter-9.md)
+- [Parancsok és integrációk](chapter-10.md)
+- [Encounter után és külső addonok](chapter-11.md)
 - [Nyelvek és az EC súgó](localization.md)
 
 ## Fejlesztés támogatása

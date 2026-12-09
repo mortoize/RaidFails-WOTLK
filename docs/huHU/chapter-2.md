@@ -1,7 +1,7 @@
-# Razzia / főnök szabályai
+# Szabályok raid és boss szerint
 
-A szabályok razziát használnak./boss fa és egy kompakt lista a kiválasztott főnök. Monitor lehetővé teszi a munkaérzékelő. Katalógus csak azt jelenti, nincs detektort végrehajtani; hozzárendelése a DKP az összeg nem teszi lehetővé a gyűjtést. A megfigyelés nem bizonyítja a személyes felelősséget.
+A Szabályok raid/boss menüfát és a kijelölt boss kompakt listáját mutatja. A Figyelés működő detektort kapcsol be. A Csak katalógus jelzi, hogy még nincs detektor; DKP-összeg megadása nem indít adatgyűjtést. A megfigyelés támogatása nem igazolja a személyes felelősséget.
 
-Severity kitölti a kezdő levonás összege: Kisebb 10, Közepes 25, Major 50, Wipe- okozó 100. Írj be egy teljes 0-100-as felülírót közvetlenül. A súlyosság kiválasztása ismét helyettesíti az összeget annak alapértelmezett értékével. A törlés nem határozza meg automatikusan, hogy ki okozta.
+A súlyosság kezdő levonást ad: Enyhe 10, Közepes 25, Súlyos 50, Wipe-ot okozó 100. Egész 0–100 közötti értékkel felülírható. A súlyosság újbóli kiválasztása visszaállítja az alapösszeget. A wipe önmagában nem azonosítja az okozóját.
 
-Szabályok és ütközési sapkák rögzítve a húzás kezdetén. A változások a következő húzásra vonatkoznak. A globális büntető politika azonnal leállítja a húzó politikáját; a visszaforgatás nem állítja vissza visszamenőleg. Megmaradnak a meglévő elmentett értékek és politikai pillanatképek.
+A szabályok és az encounterkorlátok pullkezdéskor rögzülnek; a módosítások a következő pulltól érvényesek. A globális büntetési szabály kikapcsolása azonnal leállítja az adott pull szabályát. Visszakapcsoláskor nem aktiválódik visszamenőleg. A mentett értékek és szabálypillanatképek megmaradnak.

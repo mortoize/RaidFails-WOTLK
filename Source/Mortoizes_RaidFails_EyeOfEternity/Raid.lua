@@ -1,6 +1,7 @@
 -- Generated raid payload; no frames, SavedVariables, polling or protected operations.
 local M=MortoizesRaidFails
-local ok,why=M:RegisterRaidPack("EyeOfEternity","0.9.1-RC2",{
+local ok,why=M:RegisterRaidPack("EyeOfEternity","0.10.0-RC8",{
+["apiVersion"]=1,
 ["contextSpells"]={},
 ["damageRules"]={},
 ["destinationNPC"]={},

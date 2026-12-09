@@ -16,6 +16,7 @@ Addon folders:
 - `Mortoizes_RaidFails_TrialOfTheCrusader`
 - `Mortoizes_RaidFails_Ulduar`
 - `Mortoizes_RaidFails_VaultOfArchavon`
+- `Mortoizes_RaidFails_Documentation`
 
 Back up SavedVariables with the client closed before an update. Primary stored variables: MortoizesRaidFailsDB, MortoizesRaidFailsCharDB. Preserve module folders and old settings; do not overwrite WTF with someone else's files.
 

@@ -1,7 +1,7 @@
-# Harci környezet és export
+# Combatkontextus és export
 
-Áttekintés tartalmazza a Harc kontextust és a megbízásokat. A Kontextus feljegyzések tartalmazhatnak megszakításokat, diszpécsert, haláleseteket, feltámadásokat és kiválasztott bűbáj eseményeket. Minden találkozásnak megvan a maga időbeli eredete; a táblázat azonosítja a találkozást. Ez nem egy teljes harci napló.
+Az Áttekintés Combatkontextus és Kiosztások nézetet is tartalmaz. A kontextusban interruptok, dispellek, halálok, resurrectionök és kiválasztott spellesemények szerepelhetnek. Minden encounter saját időkezdettel rendelkezik; a táblázat jelzi, melyik encounterhez tartozik a sor. Ez nem teljes combat log.
 
-A hozzárendelési eredmények továbbra is gyártói jelentések: a SUCCESS, a DEVIATION, az ISMERETLEN ÉS a SZANKCIÓK nem válnak automatikusan szankcióvá. A Raid Cooldowsnak megvannak a megbízásai és az értékelésük. A Raid Fails nem ad varázsigéket, és nem is küld át játékosokat.
+A kiosztási eredmény a küldő addon jelentése: SUCCESS, DEVIATION, UNKNOWN és CANCELLED nem válik automatikusan büntetéssé. A kiosztást és értékelését a Raid Cooldowns kezeli. A Raid Fails nem castol spellt, és nem oszt át játékosokat.
 
-Bővebben > Az exportválasztás minden kiválasztott húzáshoz megnyit egy másolható szöveget, beleértve a bizonyítékokat, döntéseket, ellenőrzési felülvizsgálatokat, hozzárendelési kontextust, érvénytelen felülvizsgálásokat és a csepegtető adatszámlálókat. A tényleges vonzási korlátok továbbra is 500 incidenst, 24 bizonyítéksort / eseményt, 2000 kontextusbeli eseményt és 200 megbízási eredményt jelentenek. A szintetikus exportot kifejezetten DEMO jelöléssel látják el.
+A Továbbiak > Kijelölés exportálása minden kijelölt pull másolható adatait nyitja meg: bizonyíték, döntés, auditverzió, kiosztási kontextus, érvénytelenített ellenőrzés és kihagyottadat-számlálók. Valódi pullonként legfeljebb 500 incidens, incidensenként 24 bizonyítéksor, továbbá 2000 kontextusesemény és 200 kiosztási eredmény tárolható. A szintetikus export DEMO jelölést kap.

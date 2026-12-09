@@ -39,7 +39,7 @@
     },
     "INCIDENTS_NEED_REVIEW_7365E469": {
       "enUS": " incidents need review | ",
-      "huHU": " Az incidensek felülvizsgálata szükséges 124; ",
+      "huHU": " incidens ellenőrzésre vár | ",
       "deDE": " Vorfälle müssen überprüft werden! ",
       "frFR": " les incidents doivent être réexaminés ",
       "esES": " los incidentes que necesitan revisión ",
@@ -63,7 +63,7 @@
     },
     "SELECTED_ENCOUNTERS_RETAINED_RECORDS_ONLY_FULL_RAID_E1CD6EBE": {
       "enUS": " selected encounters | Retained records only; full raid coverage is not guaranteed.",
-      "huHU": " a kiválasztott találatok 124; Csak vezetett feljegyzések; teljes rajtaütésre vonatkozó lefedettség nem garantált.",
+      "huHU": " kijelölt encounter | Csak megőrzött rekordok; a teljes raid lefedettsége nem garantált.",
       "deDE": " Ausgewählte begegnungen nur aufzeichnungen behalten; eine vollständige raid-berichterstattung ist nicht garantiert.",
       "frFR": " des rencontres sélectionnées.Les dossiers conservés seulement; la couverture complète du raid n'est pas garantie.",
       "esES": " encuentros seleccionados | Registros retenidos solamente; cobertura de redada completa no está garantizada.",
@@ -87,7 +87,7 @@
     },
     "NOT_DEDUCTED_884C2EF5": {
       "enUS": " | Not deducted",
-      "huHU": " A 9601 vámtarifaszám alá tartozó összes felhasznált anyag teljes egészében előállított, elsősorban vagy kizárólag pamuttal keverve",
+      "huHU": " | Nincs levonva",
       "deDE": " | Nicht abgezogen",
       "frFR": " Non déduit",
       "esES": " Silencio No deducido",
@@ -147,7 +147,7 @@
     },
     "ACTIVE_TANK_MAY_HOLD_POSITION_4A3EE2E3": {
       "enUS": "Active tank may hold position",
-      "huHU": "Az aktív tartály megtarthatja a helyzetét",
+      "huHU": "Az aktív tank maradhat a helyén",
       "deDE": "Aktiver Tank kann Position halten",
       "frFR": "La citerne active peut rester en position",
       "esES": "El tanque activo puede mantener la posición",
@@ -531,7 +531,7 @@
     },
     "DEFAULT_REPORT_TO_SELF_AFTER_KILLS_AND_WIPES_REPORTS_F6E80020": {
       "enUS": "Default: report to Self after kills and wipes. Reports and the review panel are independent. Settings are captured at pull start; turning reporting off cancels queued output.",
-      "huHU": "Alapértelmezés: jelentkezz Selfnél, miután megöltél és letöröltél. A jelentések és a felülvizsgálati bizottság független. Beállítások rögzítve a húzza indításakor; kikapcsolása jelentés törli sorban kimenetet.",
+      "huHU": "Alapból kill és wipe után saját chatbe jelent. A jelentés és az ellenőrzőpanel külön működik. A beállítások pullkezdéskor rögzülnek; a jelentés kikapcsolása törli a várakozó kimenetet.",
       "deDE": "Standard: Melden Sie sich nach Kills und Tüchern. Die Berichte und das Review Panel sind unabhängig. Einstellungen werden beim Pull-Start erfasst; das Ausschalten des Berichts storniert die in der Warteschlange liegende Ausgabe.",
       "frFR": "Défaut : rapportez-vous à Self après avoir tué et essuyer. Les rapports et la commission d'examen sont indépendants. Les paramètres sont capturés au début du tirage; l'arrêt des rapports annule la sortie en attente.",
       "esES": "Default: reporte a Self después de matar y limpiar. Los informes y el grupo de examen son independientes. Los ajustes se capturan al principio de arranque; el apagado del reporte cancela la salida apagada.",
@@ -555,7 +555,7 @@
     },
     "EACH_RETAINED_RAID_INCLUDES_ALL_ITS_PULLS_RELOAD_RES_A17103EB": {
       "enUS": "Each retained raid includes all its pulls. Reload resumes the same raid. Leaving the raid group closes it after 30 seconds; leaving the instance alone does not. End the current raid here to start a separate visit to the same instance. Legacy history without raid IDs is discarded on migration; settings remain.",
-      "huHU": "Minden razzia magában foglalja az összes húzását. Az újratöltés is ugyanazt a rajtaütést követi. 30 másodperc múlva a rajtaütés után bezárul, az eset egyedül nem fog. Véget vetünk a jelenlegi rajtaütésnek, hogy egy külön látogatást tegyünk ugyanebben az esetben. Legacy történelem nélkül razziaazonosítók kidobják a migráció; beállítások maradnak.",
+      "huHU": "Minden megőrzött raid az összes pullját tartalmazza. Reload után ugyanaz a raid folytatódik. A raid elhagyása 30 másodperc után lezárja; önmagában az instance elhagyása nem. Ugyanott új látogatáshoz itt zárd le az aktuális raidet. Migráláskor a raidazonosító nélküli régi előzmények törlődnek, a beállítások megmaradnak.",
       "deDE": "Jeder behaltene Überfall beinhaltet alle seine Ziehungen. Reload nimmt den gleichen Raid wieder auf. Wenn Sie die Raid-Gruppe verlassen, wird sie nach 30 Sekunden geschlossen; das Verlassen der Instanz ist nicht möglich. Beenden Sie den aktuellen Raid hier, um einen separaten Besuch derselben Instanz zu beginnen. Legacy History ohne Raid IDs wird bei der Migration verworfen; Einstellungen bleiben.",
       "frFR": "Chaque raid retenu comprend toutes ses tractions. Recharger reprend le même raid.  Laisser le groupe de raid la ferme après 30 secondes, laissant l'instance seule ne le fait pas.  Terminez le raid actuel ici pour commencer une visite séparée à la même instance. L'histoire de l'héritage sans ID de raid est jetée sur la migration; les paramètres restent.",
       "esES": "Cada redada retenida incluye todas sus tiradas. Reload retoma la misma redada. Dejar el grupo de asalto lo cierra después de 30 segundos; dejar la instancia sola no. Fin de la redada actual aquí para comenzar una visita separada a la misma instancia. La historia del legado sin ID de redada es descartada en la migración; los ajustes permanecen.",
@@ -603,7 +603,7 @@
     },
     "END_CURRENT_RAID_A149F523": {
       "enUS": "End current raid",
-      "huHU": "A jelenlegi rajtaütés befejezése",
+      "huHU": "Aktuális raid lezárása",
       "deDE": "Ende des aktuellen Raids",
       "frFR": "Mettre fin au raid en cours",
       "esES": "Fin de la redada actual",
@@ -627,7 +627,7 @@
     },
     "EXPECTED_TANK_HITS_AND_ASSIGNED_SOAKS_ARE_CONTEXT_NO_1F3E6408": {
       "enUS": "Expected tank hits and assigned soaks are context, not personal failures. Native assigned role plus source-specific threat identifies the active tank. Missing evidence stays Unknown. Changes apply to the next pull.",
-      "huHU": "Várható tank találatok és kijelölt szappanok kontextus, nem személyes hibák. Az aktív tartályt az őslakos kijelölt szerepkör és a forrásspecifikus fenyegetés határozza meg. A hiányzó bizonyíték ismeretlen marad. A változások a következő húzásra vonatkoznak.",
+      "huHU": "A szándékosan fogadott tanktalálat és a kiosztott soak önmagában nem személyes hiba. Az aktív tankot a natív szerep és az adott támadóhoz tartozó threat azonosítja. Hiányzó adatnál az állapot Ismeretlen. A módosítások a következő pulltól érvényesek.",
       "deDE": "Erwartete Tanktreffer und zugewiesene Soaks sind Kontext, nicht persönliche Misserfolge. Native zugewiesene Rolle plus quellenspezifische Bedrohung identifiziert den aktiven Tank. Fehlende Beweise bleiben unbekannt. Änderungen gelten für den nächsten Pull.",
       "frFR": "Les coups de char attendus et les imprégnations attribuées sont des défaillances de contexte, et non des défaillances personnelles. Le rôle assigné par les autochtones et la menace propre à la source identifient le réservoir actif. Des preuves manquantes restent inconnues. Les changements s'appliquent à la prochaine traction.",
       "esES": "Los golpes de tanque esperados y los picos asignados son contexto, no fallas personales. El papel asignado a los nativos más la amenaza específica de origen identifica el tanque activo. La falta de pruebas sigue siendo desconocida. Los cambios se aplican a la siguiente tirada.",
@@ -1203,7 +1203,7 @@
     },
     "RL_AND_ASSISTANTS_CAN_REVIEW_LOCAL_OBSERVATIONS_ONLY_CB9BE825": {
       "enUS": "RL and assistants can review local observations. Only the raid leader automatically reports publicly; assistants may report manually. Demo reports are Self only. Review completion is not a DKP deduction. No network review synchronization.",
-      "huHU": "RL és asszisztensek felülvizsgálhatják a helyi megfigyeléseket. Csak a razziavezető automatikusan jelentést nyilvánosan; asszisztensek jelenthetnek manuálisan. Demo jelentések csak Self. Felülvizsgálat befejezése nem egy DKP Következtetés: nincs hálózati szinkronizáció.",
+      "huHU": "Az RL és az assistek átnézhetik a helyi megfigyeléseket. Automatikus nyilvános jelentést csak az RL küld; az assistek kézzel jelenthetnek. A demó csak saját chatbe ír. Az ellenőrzés lezárása nem von le DKP-t. Az ellenőrzés állapota nem szinkronizálódik a hálózaton.",
       "deDE": "RL und Assistenten können lokale Beobachtungen überprüfen. Nur der Raid-Führer meldet sich automatisch öffentlich; Assistenten können manuell berichten. Demo-Berichte sind nur Selbst. Der Abschluss der Überprüfung ist kein DKP-Abzug. Keine Synchronisierung der Netzwerküberprüfung.",
       "frFR": "RL et ses assistants peuvent examiner les observations locales.  Seul le chef du raid rend compte automatiquement publiquement; les assistants peuvent faire un rapport manuellement. Les rapports de démonstration ne sont que du Soi. L'achèvement de l'examen n'est pas une déduction DKP. Pas de synchronisation d'examen réseau.",
       "esES": "RL y asistentes pueden revisar las observaciones locales. Sólo el líder de la redada informa automáticamente públicamente; los asistentes pueden informar manualmente. Los informes de demo son el uno mismo. La terminación de la revisión no es una deducción DKP. No hay sincronización de revisión de la red.",
@@ -1227,7 +1227,7 @@
     },
     "RAID_MODULES_7D884AA7": {
       "enUS": "Raid modules",
-      "huHU": "Radiomodulok",
+      "huHU": "Raidmodulok",
       "deDE": "Raid-Module",
       "frFR": "Modules d ' atterrissage",
       "esES": "Módulos de raid",
@@ -1239,7 +1239,7 @@
     },
     "RAID_MODULES_LOAD_AUTOMATICALLY_ON_INSTANCE_ENTRY_OR_14A8A31B": {
       "enUS": "Raid modules load automatically on instance entry or before the first encounter. Settings and retained history use the core catalog without loading every raid. Loaded modules remain in memory until reload; only the current encounter processes events. Install all module folders beside the core and restart the client after adding them.",
-      "huHU": "A Raid modulok automatikusan töltődnek például belépéskor vagy az első találkozás előtt. Beállítások és megtartott történelem használja a magkatalógus betöltése nélkül minden rajtaütés. A betöltendő modulok az újratöltésig maradnak a memóriában; csak az aktuális találkozási folyamatok során történik az esemény. Telepítse az összes modulmappát a mag mellé, és azután indítsa újra az ügyfelet.",
+      "huHU": "A raidmodulok instance-belépéskor vagy az első encounter előtt töltődnek be. A beállítások és az előzmények az alapkatalógust használják, a többi raid betöltése nélkül. A betöltött modulok reloadig a memóriában maradnak; csak az aktuális encounter dolgozza fel az eseményeket. Az összes modulmappát az alapaddon mellé telepítsd, majd indítsd újra a klienst.",
       "deDE": "Raid-Module werden automatisch beim Instanzeintrag oder vor der ersten Begegnung geladen. Einstellungen und beibehaltene Geschichte verwenden den Kernkatalog, ohne jeden Raid zu laden. Geladene Module bleiben bis zum erneuten Laden im Speicher; nur die aktuelle Begegnung verarbeitet Ereignisse. Installieren Sie alle Modulordner neben dem Kern und starten Sie den Client nach dem Hinzufügen neu.",
       "frFR": "Les modules Raid se chargent automatiquement à l'entrée de l'instance ou avant la première rencontre. Les paramètres et l'historique conservé utilisent le catalogue de base sans charger chaque raid. Les modules chargés restent en mémoire jusqu'à recharger ; seul le courant de rencontre traite les événements. Installez tous les dossiers de module à côté du noyau et redémarrez le client après les avoir ajoutés.",
       "esES": "Los módulos Raid se cargan automáticamente en la entrada de instancia o antes del primer encuentro. Ajustes y historia retenida utilizan el catálogo de núcleo sin cargar cada redada. Los módulos cargados permanecen en memoria hasta que se recargan; sólo los eventos de encuentro actuales. Instalar todas las carpetas de módulo al lado del núcleo y reiniciar al cliente después de agregarlas.",
@@ -1311,7 +1311,7 @@
     },
     "RETAINED_RAIDS_INCLUDING_ACTIVE_BAD96DF0": {
       "enUS": "Retained raids (including active)",
-      "huHU": "Tartott razziák (beleértve az aktív támadásokat is)",
+      "huHU": "Megőrzött raidek (az aktívval együtt)",
       "deDE": "Retained Raids (auch aktiv)",
       "frFR": "raids en cours (y compris les raids actifs)",
       "esES": "Retened raids (including active)",
@@ -1335,7 +1335,7 @@
     },
     "REVIEW_CLOSED_NO_PENALTIES_A1CA154D": {
       "enUS": "Review closed | No penalties",
-      "huHU": "Felülvizsgálat lezárult 124; nincs szankció",
+      "huHU": "Ellenőrzés lezárva | Nincs büntetés",
       "deDE": "Review geschlossen | Keine Strafen",
       "frFR": "Révision clôturée",
       "esES": "Revisión cerrada Silencio No hay penalizaciones",
@@ -1467,7 +1467,7 @@
     },
     "SELECT_A_RAID_AND_BOSS_IN_THE_LEFT_TREE_ONLY_THAT_BO_1AE3A4B9": {
       "enUS": "Select a raid and boss in the left tree. Only that boss is displayed. Observation = working detector, not validated personal blame. Catalog only = detector not ported; monitoring cannot be enabled. Changes apply to the next pull.",
-      "huHU": "Válasszon ki egy rajtaütést és a bal oldali fára. Csak az a főnök látható. Observation = working detector, not valided personal blame. Katalógus csak = nem ellenőrzött detektor; a monitorozás nem lehetséges. A változások a következő húzásra vonatkoznak.",
+      "huHU": "A bal oldali fában válassz raidet és bosst. Csak a kiválasztott boss látszik. Megfigyelés: működő detektor, a személyes felelősség még nem igazolt. Csak katalógus: a detektor nincs átültetve, a figyelés nem kapcsolható be. A módosítások a következő pulltól érvényesek.",
       "deDE": "Wählen Sie einen Raid und Boss im linken Baum. Nur dieser Chef wird angezeigt. Beobachtung = funktionierender Detektor, nicht validierte persönliche Schuld. Nur Katalog = Detektor nicht portiert; Überwachung kann nicht aktiviert werden. Änderungen gelten für den nächsten Pull.",
       "frFR": "Sélectionnez un raid et un patron dans l'arbre gauche.  Seul ce patron est affiché. Observation = détecteur de travail, faute personnelle non validée. Catalogue seulement = détecteur non porté; la surveillance ne peut pas être activée. Les changements s'appliquent à la prochaine traction.",
       "esES": "Seleccione una redada y un jefe en el árbol izquierdo. Sólo ese jefe se muestra. Observación = detector de trabajo, no validada culpa personal. Catálogo sólo = detector no portado; el monitoreo no puede ser habilitado. Los cambios se aplican a la siguiente tirada.",
@@ -1914,5 +1914,21 @@
     "Use a supported language code outside combat and finish any active operation before changing language.": "LANGUAGE_BUSY",
     "Támogatott nyelvkódot adj meg, és nyelvváltás előtt fejezd be a harcot vagy az aktív műveletet.": "LANGUAGE_BUSY"
   },
-  "translation_notes": "Existing Hungarian retained. Additional locales use build-time machine translation with protected names, commands and format tokens. Addons and CI have no translation-service dependency."
+  "translation_notes": "Existing Hungarian retained. Additional locales use build-time machine translation with protected names, commands and format tokens. Addons and CI have no translation-service dependency.",
+  "reviewed_hungarian": [
+    "ACTIVE_TANK_MAY_HOLD_POSITION_4A3EE2E3",
+    "DEFAULT_REPORT_TO_SELF_AFTER_KILLS_AND_WIPES_REPORTS_F6E80020",
+    "EACH_RETAINED_RAID_INCLUDES_ALL_ITS_PULLS_RELOAD_RES_A17103EB",
+    "END_CURRENT_RAID_A149F523",
+    "EXPECTED_TANK_HITS_AND_ASSIGNED_SOAKS_ARE_CONTEXT_NO_1F3E6408",
+    "INCIDENTS_NEED_REVIEW_7365E469",
+    "NOT_DEDUCTED_884C2EF5",
+    "RAID_MODULES_7D884AA7",
+    "RAID_MODULES_LOAD_AUTOMATICALLY_ON_INSTANCE_ENTRY_OR_14A8A31B",
+    "RETAINED_RAIDS_INCLUDING_ACTIVE_BAD96DF0",
+    "REVIEW_CLOSED_NO_PENALTIES_A1CA154D",
+    "RL_AND_ASSISTANTS_CAN_REVIEW_LOCAL_OBSERVATIONS_ONLY_CB9BE825",
+    "SELECTED_ENCOUNTERS_RETAINED_RECORDS_ONLY_FULL_RAID_E1CD6EBE",
+    "SELECT_A_RAID_AND_BOSS_IN_THE_LEFT_TREE_ONLY_THAT_BO_1AE3A4B9"
+  ]
 }

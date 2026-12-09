@@ -1,6 +1,7 @@
 -- Generated raid payload; no frames, SavedVariables, polling or protected operations.
 local M=MortoizesRaidFails
-local ok,why=M:RegisterRaidPack("TrialOfTheCrusader","0.9.1-RC2",{
+local ok,why=M:RegisterRaidPack("TrialOfTheCrusader","0.10.0-RC8",{
+["apiVersion"]=1,
 ["contextSpells"]={[65946]=true,[66317]=true,[67060]=true,[67157]=true,[67173]=true,[67174]=true,[67205]=true,[67239]=true,[67240]=true,[67473]=true,[67475]=true,[67619]=true,[67620]=true,[67637]=true,[67639]=true,[67640]=true,[67860]=true,[68144]=true},
 ["damageRules"]={[66134]="ANUB_SHADOWSTRIKE",[67060]="JARAXXUS_INFERNO",[68128]="JARAXXUS_FLAME"},
 ["destinationNPC"]={},

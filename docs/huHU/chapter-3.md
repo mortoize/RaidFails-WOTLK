@@ -1,7 +1,7 @@
-# Incidensek és részvétel
+# Incidensek és érintett játékosok
 
-Az események az időt, a gépészetet, az érintett szereplőket és a haladást mutatják. Keresés neveket, helyesírási neveket és szabályazonosítók. A forrás és a review- state leomlások szűkítik az azonos kiválasztott kihúzási területet. Részben 1 / 3 azt jelenti, hogy a három szükséges játékos döntések egyike kerül rögzítésre; az esemény továbbra is Needs felülvizsgálat alatt áll.
+Az Incidensek időpontot, mechanikát, érintett játékosokat és ellenőrzési állapotot mutat. Név, spellnév és szabályazonosító kereshető. A forrás és az ellenőrzési állapot választói ugyanazokat a kijelölt pullokat szűrik. A Részleges 1/3 azt jelenti, hogy három szükséges játékosdöntésből egy készült el; az incidens továbbra is ellenőrzésre vár.
 
-Kattintson egy incidenst, hogy nyissa meg a felülvizsgálati ellenőr mellett a kompakt főpanel. Az események listája látható marad. Válassza húzza, More, export és közel büntetés nélkül használja ugyanazt az oldalsó dokk, egyszerre egy. A dokk a jobb oldalt részesíti előnyben, a bal oldalt a képernyő szélénél használja, és a tulajdonosával együtt mozog. Zárja be X-szel vagy meneküléssel. A bizonyítékok, a megbízások és a határozatok az ellenőrnél őrzött további részleteket tárnak fel.
+Kattints egy incidensre: az ellenőrzőpanel a főablak mellett nyílik, és az incidenslista látható marad. A Pullok kiválasztása, Továbbiak, export és büntetés nélküli lezárás ugyanazt az oldalsó helyet használja, egyszerre egy panellel. Alapból jobbra, a képernyő szélén balra kerül, és követi a főablakot. X vagy Escape zárja be. A Bizonyítékok, Kiosztás és Döntések további megőrzött adatokat mutatnak.
 
-Ismételt kullancsok és a közös hatások képezhetnek egy esemény. A részvétel különbözik a felelősségtől. A kár, a védettség vagy a hiányzó esemény önmagában nem határozza meg a pozíciót, szándékot vagy lehetőséget. A benyújtott bizonyítékokat és a lefedettség hiányosságait kifejezetten jelentik.
+Ismétlődő tickek és közös hatások egy incidensbe kerülhetnek. Az érintettség különbözik a felelősségtől. A sebzés, immunitás vagy egy hiányzó esemény önmagában nem igazolja a helyzetet, szándékot vagy cselekvési lehetőséget. A kihagyott adatokat és lefedettségi hiányokat külön jelzi a felület.

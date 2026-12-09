@@ -16,6 +16,7 @@ Dossiers des addons:
 - `Mortoizes_RaidFails_TrialOfTheCrusader`
 - `Mortoizes_RaidFails_Ulduar`
 - `Mortoizes_RaidFails_VaultOfArchavon`
+- `Mortoizes_RaidFails_Documentation`
 
 Sauvegardez SavedVariables avec le client fermé avant une mise à jour.  Principales variables stockées : MortoizesRaidFailsDB, MortoizesRaidFailsCharDB. Préserver les dossiers des modules et les anciens paramètres; ne pas écraser WTF avec les fichiers de quelqu'un d'autre.
 

@@ -1,6 +1,7 @@
 -- Generated raid payload; no frames, SavedVariables, polling or protected operations.
 local M=MortoizesRaidFails
-local ok,why=M:RegisterRaidPack("Ulduar","0.9.1-RC2",{
+local ok,why=M:RegisterRaidPack("Ulduar","0.10.0-RC8",{
+["apiVersion"]=1,
 ["contextSpells"]={[61969]=true,[62131]=true,[62188]=true,[62451]=true,[62457]=true,[62465]=true,[62466]=true,[62576]=true,[62602]=true,[62659]=true,[62865]=true,[63041]=true,[63120]=true,[63293]=true,[63346]=true,[63480]=true,[63490]=true,[63631]=true,[63666]=true,[63801]=true,[63881]=true,[63884]=true,[63976]=true,[64164]=true,[64168]=true,[64208]=true,[64233]=true,[64390]=true,[64566]=true,[64584]=true,[64596]=true,[64616]=true,[64619]=true,[64626]=true,[64675]=true,[64733]=true,[65026]=true,[65120]=true,[65333]=true,[65370]=true},
 ["damageRules"]={[62661]="VEZAX_FLAMES",[63009]="MIMIRON_MINE"},
 ["destinationNPC"]={},

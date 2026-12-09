@@ -1,9 +1,9 @@
-# Problémamegoldás
+# Hibaelhárítás
 
-Nincs megjegyzés: ellenőrizze Gyűjtse össze megfigyelések, a kiválasztott főnök, Monitor és detektor támogatást a szerelő/mode. DBM Az automatikus gyűjtés razziát igényel egy rajtaütésen belül. A rögzített megfigyelés nem bizonyítja a hibátlan játékot.
+Nincs megfigyelés: ellenőrizd a Megfigyelések gyűjtése opciót, a kijelölt bosst, a Figyelést és a mechanika/mód detektorának támogatását. A DBM automatikus gyűjtéséhez raidtagság és raid instance szükséges. A megfigyelés hiánya nem bizonyít hibátlan játékot.
 
-Nem lehet jóváhagyni a büntetést: véglegesíti a találkozást, elhagyja a harcot, válasszon ki egy játékost, adja meg az egész szám 0-100 levonás és egy ok. Real review igényel RL/Assist hatóság. A visszavont, csak a kontextusból és a befejezés utáni adatokból nem kaphatnak büntetést. Ha a külső bizonyítékok megváltoznak, válassza ki és vizsgálja felül újra a játékost.
+Nem hagyható jóvá büntetés: zárd le az encountert, lépj ki a harcból, válassz játékost, és adj meg egész 0–100 közötti levonást és indoklást. Valódi ellenőrzéshez RL/Assist jog kell. A visszavont, csak kontextust adó és encounter utáni adat nem büntethető. Külső bizonyíték változásakor válaszd ki és ellenőrizd újra a játékost.
 
-A letiltott büntetések alkalmazása várható: a pénzügyi integráció nem áll rendelkezésre. Auto-open nincs: engedélyezve: Után találkozás > Nyitott felülvizsgálat, ha szükséges; a meglévő preferenciák megmaradnak, és a friss telepítések alapértelmezett kikapcsolása. Felülvizsgálat vár a harc és aktív húzások véget ér.
+A Büntetések alkalmazása szándékosan tiltott, mert nincs pénzügyi integráció. Automatikus megnyitáshoz engedélyezd az Encounter után > Ellenőrzés megnyitása szükség esetén opciót. A meglévő beállítás megmarad; friss telepítéskor alapból kikapcsolt. Az ellenőrzés megvárja a harc és az aktív pull végét.
 
-Beállítások/Help Megnyitja az Addon szülőföldjét ElvUI kategória; ez halasztott harci. Jelenteni egy problémát az addon verzió, főnök/mode, lépések, Lua hiba és exportált incidenst. Native- kliens rendering különbözik offline geometria previews.
+A Beállítások/Súgó az addon natív ElvUI-kategóriáját nyitja, harcban halasztva. Hibajelentéshez add meg a verziót, bosst/módot, lépéseket, Lua-hibát és az exportált incidenst. A natív kliensrender külön ellenőrzés az offline geometriapróbától.

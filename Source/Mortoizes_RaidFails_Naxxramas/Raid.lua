@@ -1,6 +1,7 @@
 -- Generated raid payload; no frames, SavedVariables, polling or protected operations.
 local M=MortoizesRaidFails
-local ok,why=M:RegisterRaidPack("Naxxramas","0.9.1-RC2",{
+local ok,why=M:RegisterRaidPack("Naxxramas","0.10.0-RC8",{
+["apiVersion"]=1,
 ["contextSpells"]={[28062]=true,[28085]=true,[28524]=true,[28836]=true,[28865]=true,[29371]=true,[55696]=true},
 ["damageRules"]={[27812]="KT_VOID"},
 ["destinationNPC"]={},
