@@ -2,7 +2,7 @@
 ## Title: |cff76b8e7Mortoize's|r |cffd7b56dRaid Fails|r - Onyxia's Lair
 ## Notes: Automatically loaded raid observations for Onyxia's Lair.
 ## Author: Mortoize
-## Version: 0.10.1
+## Version: 0.10.2-RC1
 ## LoadOnDemand: 1
 ## Dependencies: Mortoizes_RaidFails
 ## X-Part-Of: ElvUI

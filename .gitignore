@@ -278,3 +278,25 @@
 !/Development/IntegrationFixtures/integration_mrc335.lua
 !/Development/IntegrationFixtures/integration_profiles335.lua
 !/Development/IntegrationFixtures/integration_whisper335.lua
+
+# PerformanceS29 original-CLEU regression inputs.
+!/Development/tests/
+!/Development/cleu_fixture.py
+!/Development/test_cleu_normalization.py
+!/Development/raid_loader_fixture.py
+!/Development/tests/normalize_before.lua
+!/Development/tests/cleu335.lua
+
+# PerformanceS30 owned archive lifecycle regressions.
+!/Development/archive_fixture.py
+!/Development/test_archive_interest.py
+
+# PerformanceS31 owned export lifecycle/oracle inputs.
+!/Source/Mortoizes_RaidFails/ExportWork.lua
+!/Development/export_fixture.py
+!/Development/test_export_work.py
+!/Development/tests/export_before.lua
+!/Development/tests/export_layout_before.lua
+
+# PerformanceS32 actual TOC presentation signature regression.
+!/Development/test_presentation_signature.py

@@ -1,3 +1,5 @@
+-- Each owned archive job needs independent closure-local reference tables.
+local function newCodec()
 --[[
 Copyright (c) 2020 Ross Nichols
 
@@ -1228,5 +1230,8 @@ function LibSerialize:Deserialize(input)
     return self:_PostDeserialize(pcall(self.DeserializeValue, self, input))
 end
 
-MortoizesRaidFails.StorageCodec = LibSerialize
 return LibSerialize
+end
+MortoizesRaidFails.NewStorageCodecInstance = newCodec
+MortoizesRaidFails.StorageCodec = newCodec()
+return MortoizesRaidFails.StorageCodec

@@ -1,3 +1,7 @@
+## 0.10.2-RC1 - 2026-12-11
+
+Shares native combat-event normalization, scans archives only for active consumers, formats large exports cooperatively and memoizes unchanged presentation scalars. Full evidence, review, corrections and export text remain intact. RC release of the previously installed performance candidate PerformanceS32_20261211_1. The user reports a game test without errors. Quantitative native performance and full raid/combat/server acceptance are separate; no blanket FPS or CPU improvement is claimed.
+
 ## 0.10.1 - 2026-12-09
 
 Stable release of the latest maintained 0.10.0-RC9 candidate, with audited documentation and installer metadata. Original-WotLK APIs, storage ownership, protocols and optional capability contracts are preserved; addon release labels may differ. Required interoperability and product regressions are rerun for this release. Native server/raid/render acceptance is documented separately.

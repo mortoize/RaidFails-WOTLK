@@ -1,6 +1,6 @@
 # Mortoizes_RaidFails — Deutsch
 
-> Dokumentation für Version `0.10.1` (stabile Veröffentlichung).
+> Dokumentation für Version `0.10.2-RC1` (RC-Vorabversion).
 
 - [Installation und Aktualisierungen](installation.md)
 - [Angefangen haben](chapter-1.md)

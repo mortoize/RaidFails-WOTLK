@@ -1,6 +1,6 @@
 # Mortoizes_RaidFails — Magyar
 
-> A `0.10.1` verzió dokumentációja (stabil kiadás).
+> A `0.10.2-RC1` verzió dokumentációja (RC előzetes kiadás).
 
 - [Telepítés és frissítés](installation.md)
 - [Első lépések](chapter-1.md)

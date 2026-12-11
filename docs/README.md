@@ -1,6 +1,6 @@
 # Mortoizes_RaidFails
 
-> Documentation for version `0.10.1` (stable release).
+> Documentation for version `0.10.2-RC1` (RC prerelease).
 
 ## Support development
 

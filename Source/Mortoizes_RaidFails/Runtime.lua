@@ -205,18 +205,19 @@ end
 
 -- 3.3.5a CLEU has eight prefix arguments; no hideCaster/raidFlags fields.
 function M:Normalize(timestamp,event,sg,sn,sf,dg,dn,df,...)
-    local a={...};local e={time=clock(),logTime=timestamp,event=event,sourceGUID=sg,sourceName=sn,destGUID=dg,destName=dn}
-    e.spellId=tonumber(a[1]);e.spellName=a[2]
+    local a1,a2,a3,a4,a5,a6,a7,a8,a9=...
+    local e={time=clock(),logTime=timestamp,event=event,sourceGUID=sg,sourceName=sn,destGUID=dg,destName=dn}
+    e.spellId=tonumber(a1);e.spellName=a2
     if event=="SWING_DAMAGE" then
-        e.spellId=0;e.spellName="Melee";e.amount=tonumber(a[1]) or 0;e.overkill=tonumber(a[2])
+        e.spellId=0;e.spellName="Melee";e.amount=tonumber(a1) or 0;e.overkill=tonumber(a2)
     elseif event=="SPELL_DAMAGE" or event=="SPELL_PERIODIC_DAMAGE" then
-        e.amount=tonumber(a[4]) or 0;e.overkill=tonumber(a[5]);e.absorbed=tonumber(a[9]) or 0
-    elseif event=="SPELL_DRAIN" then e.drained=tonumber(a[4]) or 0;e.powerType=tonumber(a[5])
-    elseif event=="SPELL_HEAL" then e.healAmount=tonumber(a[4]) or 0;e.overheal=tonumber(a[5]) or 0
-    elseif event=="SPELL_MISSED" or event=="SPELL_PERIODIC_MISSED" then e.outcome=a[4]
-    elseif event=="SPELL_DISPEL" or event=="SPELL_STOLEN" or event=="SPELL_INTERRUPT" then e.extraSpellId=tonumber(a[4])
-    elseif event=="SPELL_AURA_APPLIED" or event=="SPELL_AURA_REMOVED" or event=="SPELL_AURA_REFRESH" then e.auraType=a[4]
-    elseif event=="SPELL_AURA_APPLIED_DOSE" or event=="SPELL_AURA_REMOVED_DOSE" then e.auraType=a[4];e.stacks=tonumber(a[5])
+        e.amount=tonumber(a4) or 0;e.overkill=tonumber(a5);e.absorbed=tonumber(a9) or 0
+    elseif event=="SPELL_DRAIN" then e.drained=tonumber(a4) or 0;e.powerType=tonumber(a5)
+    elseif event=="SPELL_HEAL" then e.healAmount=tonumber(a4) or 0;e.overheal=tonumber(a5) or 0
+    elseif event=="SPELL_MISSED" or event=="SPELL_PERIODIC_MISSED" then e.outcome=a4
+    elseif event=="SPELL_DISPEL" or event=="SPELL_STOLEN" or event=="SPELL_INTERRUPT" then e.extraSpellId=tonumber(a4)
+    elseif event=="SPELL_AURA_APPLIED" or event=="SPELL_AURA_REMOVED" or event=="SPELL_AURA_REFRESH" then e.auraType=a4
+    elseif event=="SPELL_AURA_APPLIED_DOSE" or event=="SPELL_AURA_REMOVED_DOSE" then e.auraType=a4;e.stacks=tonumber(a5)
     end
     return e
 end
@@ -266,6 +267,7 @@ frame:SetScript("OnUpdate",function(_,dt)
         local review=M.pendingReview;M.selected=review;M.pendingReview=nil;M:ShowAfterEncounter(review)
     end
     if M.db and M.RefreshPresentationState then M:RefreshPresentationState() end
+    if M.db and M.TickExportState then M:TickExportState()end
     if M.dirty and M.RefreshUI then M:RefreshUI();M.dirty=false end
 end)
 SLASH_MORTOIZESRAIDFAILS1="/mrf"

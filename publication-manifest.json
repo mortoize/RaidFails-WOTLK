@@ -243,6 +243,19 @@
     "docs/zhTW/localization.md",
     "publication-manifest.json",
     "release-manifest.json",
-    "requirements-ci.txt"
+    "requirements-ci.txt",
+    "Development/cleu_fixture.py",
+    "Development/test_cleu_normalization.py",
+    "Development/raid_loader_fixture.py",
+    "Development/tests/normalize_before.lua",
+    "Development/tests/cleu335.lua",
+    "Development/archive_fixture.py",
+    "Development/test_archive_interest.py",
+    "Source/Mortoizes_RaidFails/ExportWork.lua",
+    "Development/export_fixture.py",
+    "Development/test_export_work.py",
+    "Development/tests/export_before.lua",
+    "Development/tests/export_layout_before.lua",
+    "Development/test_presentation_signature.py"
   ]
 }

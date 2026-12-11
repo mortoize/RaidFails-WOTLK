@@ -1752,6 +1752,66 @@
       "koKR": "지원되는 언어 코드를 외부 전투에서 사용 하 여 언어 변경 하기 전에 어떤 활성 작업 완료.",
       "zhCN": "在战斗之外使用一个支持的语言代码,并在改变语言之前完成任何主动操作.",
       "zhTW": "在戰鬥之外使用一個支援的語言程式碼,並在改變語言之前完成任何主動操作."
+    },
+    "PREPARING_EXPORT_PERFS31": {
+      "enUS": "Preparing export...",
+      "huHU": "Export előkészítése...",
+      "deDE": "Export wird vorbereitet...",
+      "frFR": "Préparation de l’export...",
+      "esES": "Preparando exportación...",
+      "esMX": "Preparando exportación...",
+      "ruRU": "Подготовка экспорта...",
+      "koKR": "내보내기 준비 중...",
+      "zhCN": "正在准备导出...",
+      "zhTW": "正在準備匯出..."
+    },
+    "EXPORT_CANCELLED_PERFS31": {
+      "enUS": "Export cancelled. Start again with the current data.",
+      "huHU": "Az export megszakadt. Indítsd újra az aktuális adatokkal.",
+      "deDE": "Export abgebrochen. Mit den aktuellen Daten erneut starten.",
+      "frFR": "Export annulé. Relancez avec les données actuelles.",
+      "esES": "Exportación cancelada. Vuelve a iniciarla con los datos actuales.",
+      "esMX": "Exportación cancelada. Vuelve a iniciarla con los datos actuales.",
+      "ruRU": "Экспорт отменён. Запустите его снова с текущими данными.",
+      "koKR": "내보내기가 취소되었습니다. 현재 데이터로 다시 시작하세요.",
+      "zhCN": "导出已取消。请使用当前数据重新开始。",
+      "zhTW": "匯出已取消。請使用目前資料重新開始。"
+    },
+    "EXPORT_UNAVAILABLE_PERFS31": {
+      "enUS": "Export unavailable. Original data retained.",
+      "huHU": "Az export nem érhető el. Az eredeti adatok megmaradtak.",
+      "deDE": "Export nicht verfügbar. Originaldaten bleiben erhalten.",
+      "frFR": "Export indisponible. Les données originales sont conservées.",
+      "esES": "Exportación no disponible. Se conservan los datos originales.",
+      "esMX": "Exportación no disponible. Se conservan los datos originales.",
+      "ruRU": "Экспорт недоступен. Исходные данные сохранены.",
+      "koKR": "내보낼 수 없습니다. 원본 데이터는 유지됩니다.",
+      "zhCN": "无法导出。原始数据已保留。",
+      "zhTW": "無法匯出。原始資料已保留。"
+    },
+    "EXPORT_FAILED_PERFS31": {
+      "enUS": "Export failed. Original data retained.",
+      "huHU": "Az export nem sikerült. Az eredeti adatok megmaradtak.",
+      "deDE": "Export fehlgeschlagen. Originaldaten bleiben erhalten.",
+      "frFR": "Échec de l’export. Les données originales sont conservées.",
+      "esES": "Error al exportar. Se conservan los datos originales.",
+      "esMX": "Error al exportar. Se conservan los datos originales.",
+      "ruRU": "Не удалось экспортировать. Исходные данные сохранены.",
+      "koKR": "내보내기에 실패했습니다. 원본 데이터는 유지됩니다.",
+      "zhCN": "导出失败。原始数据已保留。",
+      "zhTW": "匯出失敗。原始資料已保留。"
+    },
+    "EXPORT_READY_PERFS31": {
+      "enUS": "Export ready to copy.",
+      "huHU": "Az export másolható.",
+      "deDE": "Export kann kopiert werden.",
+      "frFR": "Export prêt à être copié.",
+      "esES": "Exportación lista para copiar.",
+      "esMX": "Exportación lista para copiar.",
+      "ruRU": "Экспорт готов к копированию.",
+      "koKR": "내보낸 내용을 복사할 수 있습니다.",
+      "zhCN": "导出内容可以复制。",
+      "zhTW": "匯出內容可以複製。"
     }
   },
   "sourceIndex": {
@@ -1912,7 +1972,12 @@
     "The language is saved. Reload the interface to refresh already open windows.": "RELOAD",
     "A nyelv mentve. A már megnyitott ablakok frissítéséhez töltsd újra a felületet.": "RELOAD",
     "Use a supported language code outside combat and finish any active operation before changing language.": "LANGUAGE_BUSY",
-    "Támogatott nyelvkódot adj meg, és nyelvváltás előtt fejezd be a harcot vagy az aktív műveletet.": "LANGUAGE_BUSY"
+    "Támogatott nyelvkódot adj meg, és nyelvváltás előtt fejezd be a harcot vagy az aktív műveletet.": "LANGUAGE_BUSY",
+    "Preparing export...": "PREPARING_EXPORT_PERFS31",
+    "Export cancelled. Start again with the current data.": "EXPORT_CANCELLED_PERFS31",
+    "Export unavailable. Original data retained.": "EXPORT_UNAVAILABLE_PERFS31",
+    "Export failed. Original data retained.": "EXPORT_FAILED_PERFS31",
+    "Export ready to copy.": "EXPORT_READY_PERFS31"
   },
   "translation_notes": "Existing Hungarian retained. Additional locales use build-time machine translation with protected names, commands and format tokens. Addons and CI have no translation-service dependency.",
   "reviewed_hungarian": [
@@ -1929,6 +1994,11 @@
     "REVIEW_CLOSED_NO_PENALTIES_A1CA154D",
     "RL_AND_ASSISTANTS_CAN_REVIEW_LOCAL_OBSERVATIONS_ONLY_CB9BE825",
     "SELECTED_ENCOUNTERS_RETAINED_RECORDS_ONLY_FULL_RAID_E1CD6EBE",
-    "SELECT_A_RAID_AND_BOSS_IN_THE_LEFT_TREE_ONLY_THAT_BO_1AE3A4B9"
+    "SELECT_A_RAID_AND_BOSS_IN_THE_LEFT_TREE_ONLY_THAT_BO_1AE3A4B9",
+    "PREPARING_EXPORT_PERFS31",
+    "EXPORT_CANCELLED_PERFS31",
+    "EXPORT_UNAVAILABLE_PERFS31",
+    "EXPORT_FAILED_PERFS31",
+    "EXPORT_READY_PERFS31"
   ]
 }

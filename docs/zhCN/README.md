@@ -1,6 +1,6 @@
 # Mortoizes_RaidFails — 简体中文
 
-> 版本 `0.10.1` 文档（稳定版本）。
+> 版本 `0.10.2-RC1` 文档（RC 预发布版本）。
 
 - [安装和更新](installation.md)
 - [开始](chapter-1.md)

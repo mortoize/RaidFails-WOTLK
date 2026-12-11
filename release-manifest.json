@@ -1,8 +1,8 @@
 {
   "addon": "Mortoizes_RaidFails",
   "repository": "mortoize/RaidFails-WOTLK",
-  "version": "0.10.1",
-  "previous_version": "0.10.0-RC8",
+  "version": "0.10.2-RC1",
+  "previous_version": "0.10.1",
   "roots": [
     "Mortoizes_RaidFails",
     "Mortoizes_RaidFails_EyeOfEternity",
@@ -224,7 +224,8 @@
     "Mortoizes_RaidFails_Ulduar/Mortoizes_RaidFails_Ulduar.toc": "Source/Mortoizes_RaidFails_Ulduar/Mortoizes_RaidFails_Ulduar.toc",
     "Mortoizes_RaidFails_Ulduar/Raid.lua": "Source/Mortoizes_RaidFails_Ulduar/Raid.lua",
     "Mortoizes_RaidFails_VaultOfArchavon/Mortoizes_RaidFails_VaultOfArchavon.toc": "Source/Mortoizes_RaidFails_VaultOfArchavon/Mortoizes_RaidFails_VaultOfArchavon.toc",
-    "Mortoizes_RaidFails_VaultOfArchavon/Raid.lua": "Source/Mortoizes_RaidFails_VaultOfArchavon/Raid.lua"
+    "Mortoizes_RaidFails_VaultOfArchavon/Raid.lua": "Source/Mortoizes_RaidFails_VaultOfArchavon/Raid.lua",
+    "Mortoizes_RaidFails/ExportWork.lua": "Source/Mortoizes_RaidFails/ExportWork.lua"
   },
   "tests": [
     [
@@ -308,11 +309,47 @@
       "Development",
       "-p",
       "test_minimap_design.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_cleu_normalization.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_archive_interest.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_export_work.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_presentation_signature.py"
     ]
   ],
   "ci_dependencies": [],
   "dependency_addons": [],
-  "release_notes": "Stable release of the latest maintained original-WotLK candidate, including the reviewed functionality and interoperability repairs, complete installation folder lists and current ten-language documentation. API/capability/data schemas remain independently versioned; matching addon release numbers are not required. Offline checks and native client acceptance remain separate.",
+  "release_notes": "Shares native combat-event normalization, scans archives only for active consumers, formats large exports cooperatively and memoizes unchanged presentation scalars. Full evidence, review, corrections and export text remain intact. RC release of the previously installed performance candidate PerformanceS32_20261211_1. The user reports a game test without errors. Quantitative native performance and full raid/combat/server acceptance are separate; no blanket FPS or CPU improvement is claimed.",
   "previous_local_candidate": "0.10.0-RC2",
   "integration": {
     "required": true,

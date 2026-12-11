@@ -1,6 +1,7 @@
 local function __m(value) local L=_G["Mortoizes_RaidFails_DocumentationLocale"];return L and L:Source(value)or value end
 -- UI implementation stays in the original TOC entry for cached-client compatibility.
 local M=MortoizesRaidFails
+function M:NotifyView(...)return self:Notify(...)end
 local U={fonts={},frames={}};M.UI=U
 local C={gold={215/255,181/255,109/255},blue={118/255,184/255,231/255},warning={225/255,191/255,117/255},good={134/255,206/255,155/255},bad={225/255,146/255,146/255}}
 local function colored(kind,text) local c=C[kind];return string.format("|cff%02x%02x%02x%s|r",math.floor(c[1]*255+.5),math.floor(c[2]*255+.5),math.floor(c[3]*255+.5),text) end
@@ -375,7 +376,7 @@ function M:UIPulls()
 end
 function M:SetUIScope(pulls)
     self.scopeIds={};for _,p in ipairs(pulls) do self.scopeIds[p.id]=true end
-    self.selected=pulls[1];self.scopeAnchor=self.selected;self.selectedIncident=nil;self.reviewGUID=nil;self.uiMessage=nil;self.offset=0;if self.mainList then self.mainList.offset=0 end;self:Notify()
+    self.selected=pulls[1];self.scopeAnchor=self.selected;self.selectedIncident=nil;self.reviewGUID=nil;self.uiMessage=nil;self.offset=0;if self.mainList then self.mainList.offset=0 end;self:NotifyView()
 end
 function M:UIScope()
     local available=self:UIPulls();local found={};local selectedPresent=false
@@ -465,14 +466,14 @@ function M:Draft(p,i,guid)
 end
 function M:SaveUIDecision(v,decision)
     local p,i,guid=v.pull,v.incident,v.guid
-    if not p or not i or not guid then v.error="Choose a player to review.";self:Notify();return end
-    if v.revision~=i.externalRevision then v.guid=nil;v.error="Evidence changed. Select the player and review the new evidence.";self:Notify();return end
+    if not p or not i or not guid then v.error="Choose a player to review.";self:NotifyView();return end
+    if v.revision~=i.externalRevision then v.guid=nil;v.error="Evidence changed. Select the player and review the new evidence.";self:NotifyView();return end
     local d=self:Draft(p,i,guid);local ok,why=self:ReviewPlayer(p,i.id,guid,decision,decision=="EXCLUDE" and 0 or d.amount,d.reason,UnitName("player"))
     v.error=not ok and why or nil;v.notice=ok and ("Saved for "..(p.roster[guid] or guid)..". No DKP has been deducted.") or nil
     if ok then
         v.guid=nil;self.reviewGUID=nil
         local done,total=self:ReviewProgress(p,i);if decision=="EXCLUDE" and done==total and not self:HasIncidentPenalty(i) then self:CloseIncidentUI(v) end
-    end;self:Notify()
+    end;self:NotifyView()
 end
 function M:CloseIncidentUI(v)
     local p,i=v.pull,v.incident;v.guid=nil;self.reviewGUID=nil
@@ -486,15 +487,15 @@ function M:CloseIncidentUI(v)
 end
 function M:SaveIncidentWithoutPenalties(v)
     local p,i=v.pull,v.incident;if not p or not i then return end
-    if v.revision~=i.externalRevision then v.guid=nil;v.error="Evidence changed. Review the current evidence before closing this incident.";self:Notify();return end
+    if v.revision~=i.externalRevision then v.guid=nil;v.error="Evidence changed. Review the current evidence before closing this incident.";self:NotifyView();return end
     local ok,why=self:CloseIncidentWithoutPenalties(p,i.id,UnitName("player"));v.error=not ok and why or nil
-    if ok then self:CloseIncidentUI(v) end;self:Notify()
+    if ok then self:CloseIncidentUI(v) end;self:NotifyView()
 end
 local function inspector(parent)
     local v=scrollArea(parent);skin(v);v.headerHeight=62;local c=v.content;v.title=label(v,"gold");v.meta=label(v);v.summary=label(c);v.facts=label(c)
-    v.tabs={};for n,entry in ipairs({{"EVIDENCE","Evidence"},{"ASSIGNMENT","Assignment"},{"HISTORY","Decisions"}}) do local key=entry[1];v.tabs[n]=button(c,entry[2],110,function() v.section=v.section~=key and key or nil;v.offset=0;M:Notify() end) end
+    v.tabs={};for n,entry in ipairs({{"EVIDENCE","Evidence"},{"ASSIGNMENT","Assignment"},{"HISTORY","Decisions"}}) do local key=entry[1];v.tabs[n]=button(c,entry[2],110,function() v.section=v.section~=key and key or nil;v.offset=0;M:NotifyView() end) end
     v.body=label(c);v.playerHeading=label(c,"gold");v.playerHeading:SetText(__m("Involved players"))
-    v.roster=button(c,__m("Show full roster"),145,function() v.all=not v.all;v.players.offset=0;M:Notify() end);v.players=list(c)
+    v.roster=button(c,__m("Show full roster"),145,function() v.all=not v.all;v.players.offset=0;M:NotifyView() end);v.players=list(c)
     v.playerTooltip=function(x) return {x.name,x.involved and "Observed involvement" or "Manual attribution",x.decision and x.decision.reason or "No decision recorded"} end
     v.playerLabel=label(c,"blue");v.amountLabel=label(c);v.amountLabel:SetText(__m("Deduct (DKP)"));v.amount=edit(c,76,26);v.amount:SetMaxLetters(3)
     v.reasonLabel=label(c);v.reasonLabel:SetText(__m("Reason (required for penalty only)"));v.reason=edit(c,350,52,true);v.reason:SetMaxLetters(200)
@@ -502,7 +503,7 @@ local function inspector(parent)
     v.reason:SetScript("OnTextChanged",function(x) if not v.loading and v.pull and v.incident and v.guid then M:Draft(v.pull,v.incident,v.guid).reason=x:GetText() end end)
     v.include=button(c,__m("Approve penalty"),135,function() M:SaveUIDecision(v,"INCLUDE") end);v.exclude=button(c,__m("No penalty"),120,function() M:SaveUIDecision(v,"EXCLUDE") end)
     v.closeIncident=button(v,__m("No penalties - close incident"),260,function() M:SaveIncidentWithoutPenalties(v) end)
-    v.cancel=button(c,__m("Cancel"),70,function() v.guid=nil;M.reviewGUID=nil;M:Notify() end);v.message=label(c,"warning");return v
+    v.cancel=button(c,__m("Cancel"),70,function() v.guid=nil;M.reviewGUID=nil;M:NotifyView() end);v.message=label(c,"warning");return v
 end
 function M:PaintInspector(v,p,i,width,height)
     local c=v.content;local w=width-24;v:SetSize(width,height)
@@ -524,7 +525,7 @@ function M:PaintInspector(v,p,i,width,height)
     local candidates=self:Candidates(p,i,v.all);local lh=math.min(5,math.max(1,#candidates))*29+24;local split=math.floor((w-25)*.44);local actionWidth=60
     v.players.actionColumn=3;v.players.actionOnly=true
     point(v.players,c,0,y,w,lh);v.players:Layout(w,lh,29,{{title="Player",x=0,w=split},{title="Decision",x=split,w=w-25-split-actionWidth},{title="",x=w-25-actionWidth,w=actionWidth}})
-    v.players:SetItems(candidates,function(x) local d=x.decision;return {x.name..(not x.involved and " [manual]" or ""),d and (d.decision=="INCLUDE" and deduction(d.amount) or colored("good","No penalty")) or x.mechanic and x.mechanic.state~='CANDIDATE' and self:MechanicShort(x.mechanic) or "Pending"} end,function(x) v.guid=x.guid;self.reviewGUID=x.guid;v.error=nil;v.notice=nil;v.scrollToEditor=true;self:Notify() end,function(x) return x.guid==v.guid end,"No involved players. Show full roster enables manual attribution.",v.playerTooltip)
+    v.players:SetItems(candidates,function(x) local d=x.decision;return {x.name..(not x.involved and " [manual]" or ""),d and (d.decision=="INCLUDE" and deduction(d.amount) or colored("good","No penalty")) or x.mechanic and x.mechanic.state~='CANDIDATE' and self:MechanicShort(x.mechanic) or "Pending"} end,function(x) v.guid=x.guid;self.reviewGUID=x.guid;v.error=nil;v.notice=nil;v.scrollToEditor=true;self:NotifyView() end,function(x) return x.guid==v.guid end,"No involved players. Show full roster enables manual attribution.",v.playerTooltip)
     y=y+lh+7;self:Section(c,"players","Involved players",2,playersTop-5,w-4,y-playersTop+5);y=y+19;local decisionTop=y;local can=p.status=="FINAL" and (p.demo or self:CanReview()) and not InCombatLockdown();enable(v.closeIncident,can)
     if v.guid and p.roster[v.guid] then
         local d=self:Draft(p,i,v.guid);v.loading=true;v.amount:SetText(d.amount);v.reason:SetText(d.reason);v.loading=false
@@ -555,7 +556,7 @@ local function window(name,width,height,key)
     f.titlebar:SetScript("OnDragStop",function() local owner=f.dockOwner or f;owner:StopMovingOrSizing();M:ReflowSidekick(owner);savePosition(owner) end)
     f.close=button(f,"X",23,function() f:Hide() end)
     f.chrome=function() local w=f:GetWidth();point(f.titlebar,f,4,4,w-34,23);point(f.close,f,w-27,4,23,23) end;f.chrome()
-    f:SetScript("OnSizeChanged",function() M:CloseChoice(f);if f.chrome then f.chrome() end;if f.layout and not f.layingOut then f.layingOut=true;f.layout();f.layingOut=false;M:Notify() end;if not M.docking then M:ReflowSidekick(f) end end)
+    f:SetScript("OnSizeChanged",function() M:CloseChoice(f);if f.chrome then f.chrome() end;if f.layout and not f.layingOut then f.layingOut=true;f.layout();f.layingOut=false;M:NotifyView() end;if not M.docking then M:ReflowSidekick(f) end end)
     f:SetScript("OnHide",function() M:CloseChoice(f);M:ClearWindowInputFocus(f);if M.sidekick==f then M.sidekick=nil end;M:HideSidekick(f) end)
     UISpecialFrames[#UISpecialFrames+1]=name;f:Hide();return f
 end
@@ -614,20 +615,20 @@ function M:BuildUI()
     self.scopeLabel=label(f,"gold");self.scopeLabel:SetText(__m("Review scope"))
     self.scopeChoice=dropdown(f,"MortoizesRaidFailsScope",500,function() local values={};for _,p in ipairs(self:UIPulls()) do values[#values+1]={value=p.id,text=p.name.." | "..self:ModeText(p).." | "..p.result.." | "..self:PullTime(p).." | "..(p.epoch and p.epoch>0 and date and date("%m-%d %H:%M",p.epoch) or "DEMO")} end;return values end,function(id) for _,p in ipairs(self:UIPulls()) do if p.id==id then self:SetUIScope({p});break end end end)
     self.choosePulls=button(f,__m("Choose pulls"),120,function() self:ShowPullPicker() end);self.settingsButton=button(f,__m("Settings"),88,function() self:OpenConfiguration() end);self.toolsButton=button(f,__m("More"),65,function() if self.sidekick==self.tools then self.tools:Hide() else self:DockSidekick(self.tools,self.window,230,236) end end)
-    self.status=label(f);self.tabs={};for n,entry in ipairs({{"OVERVIEW","Overview"},{"EVENTS","Incidents"},{"REVIEW","DKP penalties"}}) do local page=entry[1];self.tabs[n]=button(f,entry[2],135,function() self.page=page;self.mainList.offset=0;self.detailOnly=false;self:Notify() end) end
-    self.stats=label(f,"blue");self.searchLabel=label(f);self.searchLabel:SetText(__m("Find mechanic or player"));self.search=edit(f,260,26);self.searchHint=label(self.search);self.searchHint:SetText(__m("Find mechanic / player"));self.searchHint:SetTextColor(.65,.65,.65);self.search:SetScript("OnTextChanged",function() if not self.painting then self.mainList.offset=0;self:Notify() end end)
-    self.sourceChoice=dropdown(f,"MortoizesRaidFailsSource",160,function() local rows={{value="ALL",text="All sources"},{value="BUILTIN",text="Raid Fails"}};for id,s in pairs(self.incidentSources or {}) do rows[#rows+1]={value=id,text=s.displayName or id} end;return rows end,function(value) self.sourceFilter=value;self.mainList.offset=0;self:Notify() end)
-    self.stateChoice=dropdown(f,"MortoizesRaidFailsReviewState",175,function() return {{value="ALL",text="All incidents"},{value="PENDING",text="Needs review"},{value="REVIEWED",text="Reviewed"},{value="CONTEXT",text="Context / retracted"}} end,function(value) self.statusFilter=value;self.mainList.offset=0;self:Notify() end)
-    self.groupButtons={};for n,entry in ipairs({{"PLAYERS","By player"},{"MECHANICS","By mechanic"},{"TIMELINE","Fight context"},{"ASSIGNMENTS","Assignments"}}) do local group=entry[1];self.groupButtons[n]=button(f,entry[2],130,function() self.overviewGroup=group;self.mainList.offset=0;self:Notify() end) end
+    self.status=label(f);self.tabs={};for n,entry in ipairs({{"OVERVIEW","Overview"},{"EVENTS","Incidents"},{"REVIEW","DKP penalties"}}) do local page=entry[1];self.tabs[n]=button(f,entry[2],135,function() self.page=page;self.mainList.offset=0;self.detailOnly=false;self:NotifyView() end) end
+    self.stats=label(f,"blue");self.searchLabel=label(f);self.searchLabel:SetText(__m("Find mechanic or player"));self.search=edit(f,260,26);self.searchHint=label(self.search);self.searchHint:SetText(__m("Find mechanic / player"));self.searchHint:SetTextColor(.65,.65,.65);self.search:SetScript("OnTextChanged",function() if not self.painting then self.mainList.offset=0;self:NotifyView() end end)
+    self.sourceChoice=dropdown(f,"MortoizesRaidFailsSource",160,function() local rows={{value="ALL",text="All sources"},{value="BUILTIN",text="Raid Fails"}};for id,s in pairs(self.incidentSources or {}) do rows[#rows+1]={value=id,text=s.displayName or id} end;return rows end,function(value) self.sourceFilter=value;self.mainList.offset=0;self:NotifyView() end)
+    self.stateChoice=dropdown(f,"MortoizesRaidFailsReviewState",175,function() return {{value="ALL",text="All incidents"},{value="PENDING",text="Needs review"},{value="REVIEWED",text="Reviewed"},{value="CONTEXT",text="Context / retracted"}} end,function(value) self.statusFilter=value;self.mainList.offset=0;self:NotifyView() end)
+    self.groupButtons={};for n,entry in ipairs({{"PLAYERS","By player"},{"MECHANICS","By mechanic"},{"TIMELINE","Fight context"},{"ASSIGNMENTS","Assignments"}}) do local group=entry[1];self.groupButtons[n]=button(f,entry[2],130,function() self.overviewGroup=group;self.mainList.offset=0;self:NotifyView() end) end
     self.mainList=list(f);self.mainList.incidentTooltip=function(x) return {self:IncidentTitle(x.incident),x.pull.name,self:InvolvedNames(x.incident),self:ReviewBadge(x.pull,x.incident)} end
     self.mainList.overviewTooltip=function(x) return {x.name,x.description,"Observed: "..x.observed.." | Pending: "..x.pending,"Click to inspect matching incidents."} end
     self.rows=self.mainList.rows;self.scrollbar=self.mainList.bar;self.mainInspector=inspector(f);self.mainInspector:Hide();self.inspectorEmpty=label(f);self.inspectorEmpty:SetText(__m("Select an incident to inspect its evidence and review each involved player."))
-    self.backButton=button(f,__m("Back to incidents"),155,function() self.detailOnly=false;self:Notify() end);self.footer=label(f);self.footerReason=label(f,"warning")
+    self.backButton=button(f,__m("Back to incidents"),155,function() self.detailOnly=false;self:NotifyView() end);self.footer=label(f);self.footerReason=label(f,"warning")
     self.nextButton=button(f,__m("Next pending"),125,function() self:NextPending(false) end);self.finishButton=button(f,__m("Finish review"),125,function() self:FinishSelectedReview() end)
     self.closeEncounter=button(f,__m("No penalties - close encounter"),232,function() self:CloseEncounterReview(false) end)
     self.applyButton=button(f,__m("Apply penalties"),200,function() end);self.applyButton:Disable();self.penaltyInfo=label(f,"warning")
     self.tools=window("MortoizesRaidFailsTools",230,236,"tools");self.tools.titlebar:SetText(__m("More actions"))
-    local entries={{"Load demo",function() self.toolsShown=false;self:LoadDemo() end},{"Clear demo",function() self.toolsShown=false;self:ClearDemo() end},{"Export selection",function() self.toolsShown=false;self:ExportSelection() end},{"Report encounter",function() self:ReportSelection() end},{"Encounter summary",function() local p=self:UIScope()[1];if p then self.toolsShown=false;self:ShowAfterEncounter(p) end end},{"Close without penalties",function() local pulls=self:UIScope();if #pulls==1 then self.toolsShown=false;self:ShowArchive(pulls[1]) else self.uiMessage="Choose one encounter to close without penalties." end;self:Notify() end},{"Help",function() self.toolsShown=false;self:ShowHelp() end}}
+    local entries={{"Load demo",function() self.toolsShown=false;self:LoadDemo() end},{"Clear demo",function() self.toolsShown=false;self:ClearDemo() end},{"Export selection",function() self.toolsShown=false;self:ExportSelection() end},{"Report encounter",function() self:ReportSelection() end},{"Encounter summary",function() local p=self:UIScope()[1];if p then self.toolsShown=false;self:ShowAfterEncounter(p) end end},{"Close without penalties",function() local pulls=self:UIScope();if #pulls==1 then self.toolsShown=false;self:ShowArchive(pulls[1]) else self.uiMessage="Choose one encounter to close without penalties." end;self:NotifyView() end},{"Help",function() self.toolsShown=false;self:ShowHelp() end}}
     self.toolsButtons={};for n,e in ipairs(entries) do self.toolsButtons[n]=button(self.tools,e[1],190,e[2]);point(self.toolsButtons[n],self.tools,6,6+(n-1)*31,190,26) end;self.tools.layout=function() self:Section(self.tools,"actions","Actions",4,40,self.tools:GetWidth()-8,190);for n,b in ipairs(self.toolsButtons) do point(b,self.tools,8,45+(n-1)*26,self.tools:GetWidth()-16,23) end end
     for _,b in ipairs(self.toolsButtons) do b:HookScript("OnClick",function() if self.sidekick==self.tools then self.tools:Hide() end end) end
     f:SetScript("OnMouseWheel",function(_,d) local v=self.mainList;v.offset=math.max(0,math.min(math.max(0,#(v.items or {})-v.capacity),v.offset-d*3));self.offset=v.offset;v:Paint() end);f:EnableMouseWheel(true)
@@ -662,16 +663,16 @@ function M:NextPending(compact)
     local pulls=compact and {self.afterPull} or self:UIScope();local all={};local selected=compact and self.afterIncident or self.selectedIncident;local index=0
     for _,p in ipairs(pulls) do if p then for _,i in ipairs(p.incidents or {}) do all[#all+1]={pull=p,incident=i};if i==selected then index=#all end end end end
     local nextRow;for step=1,#all do local row=all[(index+step-1)%#all+1];local a,b=self:ReviewProgress(row.pull,row.incident);if b>a then nextRow=row;break end end
-    if not nextRow then self.uiMessage="No player decisions are pending.";self:Notify();return end
+    if not nextRow then self.uiMessage="No player decisions are pending.";self:NotifyView();return end
     self.selectedIncident=nextRow.incident;self.reviewGUID=nil;self.uiMessage=nil
-    if compact then self.afterIncident=nextRow.incident;self.afterView="REVIEW" else self.page="EVENTS";self.statusFilter="PENDING";self.sourceFilter="ALL";self.search:SetText("");self.detailOnly=true;self.inspectorRequested=true end;self:Notify()
+    if compact then self.afterIncident=nextRow.incident;self.afterView="REVIEW" else self.page="EVENTS";self.statusFilter="PENDING";self.sourceFilter="ALL";self.search:SetText("");self.detailOnly=true;self.inspectorRequested=true end;self:NotifyView()
 end
 function M:FinishSelectedReview()
-    local pulls=self:UIScope();if #pulls~=1 then self.uiMessage="Choose one encounter to finish its review.";self:Notify();return end
-    local ok,why=self:CompleteReview(pulls[1]);self.uiMessage=pulls[1].reviewCompleted and "Review complete. Approved penalties have not been deducted." or why;self:Notify()
+    local pulls=self:UIScope();if #pulls~=1 then self.uiMessage="Choose one encounter to finish its review.";self:NotifyView();return end
+    local ok,why=self:CompleteReview(pulls[1]);self.uiMessage=pulls[1].reviewCompleted and "Review complete. Approved penalties have not been deducted." or why;self:NotifyView()
 end
 function M:ReportSelection()
-    local pulls=self:UIScope();if #pulls~=1 then self.uiMessage="Choose one encounter to report." else local ok,why=self:ReportEncounter(pulls[1],self.db.afterEncounter.channel,false);self.uiMessage=not ok and why or "Report sent to "..self.db.afterEncounter.channel.."." end;self:Notify()
+    local pulls=self:UIScope();if #pulls~=1 then self.uiMessage="Choose one encounter to report." else local ok,why=self:ReportEncounter(pulls[1],self.db.afterEncounter.channel,false);self.uiMessage=not ok and why or "Report sent to "..self.db.afterEncounter.channel.."." end;self:NotifyView()
 end
 function M:RefreshUI()
     if not self.db then return end;if shown(self.window) then self:PaintMain() end;if shown(self.afterWindow) then self:PaintAfterEncounter() end
@@ -698,7 +699,7 @@ function M:PaintMain()
     self.mainList.multiline=events or group=="TIMELINE" or group=="ASSIGNMENTS" or group=="PULLS"
     if events then
         rows=self:IncidentRows(scope);point(self.mainList,self.window,10,y,vw,h);self.mainList:Layout(vw,h,self.uiIncidentRowHeight,{{title="Time",x=0,w=48},{title="Mechanic / involved",x=48,w=rw-146},{title="Review",x=rw-98,w=98}})
-        self.mainList:SetItems(rows,function(x) local i=x.incident;return {self:PullTime(x.pull,i.first),self:IncidentTitle(i).."\n"..self:InvolvedNames(i),self:ReviewBadge(x.pull,i)} end,function(x) self.selectedIncident=x.incident;self.selectedIncidentPull=x.pull;self.reviewGUID=nil;self.inspectorRequested=true;self:Notify() end,function(x) return x.incident==self.selectedIncident end,"No incidents match the selected scope and filters.",self.mainList.incidentTooltip)
+        self.mainList:SetItems(rows,function(x) local i=x.incident;return {self:PullTime(x.pull,i.first),self:IncidentTitle(i).."\n"..self:InvolvedNames(i),self:ReviewBadge(x.pull,i)} end,function(x) self.selectedIncident=x.incident;self.selectedIncidentPull=x.pull;self.reviewGUID=nil;self.inspectorRequested=true;self:NotifyView() end,function(x) return x.incident==self.selectedIncident end,"No incidents match the selected scope and filters.",self.mainList.incidentTooltip)
         local chosen;for _,r in ipairs(rows) do if r.incident==self.selectedIncident then chosen=r;break end end
         if chosen then
             local open=self.inspectorRequested or self.inspectedIncident~=chosen.incident;self.inspectedIncident=chosen.incident;self.inspectorRequested=nil
@@ -707,7 +708,7 @@ function M:PaintMain()
         elseif self.sidekick==self.inspectorWindow then self:HideSidekick(self.window) end
     elseif penalties then
         rows=penaltyRows;point(self.mainList,self.window,10,y,vw,h);self.mainList:Layout(vw,h,self.uiOverviewRowHeight,{{title="Player",x=0,w=rw*.31},{title="Subtotal",x=rw*.31,w=rw*.16,align="RIGHT"},{title="Capped",x=rw*.47,w=rw*.14,align="RIGHT"},{title="Deduction",x=rw*.61,w=rw*.21,align="RIGHT"},{title="Status",x=rw*.82,w=rw*.18}})
-        self.mainList:SetItems(rows,function(x) return {x.name,deduction(x.raw),tostring(x.raw-x.amount).." DKP",deduction(x.amount),"Not deducted"} end,function(x) self.page="EVENTS";self.search:SetText(x.name);self.statusFilter="ALL";self:Notify() end,nil,"No DKP penalties have been approved.")
+        self.mainList:SetItems(rows,function(x) return {x.name,deduction(x.raw),tostring(x.raw-x.amount).." DKP",deduction(x.amount),"Not deducted"} end,function(x) self.page="EVENTS";self.search:SetText(x.name);self.statusFilter="ALL";self:NotifyView() end,nil,"No DKP penalties have been approved.")
         self.applyButton:SetText(__m("Apply penalties (")..self:PenaltyText(total)..")");self.applyButton:Disable();self.penaltyInfo:SetText(__m("DKP deduction unavailable: GuildDKP penalty adapter is missing. Caps apply per encounter."))
     elseif group=="TIMELINE" or group=="ASSIGNMENTS" or group=="PULLS" then
         if group=="PULLS" then for _,pull in ipairs(self:UIPulls()) do rows[#rows+1]={pull=pull} end else for _,pull in ipairs(scope) do if group=="TIMELINE" then for _,event in ipairs(pull.timeline or {}) do rows[#rows+1]={pull=pull,event=event} end else
@@ -725,7 +726,7 @@ function M:PaintMain()
         end,group=="PULLS" and function(x) self:SetUIScope({x.pull});self.page="OVERVIEW";self.overviewGroup="PLAYERS" end or nil,nil,"No retained context records. This is not a full combat log.")
     else
         rows=self:OverviewRows(scope,group=="MECHANICS");point(self.mainList,self.window,10,y,vw,h);self.mainList:Layout(vw,h,self.uiOverviewRowHeight,{{title=group=="MECHANICS" and "Mechanic" or "Player",x=0,w=rw*.44},{title="Observed",x=rw*.44,w=rw*.14},{title="Penalties",x=rw*.58,w=rw*.14},{title="Pending",x=rw*.72,w=rw*.13},{title="Deduction",x=rw*.85,w=rw*.15,align="RIGHT"}})
-        self.mainList:SetItems(rows,function(x) return {x.name,tostring(x.observed),tostring(x.included),tostring(x.pending),x.amount and deduction(x.amount) or "See DKP"} end,function(x) self.page="EVENTS";self.search:SetText(x.query);self.statusFilter="ALL";self.sourceFilter="ALL";self.mainList.offset=0;self:Notify() end,nil,"No observed involvement in the selected encounters.",self.mainList.overviewTooltip)
+        self.mainList:SetItems(rows,function(x) return {x.name,tostring(x.observed),tostring(x.included),tostring(x.pending),x.amount and deduction(x.amount) or "See DKP"} end,function(x) self.page="EVENTS";self.search:SetText(x.query);self.statusFilter="ALL";self.sourceFilter="ALL";self.mainList.offset=0;self:NotifyView() end,nil,"No observed involvement in the selected encounters.",self.mainList.overviewTooltip)
     end
     if not events and self.sidekick==self.inspectorWindow then self:HideSidekick(self.window) end
     self.totalRows=#rows;self.offset=self.mainList.offset;self.footer:SetText(__m("Pending: ")..progress.pending..__m(" | Context: ")..progress.context..__m(" | Penalties: ")..self:PenaltyText(total))
@@ -739,7 +740,7 @@ end
 function M:ShowPullPicker()
     if not self.pullPicker then
         local f=window("MortoizesRaidFailsPullPicker",380,520,"picker");self.pullPicker=f;f.titlebar:SetText(__m("Choose pulls"));f.explanation=label(f);f.list=list(f);f.list.multiline=true
-        f.apply=button(f,__m("Review selected pulls"),200,function() local rows={};for _,p in ipairs(self:UIPulls()) do if f.picks[p.id] then rows[#rows+1]=p end end;if #rows==0 then f.explanation:SetText(__m("Select at least one encounter."));return end;self:SetUIScope(rows);f:Hide();self.page="OVERVIEW";self:Notify() end)
+        f.apply=button(f,__m("Review selected pulls"),200,function() local rows={};for _,p in ipairs(self:UIPulls()) do if f.picks[p.id] then rows[#rows+1]=p end end;if #rows==0 then f.explanation:SetText(__m("Select at least one encounter."));return end;self:SetUIScope(rows);f:Hide();self.page="OVERVIEW";self:NotifyView() end)
         f.all=button(f,__m("All retained"),130,function() for _,p in ipairs(self:UIPulls()) do f.picks[p.id]=true end;f.list:Paint() end)
         f.none=button(f,__m("Clear selection"),130,function() f.picks={};f.list:Paint() end)
         f.layout=function() local w,h=f:GetWidth(),f:GetHeight();self:Section(f,"selection","Retained encounters",4,42,w-8,h-125);self:Section(f,"actions","Selection actions",4,h-77,w-8,72);point(f.explanation,f,10,51,w-20,36);point(f.list,f,8,92,w-16,h-180);f.list:Layout(w-16,h-180,39,{{title="Selected encounters / result",x=0,w=w-41}});point(f.all,f,10,h-70,(w-26)/2,23);point(f.none,f,16+(w-26)/2,h-70,(w-26)/2,23);point(f.apply,f,10,h-39,w-20,25) end
@@ -759,13 +760,13 @@ function M:CloseEncounterReview(compact)
     if not p then why="Choose one encounter to close without penalties."
     else ok,why=self:CloseWithoutPenalties(p,"",true) end
     if not ok then
-        if compact and self.afterWindow then self.afterWindow.resultMessage=why else self.uiMessage=why end;self:Notify();return nil,why
+        if compact and self.afterWindow then self.afterWindow.resultMessage=why else self.uiMessage=why end;self:NotifyView();return nil,why
     end
     local prefix=p.id.."\031";for key in pairs(self.uiDrafts or {}) do if key:sub(1,#prefix)==prefix then self.uiDrafts[key]=nil end end
     self.reviewGUID=nil;self.uiMessage="Encounter review closed without penalties."
     if compact then self.afterIncident=nil;self.afterView="SUMMARY";self.afterWindow:Hide()
     else self.selectedIncident=nil;self.selectedIncidentPull=nil;self.inspectedIncident=nil;self.inspectorRequested=nil;self.window:Hide() end
-    self:Notify();return true
+    self:NotifyView();return true
 end
 function M:CloseWithoutPenalties(p,reason,pendingOnly)
     if not p or p.status~="FINAL" or InCombatLockdown() or not (p.demo or self:CanReview()) then return nil,"A final encounter and review authority outside combat are required." end
@@ -787,7 +788,7 @@ function M:ShowArchive(p)
     if not self.archiveWindow then
         local f=window("MortoizesRaidFailsArchive",380,330,"archive");self.archiveWindow=f;f.titlebar:SetText(__m("Close without penalties"));f.description=label(f)
         f.reasonLabel=label(f,"gold");f.reasonLabel:SetText(__m("Reason (required)"));f.reason=edit(f,340,62,true);f.reason:SetMaxLetters(200);f.message=label(f,"warning")
-        f.apply=button(f,__m("Close without penalties"),205,function() local ok,why=self:CloseWithoutPenalties(f.pull,f.reason:GetText());if not ok then f.message:SetText(why);return end;f:Hide();self.uiMessage="Closed without penalties. Evidence and decision history are retained.";if self.afterPull==f.pull then self.afterView="SUMMARY" end;self:Notify() end)
+        f.apply=button(f,__m("Close without penalties"),205,function() local ok,why=self:CloseWithoutPenalties(f.pull,f.reason:GetText());if not ok then f.message:SetText(why);return end;f:Hide();self.uiMessage="Closed without penalties. Evidence and decision history are retained.";if self.afterPull==f.pull then self.afterView="SUMMARY" end;self:NotifyView() end)
         f.cancel=button(f,__m("Cancel"),100,function() f:Hide() end)
         f.layout=function() local w=f:GetWidth();self:Section(f,"scope","Selected encounter",4,42,w-8,91);self:Section(f,"reason","Review reason",4,151,w-8,76);self:Section(f,"actions","Review actions",4,283,w-8,42);point(f.description,f,10,37,w-20,95);point(f.reasonLabel,f,10,139,w-20,20);point(f.reason,f,10,161,w-20,62);point(f.message,f,10,231,w-20,43);point(f.apply,f,10,289,w-100,25);point(f.cancel,f,w-84,289,74,25) end
     end
@@ -799,8 +800,8 @@ function M:BuildAfterEncounter()
     if self.afterWindow then return end
     local w=math.min(620,math.max(480,UIParent:GetWidth()-24));local h=math.min(520,math.max(420,UIParent:GetHeight()-24));local f=window("MortoizesRaidFailsAfterEncounter",w,h,"after");self.afterWindow=f
     f.boss=label(f,"gold");f.meta=label(f);f.stats=label(f,"warning");f.message=label(f,"warning");f.list=list(f);f.inspector=inspector(f)
-    f.back=button(f,__m("Back to summary"),155,function() self.afterView="SUMMARY";self:Notify() end);f.next=button(f,__m("Next pending incident"),180,function() self:NextPending(true) end)
-    f.later=button(f,__m("Later"),80,function() f:Hide() end);f.penalties=button(f,__m("DKP penalties"),130,function() self.afterView="PENALTIES";self:Notify() end);f.review=button(f,__m("Review incidents"),175,function() self:NextPending(true) end)
+    f.back=button(f,__m("Back to summary"),155,function() self.afterView="SUMMARY";self:NotifyView() end);f.next=button(f,__m("Next pending incident"),180,function() self:NextPending(true) end)
+    f.later=button(f,__m("Later"),80,function() f:Hide() end);f.penalties=button(f,__m("DKP penalties"),130,function() self.afterView="PENALTIES";self:NotifyView() end);f.review=button(f,__m("Review incidents"),175,function() self:NextPending(true) end)
     f.full=button(f,__m("Full review"),130,function() self:SetUIScope({self.afterPull});self.selectedIncident=self.afterIncident;self:ShowUI("EVENTS") end);f.archive=button(f,__m("No penalties - close encounter"),205,function() if self:HasEncounterPenalty(self.afterPull) then self:ShowArchive(self.afterPull) else self:CloseEncounterReview(true) end end)
     f.apply=button(f,__m("Apply penalties"),235,function() end);f.apply:Disable();f.footer=label(f);f.note=label(f);f.layout=function() self:PaintAfterEncounter() end
 end
@@ -824,18 +825,36 @@ function M:PaintAfterEncounter()
         local items={};for _,i in ipairs(p.incidents or {}) do items[#items+1]={pull=p,incident=i} end
         f.list.multiline=true;f.list.actionColumn=3;f.list.actionOnly=false;f.list.actionText=function(x) local a,b=self:ReviewProgress(p,x.incident);return b>a and "Review" or "View" end
         point(f.list,f,16,y,w-32,bh);local rw=w-57;f.list:Layout(w-32,bh,math.max(48,(elv() and elv().db.general.fontSize or 12)*2+20),{{title="Time",x=0,w=56},{title="Mechanic / involved",x=56,w=rw-174},{title="Review",x=rw-118,w=118}})
-        f.list:SetItems(items,function(x) local a,b=self:ReviewProgress(p,x.incident);return {self:PullTime(p,x.incident.first),self:IncidentTitle(x.incident).."\n"..self:InvolvedNames(x.incident),b>0 and a.."/"..b.." reviewed" or self:ReviewBadge(p,x.incident)} end,function(x) self.afterIncident=x.incident;self.selectedIncident=x.incident;self.afterView="REVIEW";self:Notify() end,nil,"No observations were recorded. This is not proof of flawless play.");f.list:Show()
+        f.list:SetItems(items,function(x) local a,b=self:ReviewProgress(p,x.incident);return {self:PullTime(p,x.incident.first),self:IncidentTitle(x.incident).."\n"..self:InvolvedNames(x.incident),b>0 and a.."/"..b.." reviewed" or self:ReviewBadge(p,x.incident)} end,function(x) self.afterIncident=x.incident;self.selectedIncident=x.incident;self.afterView="REVIEW";self:NotifyView() end,nil,"No observations were recorded. This is not proof of flawless play.");f.list:Show()
     end
     point(f.footer,f,10,h-87,w-20,20);f.footer:SetText(__m("Approved penalties: ")..self:PenaltyText(total)..__m(" | Not deducted"));point(f.later,f,10,h-61,72,23);point(f.penalties,f,88,h-61,125,23);point(f.review,f,w-205,h-61,195,23)
-    f.review:SetText(progress.pending>0 and __m("Review incidents (")..progress.pendingIncidents..")" or __m("Finish review"));f.review:SetScript("OnClick",function() if progress.pending>0 then self:NextPending(true) else local ok,why=self:CompleteReview(p);f.resultMessage=p.reviewCompleted and "Review complete. No DKP has been deducted." or why;self:Notify() end end)
+    f.review:SetText(progress.pending>0 and __m("Review incidents (")..progress.pendingIncidents..")" or __m("Finish review"));f.review:SetScript("OnClick",function() if progress.pending>0 then self:NextPending(true) else local ok,why=self:CompleteReview(p);f.resultMessage=p.reviewCompleted and "Review complete. No DKP has been deducted." or why;self:NotifyView() end end)
     local hasPenalty=self:HasEncounterPenalty(p);f.archive:SetText(hasPenalty and __m("Close without penalties") or __m("No penalties - close encounter"))
     enable(f.review,p.status=="FINAL" and (p.demo or self:CanReview()) and not InCombatLockdown());point(f.full,f,10,h-31,120,23);point(f.archive,f,136,h-31,220,23);point(f.note,f,10,h-113,w-225,20);f.note:SetText(f.resultMessage or (p.demo and __m("DEMO - synthetic data. ") or "")..(p.reviewArchived and not hasPenalty and __m("Review closed | No penalties") or __m("Local review")));enable(f.archive,p.status=="FINAL" and (p.demo or self:CanReview()) and not InCombatLockdown() and (hasPenalty or not p.reviewArchived))
 end
+local presentation,emptyPresentation={valid=false},{}
+local function presentationSignature(self,general,media)
+    local border,backdrop=media.bordercolor or emptyPresentation,media.backdropcolor or emptyPresentation
+    local a,b,c=media.normFont,general.fontSize,general.fontStyle
+    local d,e,f,g=border[1],border[2],border[3],border[4]
+    local h,i,j,k=backdrop[1],backdrop[2],backdrop[3],backdrop[4]
+    local p=presentation
+    if p.valid and a==p[1]and b==p[2]and c==p[3]and d==p[4]and e==p[5]and f==p[6]and g==p[7]and h==p[8]and i==p[9]and j==p[10]and k==p[11]then return p.signature end
+    -- Cache only immutable scalar values. Unknown __tostring owners and NaN
+    -- retain the exact previous per-poll signature behavior.
+    local values={a,b,c,d,e,f,g,h,i,j,k};local valid=true
+    for n=1,11 do local value=values[n];local kind=type(value)
+        if kind~="nil"and kind~="string"and kind~="number"and kind~="boolean"or value~=value then valid=false end
+    end
+    local signature=tostring(media.normFont)..":"..tostring(general.fontSize)..":"..tostring(general.fontStyle);for _,color in ipairs({media.bordercolor or {},media.backdropcolor or {}}) do for n=1,4 do signature=signature..":"..tostring(color[n]) end end
+    if valid then values.valid=true;values.signature=signature;presentation=values else presentation.valid=false end
+    return signature
+end
 function M:RefreshPresentationState()
-    local combat=InCombatLockdown();local authority=self:CanReview();local e=elv();local general=e and e.db and e.db.general or {};local media=e and e.media or {};local signature=tostring(media.normFont)..":"..tostring(general.fontSize)..":"..tostring(general.fontStyle);for _,color in ipairs({media.bordercolor or {},media.backdropcolor or {}}) do for n=1,4 do signature=signature..":"..tostring(color[n]) end end
-    if signature~=self.uiFontSignature then self:CloseChoice();self.uiFontSignature=signature;for _,fs in ipairs(U.fonts) do font(fs,fs.mrfFontKind) end;for _,f in ipairs(U.frames) do if f.SetTemplate then f:SetTemplate("Default");if f.mrfSection then f:SetBackdropColor(0,0,0,0);f:SetBackdropBorderColor(C.gold[1],C.gold[2],C.gold[3],1) elseif f.mrfSolid and media.backdropcolor then f:SetBackdropColor(media.backdropcolor[1],media.backdropcolor[2],media.backdropcolor[3],1) end end end;self:Notify() end
-    if combat~=self.uiCombat or authority~=self.uiAuthority then self.uiCombat=combat;self.uiAuthority=authority;self:Notify() end
-    local sw,sh=UIParent:GetWidth(),UIParent:GetHeight();if self.uiScreenWidth~=sw or self.uiScreenHeight~=sh then self.uiScreenWidth,self.uiScreenHeight=sw,sh;local f=self.sidekick;if f then self:ReflowSidekick(f.dockOwner) end;self:Notify() end
+    local combat=InCombatLockdown();local authority=self:CanReview();local e=elv();local general=e and e.db and e.db.general or emptyPresentation;local media=e and e.media or emptyPresentation;local signature=presentationSignature(self,general,media)
+    if signature~=self.uiFontSignature then self:CloseChoice();self.uiFontSignature=signature;for _,fs in ipairs(U.fonts) do font(fs,fs.mrfFontKind) end;for _,f in ipairs(U.frames) do if f.SetTemplate then f:SetTemplate("Default");if f.mrfSection then f:SetBackdropColor(0,0,0,0);f:SetBackdropBorderColor(C.gold[1],C.gold[2],C.gold[3],1) elseif f.mrfSolid and media.backdropcolor then f:SetBackdropColor(media.backdropcolor[1],media.backdropcolor[2],media.backdropcolor[3],1) end end end;self:NotifyView() end
+    if combat~=self.uiCombat or authority~=self.uiAuthority then self.uiCombat=combat;self.uiAuthority=authority;self:NotifyView() end
+    local sw,sh=UIParent:GetWidth(),UIParent:GetHeight();if self.uiScreenWidth~=sw or self.uiScreenHeight~=sh then self.uiScreenWidth,self.uiScreenHeight=sw,sh;local f=self.sidekick;if f then self:ReflowSidekick(f.dockOwner) end;self:NotifyView() end
     if combat and shown(self.afterWindow) then self.deferredAfterReview=self.afterPull;self.afterWindow:Hide() end
     if not combat and not self.db.current and self.deferredAfterReview then local p=self.deferredAfterReview;self.deferredAfterReview=nil;if authority or p.demo then self:ShowAfterEncounter(p) end end
     if not combat and self.pendingConfiguration then local args=self.pendingConfiguration;self.pendingConfiguration=nil;self:OpenConfiguration(unpack(args)) end
@@ -847,32 +866,83 @@ function M:ToggleLauncherMenu(anchor)
     return self:OpenConfiguration("appearance")
 end
 
-function M:ShowExport(value)
+local preparedExport={}
+function M:ExportLayoutChars(width)
+    width=width or math.min(420,math.max(260,UIParent:GetWidth()-480-8-24))
+    return math.max(8,math.floor((width-58)/8))
+end
+function M:ShowExport(value,metrics,marker)
+    if self.BeforeShowExport then self:BeforeShowExport()end
+    self.exportPublishSerial=(self.exportPublishSerial or 0)+1
+    local serial=self.exportPublishSerial
     if not self.exportWindow then
         local f=window("MortoizesRaidFailsExport",420,520,"export");self.exportWindow=f;f.titlebar:SetText(__m("Export selection"));f.area=scrollArea(f);self.exportEdit=edit(f.area.content,360,500,true);f.area.inputBorder=CreateFrame("Frame",nil,f.area);skin(f.area.inputBorder);f.area.inputBorder:SetAllPoints(f.area.scroll);f.area.inputBorder:EnableMouse(false);if self.exportEdit.backdrop then self.exportEdit.backdrop:Hide() end
         self.exportEdit:SetScript("OnEscapePressed",function() f:Hide() end)
-        f.layout=function() local w,h=f:GetWidth()-16,f:GetHeight()-58;self:Section(f,"export","Copy retained data",4,43,f:GetWidth()-8,f:GetHeight()-48);point(f.area,f,8,49,w,h);M:StyleInput(self.exportEdit,f.area.inputBorder,f.area.scroll);point(self.exportEdit,f.area.content,4,0,w-32);local text=self.exportEdit:GetText();local lines=0;local chars=math.max(8,math.floor((w-42)/8));for line in (text.."\n"):gmatch("(.-)\n") do lines=lines+math.max(1,math.ceil(#line/chars)) end;self.exportEdit:SetHeight(math.max(h,lines*18+30));f.area:Layout(w,h,self.exportEdit:GetHeight()) end
+        self.exportEdit:HookScript("OnTextChanged",function()
+            self.exportTextRevision=(self.exportTextRevision or 0)+1;self.exportMetrics=nil
+        end)
+        f.layout=function()
+            local w,h=f:GetWidth()-16,f:GetHeight()-58
+            self:Section(f,"export","Copy retained data",4,43,f:GetWidth()-8,f:GetHeight()-48)
+            point(f.area,f,8,49,w,h);M:StyleInput(self.exportEdit,f.area.inputBorder,f.area.scroll);point(self.exportEdit,f.area.content,4,0,w-32)
+            local chars=self:ExportLayoutChars(f:GetWidth());local cached=self.exportMetrics;local lines=cached and cached.byChars[chars]
+            if not lines then
+                local text=self.exportEdit:GetText();lines=0
+                for line in(text.."\n"):gmatch("(.-)\n")do lines=lines+math.max(1,math.ceil(#line/chars))end
+                if not cached or cached.count>=16 then cached={byChars={},count=0};self.exportMetrics=cached end
+                cached.byChars[chars]=lines;cached.count=cached.count+1
+            end
+            self.exportEdit:SetHeight(math.max(h,lines*18+30));f.area:Layout(w,h,self.exportEdit:GetHeight())
+        end
     end
-    self.exportEdit:SetText(value);self:DockSidekick(self.exportWindow,self:SidekickOwner(),420);self.exportEdit:HighlightText()
+    self.exportMetrics=nil;self.exportEdit:SetText(value)
+    if serial~=self.exportPublishSerial then
+        if marker==preparedExport then return false,"replaced"end
+        return
+    end
+    if marker==preparedExport and self.exportEdit:GetText()~=value then self.exportWindow:Hide();return false,"text_changed"end
+    if marker==preparedExport and type(metrics)=="table"and type(metrics.chars)=="number"and type(metrics.lines)=="number"then
+        self.exportMetrics={byChars={[metrics.chars]=metrics.lines},count=1}
+    end
+    self:DockSidekick(self.exportWindow,self:SidekickOwner(),420);self.exportEdit:HighlightText()
+    if marker==preparedExport then return true end
+end
+local nativeShowExport=M.ShowExport
+function M:ShowPreparedExport(value,metrics)
+    if self.ShowExport==nativeShowExport then return nativeShowExport(self,value,metrics,preparedExport)end
+    return self:ShowExport(value)
+end
+function M:WriteExportLines(p,emit,private)
+    emit("MRF "..self.version.." schema=1"..(p.demo and " DEMO - SYNTHETIC DATA"or ""));emit(p.id);emit(p.boss.." "..p.result.." "..p.coverage)
+    for id,guids in pairs(p.mechanicAssignments or {})do for guid,on in pairs(guids)do if on then emit('MECHANIC_ASSIGNMENT | '..id..' | '..guid)end end end
+    for id,on in pairs(p.mechanicOptions or {})do emit('TANK_HOLD_POLICY | '..id..' | '..tostring(on))end
+    for _,i in ipairs(p.incidents)do
+        local projection=i
+        if private and not i.playerReviews then projection={};for key,value in pairs(i)do projection[key]=value end end
+        self:PrepareReview(projection)
+        for guid,r in pairs(projection.playerReviews)do emit(table.concat({"REVIEW",guid,p.roster[guid]or "?",r.decision,tostring(r.amount),r.reason,r.actor or "?",tostring(r.revision)}," | "))end
+        for _,r in ipairs(i.reviewAudit or {})do emit(table.concat({"AUDIT",r.guid,r.after.decision,tostring(r.after.amount),r.after.reason,r.after.actor or "?",tostring(r.after.at)}," | "))end
+        emit(table.concat({i.id,i.rule or "",i.target or "",i.review or "",i.reviewReason or ""}," | "))
+        for guid,s in pairs(i.mechanicPlayers or {})do emit('MECHANIC | '..guid..' | '..s.state..' | '..s.reason..' | source='..tostring(s.sourceGUID)..' | tank='..tostring(s.tankGUID)..' | evidence='..tostring(s.tankEvidence or s.roleSource)..' | at='..tostring(s.at))end
+        if i.sourceId then
+            emit("EXTERNAL | "..i.sourceId.." | "..tostring(i.externalResult).." | revision="..tostring(i.externalRevision).." | "..(i.summary or ""))
+            for key,value in pairs(i.assignment or {})do emit("ASSIGNMENT_CONTEXT | "..key.." | "..tostring(value))end
+            for _,revision in ipairs(i.priorReviews or {})do for guid,decision in pairs(revision.decisions)do emit("INVALIDATED_REVIEW | "..guid.." | evidence revision="..revision.revision.." | "..decision.decision.." | "..decision.amount.." | "..decision.reason)end end
+        end
+        for _,e in ipairs(i.evidence or {})do emit(string.format("%.3f %s %s %s -> %s amount=%s outcome=%s extra=%s",e.time-p.started,e.event,tostring(e.spellId),e.sourceName or "?",e.destName or "?",tostring(e.amount),tostring(e.outcome),tostring(e.extraSpellId)).." drained="..tostring(e.drained).." powerType="..tostring(e.powerType).." healing="..tostring(e.healAmount))end
+        for _,e in ipairs(i.evidence or {})do if e.mechanic then local s=e.mechanic
+            emit('MECHANIC_EVIDENCE | '..tostring(e.time)..' | '..s.state..' | tank='..tostring(s.tankGUID)..' | tankSource='..tostring(s.tankSourceGUID)..' | tankAt='..tostring(s.tankAt)..' | pinned='..tostring(s.pinned))
+            for _,buff in ipairs(s.defensives or {})do emit('MECHANIC_DEFENSIVE | '..tostring(e.time)..' | '..tostring(buff.spellId)..' | '..buff.name..' | expires='..tostring(buff.expires))end
+        end end
+    end
+    emit("TIMELINE (local, bounded)")
+    for _,e in ipairs(p.timeline or {})do emit(string.format("%.3f %s spell=%s source=%s target=%s extra=%s aura=%s stacks=%s",e.time-p.started,e.event,tostring(e.spellId),tostring(e.sourceGUID),tostring(e.destGUID),tostring(e.extraSpellId),tostring(e.auraType),tostring(e.stacks)))end
+    emit("DROPPED incidents="..tostring(p.dropped or 0).." timeline="..tostring(p.timelineDropped or 0))
 end
 function M:Export(p,noWindow)
     p=p or self.selected or self.db.current or self.db.history[1];if not p then return end
-    local out={"MRF "..self.version.." schema=1"..(p.demo and " DEMO - SYNTHETIC DATA" or ""),p.id,p.boss.." "..p.result.." "..p.coverage}
-    for id,guids in pairs(p.mechanicAssignments or {}) do for guid,on in pairs(guids) do if on then out[#out+1]='MECHANIC_ASSIGNMENT | '..id..' | '..guid end end end
-    for id,on in pairs(p.mechanicOptions or {}) do out[#out+1]='TANK_HOLD_POLICY | '..id..' | '..tostring(on) end
-    for _,i in ipairs(p.incidents) do self:PrepareReview(i)
-        for guid,r in pairs(i.playerReviews) do out[#out+1]=table.concat({"REVIEW",guid,p.roster[guid] or "?",r.decision,tostring(r.amount),r.reason,r.actor or "?",tostring(r.revision)}," | ") end
-        for _,r in ipairs(i.reviewAudit or {}) do out[#out+1]=table.concat({"AUDIT",r.guid,r.after.decision,tostring(r.after.amount),r.after.reason,r.after.actor or "?",tostring(r.after.at)}," | ") end
-        out[#out+1]=table.concat({i.id,i.rule or "",i.target or "",i.review or "",i.reviewReason or ""}," | ")
-        for guid,s in pairs(i.mechanicPlayers or {}) do out[#out+1]='MECHANIC | '..guid..' | '..s.state..' | '..s.reason..' | source='..tostring(s.sourceGUID)..' | tank='..tostring(s.tankGUID)..' | evidence='..tostring(s.tankEvidence or s.roleSource)..' | at='..tostring(s.at) end
-        if i.sourceId then out[#out+1]="EXTERNAL | "..i.sourceId.." | "..tostring(i.externalResult).." | revision="..tostring(i.externalRevision).." | "..(i.summary or "");for key,value in pairs(i.assignment or {}) do out[#out+1]="ASSIGNMENT_CONTEXT | "..key.." | "..tostring(value) end;for _,revision in ipairs(i.priorReviews or {}) do for guid,decision in pairs(revision.decisions) do out[#out+1]="INVALIDATED_REVIEW | "..guid.." | evidence revision="..revision.revision.." | "..decision.decision.." | "..decision.amount.." | "..decision.reason end end end
-        for _,e in ipairs(i.evidence or {}) do out[#out+1]=string.format("%.3f %s %s %s -> %s amount=%s outcome=%s extra=%s",e.time-p.started,e.event,tostring(e.spellId),e.sourceName or "?",e.destName or "?",tostring(e.amount),tostring(e.outcome),tostring(e.extraSpellId)).." drained="..tostring(e.drained).." powerType="..tostring(e.powerType).." healing="..tostring(e.healAmount) end
-        for _,e in ipairs(i.evidence or {}) do if e.mechanic then local s=e.mechanic;out[#out+1]='MECHANIC_EVIDENCE | '..tostring(e.time)..' | '..s.state..' | tank='..tostring(s.tankGUID)..' | tankSource='..tostring(s.tankSourceGUID)..' | tankAt='..tostring(s.tankAt)..' | pinned='..tostring(s.pinned)
-            for _,buff in ipairs(s.defensives or {}) do out[#out+1]='MECHANIC_DEFENSIVE | '..tostring(e.time)..' | '..tostring(buff.spellId)..' | '..buff.name..' | expires='..tostring(buff.expires) end
-        end end
-    end
-    out[#out+1]="TIMELINE (local, bounded)";for _,e in ipairs(p.timeline or {}) do out[#out+1]=string.format("%.3f %s spell=%s source=%s target=%s extra=%s aura=%s stacks=%s",e.time-p.started,e.event,tostring(e.spellId),tostring(e.sourceGUID),tostring(e.destGUID),tostring(e.extraSpellId),tostring(e.auraType),tostring(e.stacks)) end
-    out[#out+1]="DROPPED incidents="..tostring(p.dropped or 0).." timeline="..tostring(p.timelineDropped or 0);local value=table.concat(out,"\n");if noWindow then return value end;self:ShowExport(value)
+    local out,n={},0;self:WriteExportLines(p,function(line)n=n+1;out[n]=line end)
+    local value=table.concat(out,"\n",1,n);if noWindow then return value end;self:ShowExport(value)
 end
 function M:ExportSelection() local values={};for _,p in ipairs(self:UIScope()) do values[#values+1]=self:Export(p,true) end;self:ShowExport(table.concat(values,"\n\n")) end
 

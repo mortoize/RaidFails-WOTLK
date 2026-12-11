@@ -25,3 +25,59 @@ Compatibility depends on API/capability/data contracts, never equality of addon 
 All16 own products and their internal modules/storage/communication/absence decisions are documented in the maintained `D:/WotLK/Addons/_Knowledge/ADDON_ARCHITECTURE.md` and the checked-in machine architecture. Changed contracts require updates to the affected product's contract snapshot, the canonical architecture and actual producer/consumer, partner absence and recovery tests. Explicit RUIS presentation adapters and MRC private paladin hand-back remain the only documented task takeovers; no implicit foreign SavedVariables writes.
 
 Shared InspectData snapshots/metrics reach GRM without a second inspect or foreign native talent read. Fresh GUID/class/snapshot identity, complete/reliable active talents, inactive tuple preservation, stable gear, combat/native permissions/opt-in/note ACK still apply. Ready Check's response window is mandatory even with legacy settings. RaidFails packs use payload ABI1 plus full catalog validation, not matching RC numbers. Native raid/UI/font/caret/combat/taint/server ACK/FPS/Swatter acceptance remains separate from offline PASS.
+
+
+PerformanceS29 B12: test_cleu_normalization.py is required by CI. It uses the
+actual maintained modules and native ingress, an exact frozen own Normalize
+oracle and a portable subset of the existing native UI fixture. No historical
+test script or raw logs are required. The old/new stopped-GC Lua5.1 allocation
+comparison proves removal of the temporary suffix table; retained normalized
+events/evidence remain independent. Original8prefix, all supported event shapes,
+nil/unknown/coercion/extra tails and ENDING grace are compared. Host allocations
+and CPU are separate from native StabilityMonitor CLEU/ENDING/frame-tail results.
+
+
+PerformanceS30 B13 reader prerequisite: test_archive_interest.py uses portable
+actual UI/archive/retention modules via archive_fixture.py. No installed client
+or historical script imports. Internal ui/after/explicit/export interest keeps
+current requests ahead of abandoned work; explicit expand survives an open UI,
+pauses in combat/current encounter and retries admission.200explicit descriptors
+plus one urgent reserve match the old maximum200waiting+1active. Only one partial
+graph stays alive; preempted explicit intent restarts later.
+An own factory wrapper isolates the existing StorageCodec closure-local
+references. Its entire previous implementation body/format/license is hash
+locked and unchanged. Synchronous other reads cannot corrupt a yielded job, and
+cancelled partial graphs collect. Current DB/history/root/raw header/field-mask
+identity is required before resume and publish; malformed sources stay retained
+with explicit errors. Stop/reentry never consumes replacement jobs.
+Default MaterializeHistory/Copy/Export(noWindow) remain synchronous/full.
+Export formatting and final SetText/layout are still separate open B13 work;
+native StabilityMonitor CPU/heap/latency remains unmeasured.
+
+
+PerformanceS31: test_export_work.py is mandatory. Exact frozen own formatter and
+layout loops prove default full-string/arity/legacy behavior. Managed UI export
+uses the same row formatter with a private legacy projection, caller-owned
+Lua5.1 coroutine, bounded32KiB batches/balanced merges and complete final value.
+Native source Notify advances the RAM data epoch; pure NotifyView preserves
+dirty/archive notifications without falsely cancelling work on repaint.
+Scope/owner/DB/history/root/native revision/geometry guards, cold export read
+interest, corruption/capacity/combat/Stop/prune/reentry and completed-result
+freshness are required. Prepared scalar wrap metrics skip the old full-text
+layout scan; text edits invalidate them. Final SetText is read back once before
+copy-ready; truncation/publication errors do not claim readiness. Current
+ShowExport hooks retain the original one-value call and compatible fallback.
+Full actual TOC+locale paths are exercised without installed-game reads.
+Final concat/SetText/read-back remain indivisible; no hard2ms/native FPS or
+CPU/heap/latency claim. Inspect host max/total/retained bytes and modeled wait
+together; native StabilityMonitor and raid/combat/UI acceptance remain separate.
+
+
+PerformanceS32 B14: test_presentation_signature.py is required. Actual full TOC,
+native250ms operational tick, all eleven mutable profile scalar values, nil /
+boolean / numeric / string / NaN, missing/returning ElvUI, replaced equivalent
+containers, external signature reset and unknown mutable tostring owners are
+covered. Warm unchanged polls skip signature conversion and allocation; baseline
+already avoided full restyle. Scalar memo owns no profile tables/unknown values.
+Authority/combat/ENDING/reports/raidrun/resize/view/locale/export behavior remains;
+native StabilityMonitor CPU/heap/GC/render/caret/combat acceptance is separate.

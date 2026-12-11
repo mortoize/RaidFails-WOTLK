@@ -451,7 +451,37 @@
       "responsibility": "Boss/pull bizonyíték, szabálydetektálás, incidens, korrekció és kézi felülvizsgálat.",
       "module_responsibilities": "Engine/Rules/Review: pull és incidensmodell; Catalog/9 Raid.lua csomag: boss-regisztráció; StorageCodec: saját history tömörítés; Runtime: események; externalIncidents API2: MRC eredmény revízióval.",
       "storage_semantics": "MortoizesRaidFailsDB account runs/history/current/serial; MortoizesRaidFailsCharDB karakterbeállítás. Megfigyelés, UNKNOWN és igazolt MISSED elkülönül.",
-      "absence_and_takeover": "Hiányzó vagy inkompatibilis raid packnál nincs érvényes detektálás; látható hiba, nem üres siker. MRC hiányában saját boss-szabályok működhetnek, cooldown-incidens nincs. GuildDKP hiánya nem akadályozhat bizonyítékrögzítést; pénzügyi settlement nincs."
+      "absence_and_takeover": "Hiányzó vagy inkompatibilis raid packnál nincs érvényes detektálás; látható hiba, nem üres siker. MRC hiányában saját boss-szabályok működhetnek, cooldown-incidens nincs. GuildDKP hiánya nem akadályozhat bizonyítékrögzítést; pénzügyi settlement nincs.",
+      "internal_archive_read_contract": {
+        "producer": "Same native owned cold MRFArchive1 roots and explicit/UI/after requests.",
+        "consumer": "Owned archive reader; current export/UI/after interest before explicit expand. ExportWork supplies the export interest.",
+        "storage_owner": "Same RaidFails SV root/payload; request/header/coroutine/diagnostics in RAM only; no foreign persistence.",
+        "limits": "200explicit descriptors +1urgent reserve; only1partial graph retained; same8MiB/checksum/2millionobject/depth64 codec guards.",
+        "freshness": "Captured DB/history membership/root/all raw header fields/field-mask identity, checked before each resume and publish. Stop/root replacement/prune cancel.",
+        "codec": "Own NewStorageCodecInstance factory scope only; existing codec body/license/wire unchanged, per-instance closure-local refs; old default StorageCodec API remains.",
+        "absence": "Missing/corrupt/mutated source retains original root; no implicit producer takeover. Explicit command survives UIHide/open, pauses during native combat/current pull.",
+        "remaining": "Full synchronous Export(noWindow) preserved; cooperative export/final text/layout supplied by internal_export_contract. Native CPU/heap/latency acceptance remains pending."
+      },
+      "internal_export_contract": {
+        "producer": "Same native owned encounter/review/external incident data; one shared WriteExportLines formatter and unchanged synchronous Export(p,true) string API.",
+        "consumer": "New own ExportWork UI coroutine -> complete final string -> current ShowExport owner/prepared metrics -> native SetText/read-back/layout/copy-ready.",
+        "storage_owner": "Same RaidFails SV; private rows/chunks/source bindings/intent/diagnostics in RAM only. Private async legacy projection does not migrate native reviews; old sync API still does.",
+        "freshness": "Captured native data epoch (default Notify), current roots/DB/history/demo/owner/top-level fields and geometry across resumes/publication. Pure NotifyView preserves original dirty/archive notification. Published own result invalidates on native changes/scope/Hide/prune/operational250ms tick.",
+        "limits": "Existing source/evidence/audit/retention budgets and complete text.32KiB builder batches/balanced merges with2ms best-effort checkpoints; no truncation/hard-ms guarantee. Same S30 archive owner/201descriptor/1partial-graph guards.",
+        "capability": "Internal ShowPreparedExport uses a private marker only for the current original ShowExport function. Changed hook gets original one-value fallback. Metrics retain scalar wrapped-line counts, invalidated on text edit, bounded16widths.",
+        "failure": "No partial textbox. Scope/source/Hide/Stop/current pull/correction/error/native truncation cancels or fails with original data retained; final native publication is protected and reentry guarded.",
+        "absence": "Cold roots use explicit export read interest; corrupt/missing source prevents partial mixed-scope output. No ownership takeover, foreign SavedVariables, new network or financial action.",
+        "remaining": "Native StabilityMonitor callback max+total, heap/GC/native SetText/read-back/render/latency/raid/combat/clipboard acceptance; final string operations/native calls remain indivisible."
+      },
+      "internal_presentation_contract": {
+        "producer": "Actual current ElvUI general fontSize/fontStyle and media.normFont plus bordercolor/backdropcolor RGBA read on every existing operational250ms poll.",
+        "consumer": "Own RefreshPresentationState -> unchanged exact legacy signature/restyle, dirty UI, native authority/combat/after/resize/configuration behavior.",
+        "storage_owner": "Private own RAM scalar tuple only; no SV, profile table or unsupported-value retention; uiFontSignature remains exact previous string.",
+        "freshness": "All eleven current scalar values read each poll. In-place color/profile mutations observed. Equivalent replaced containers reuse values; external uiFontSignature reset still forces the original outer restyle comparison/application. Unknown mutable tostring values/NaN take original per-poll path.",
+        "absence": "No ElvUI/general/media/color uses same original defaults; returning native profile observed next existing poll. No foreign writes or task takeover.",
+        "failure": "Original conversion/error behavior retained for unsupported values, no global hooks. Full style/locale/resize/operational controls unchanged.",
+        "remaining": "Native StabilityMonitor per-poll max+total CPU/heap/GC, visible/render/raid/combat/latency acceptance; host allocation/count/clock evidence is separate."
+      }
     },
     "Mortoizes_RaidCooldowns": {
       "repository": "mortoize/RaidCooldowns-WOTLK",

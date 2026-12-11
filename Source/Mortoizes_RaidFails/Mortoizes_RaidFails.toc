@@ -2,7 +2,7 @@
 ## Title: |cff1784d1ElvUI|r |cff76b8e7Mortoize's|r |cffd7b56dRaid Fails|r
 ## Notes: Evidence-based raid observations and encounter-end review. /mrf
 ## Author: Mortoize
-## Version: 0.10.1
+## Version: 0.10.2-RC1
 ## X-Part-Of: ElvUI
 ## X-Category: Raid
 ## OptionalDeps: ElvUI, DBM-Core, ElvUI_GuildDKP
@@ -26,4 +26,5 @@ StorageCodec.lua
 Archive.lua
 
 RaidRuns.lua
+ExportWork.lua
 MortoizeLocaleBridge.lua
