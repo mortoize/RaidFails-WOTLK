@@ -345,6 +345,15 @@
       "Development",
       "-p",
       "test_presentation_signature.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_lua_compat.py"
     ]
   ],
   "ci_dependencies": [],

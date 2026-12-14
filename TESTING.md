@@ -81,3 +81,5 @@ covered. Warm unchanged polls skip signature conversion and allocation; baseline
 already avoided full restyle. Scalar memo owns no profile tables/unknown values.
 Authority/combat/ENDING/reports/raidrun/resize/view/locale/export behavior remains;
 native StabilityMonitor CPU/heap/GC/render/caret/combat acceptance is separate.
+
+Required compiler compatibility: the exact installer payload and inline XML scripts are checked by both pinned Lupa Lua 5.1 and LuaJIT 2.1 backends. Missing backends fail validation. Every LuaJIT function has a separate GC/numeric constant budget of 32768. Run `python -B -m unittest discover -s Development -p test_lua_compat.py` for the focused publisher regression. Native acceptance on both game clients remains separate.

@@ -300,3 +300,7 @@
 
 # PerformanceS32 actual TOC presentation signature regression.
 !/Development/test_presentation_signature.py
+
+# Mandatory shared Lua 5.1/LuaJIT compatibility checks.
+!/Development/lua_compat.py
+!/Development/test_lua_compat.py

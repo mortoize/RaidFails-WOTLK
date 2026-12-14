@@ -256,6 +256,8 @@
     "Development/test_export_work.py",
     "Development/tests/export_before.lua",
     "Development/tests/export_layout_before.lua",
-    "Development/test_presentation_signature.py"
+    "Development/test_presentation_signature.py",
+    "Development/lua_compat.py",
+    "Development/test_lua_compat.py"
   ]
 }
