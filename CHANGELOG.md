@@ -1,3 +1,7 @@
+## 0.10.2-RC2 - 2026-12-14
+
+Adds mandatory Lua 5.1 and LuaJIT 2.1 compiler checks for installer Lua and inline XML scripts, with separate per-function constant budgets and required compiler backends. Existing gameplay behavior, data ownership and runtime compatibility contracts are preserved. This release carries the accepted compatibility task's build safeguards; no new native raid/server or quantitative performance acceptance is claimed.
+
 ## 0.10.2-RC1 - 2026-12-11
 
 Shares native combat-event normalization, scans archives only for active consumers, formats large exports cooperatively and memoizes unchanged presentation scalars. Full evidence, review, corrections and export text remain intact. RC release of the previously installed performance candidate PerformanceS32_20261211_1. The user reports a game test without errors. Quantitative native performance and full raid/combat/server acceptance are separate; no blanket FPS or CPU improvement is claimed.

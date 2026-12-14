@@ -1,6 +1,6 @@
 # Mortoizes_RaidFails — English
 
-> Documentation for version `0.10.2-RC1` (RC prerelease).
+> Documentation for version `0.10.2-RC2` (RC prerelease).
 
 - [Installation and updates](installation.md)
 - [Getting started](chapter-1.md)
