@@ -244,7 +244,7 @@ frame:SetScript("OnEvent",function(_,event,...)
             if not ok then M:Print(why);return end
             M:AttachDBM();M:AttachMinimap();if M.InstallOptions then M:InstallOptions() end
         elseif addon=="DBM-Core" then M:AttachDBM()
-        elseif addon=="ElvUI_OptionsUI" and M.db and M.InstallOptions then M:InstallOptions() end
+        elseif addon=="ElvUI_Options" and M.db and M.InstallOptions then M:InstallOptions() end
         if M.db and not M.minimapAttached then M:AttachMinimap() end
     elseif M.db and event=="PLAYER_LOGIN" then M:AttachMinimap();M:LoadRaidForZone()
     elseif M.db and (event=="PLAYER_ENTERING_WORLD" or event=="ZONE_CHANGED_NEW_AREA" or event=="RAID_INSTANCE_WELCOME") then M:ReconcileLocalWipe(clock());M:LoadRaidForZone()

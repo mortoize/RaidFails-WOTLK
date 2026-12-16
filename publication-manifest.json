@@ -10,6 +10,7 @@
     ".github/workflows/release.yml",
     ".gitignore",
     "CHANGELOG.md",
+    "COMPATIBILITY.md",
     "CONTRIBUTING.md",
     "Development/IntegrationFixtures/integration_libstub.lua",
     "Development/IntegrationFixtures/integration_mrc335.lua",
@@ -268,6 +269,7 @@
     "docs/zhTW/localization.md",
     "publication-manifest.json",
     "release-manifest.json",
-    "requirements-ci.txt"
+    "requirements-ci.txt",
+    "Development/elvui7_gate.py"
   ]
 }

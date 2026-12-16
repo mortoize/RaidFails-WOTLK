@@ -1,3 +1,7 @@
+## 0.10.6-RC1
+
+ElvUI7 cohort adapters and compatibility documentation. Ingame acceptance pending.
+
 ## 2026-12-16: RC publication closure
 
 Bounded streaming file export on Windows x64 LuaJIT; classic clients keep the copyable export. Current installer links and RC publication metadata now identify 0.10.5-RC1. Tested Lua/XML/TOC bytes are unchanged.

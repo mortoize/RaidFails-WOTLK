@@ -600,8 +600,8 @@ function M:ShowInspector(p,i)
 end
 function M:OpenConfiguration(group,topic)
     if InCombatLockdown() then self.pendingConfiguration={group,topic};self:Print(__m("ElvUI settings will open after combat."));return end
-    local e=elv();if not e or not e.ToggleOptionsUI then self:Print(__m("ElvUI is required for settings."));return end;local d=e.Libs and e.Libs.AceConfigDialog
-    if not (d and d.OpenFrames and d.OpenFrames.ElvUI) then e:ToggleOptionsUI() end;self:InstallOptions();d=e.Libs and e.Libs.AceConfigDialog
+    local e=elv();if not e or not e.MortoizeOpenOptions then self:Print(__m("ElvUI is required for settings."));return end;local d=e.Libs and e.Libs.AceConfigDialog
+    if not (d and d.OpenFrames and d.OpenFrames.ElvUI) then e:MortoizeOpenOptions() end;self:InstallOptions();d=e.Libs and e.Libs.AceConfigDialog
     if d and d.SelectGroup then if group then if topic then d:SelectGroup("ElvUI","mortoizesRaidFails",group,topic) else d:SelectGroup("ElvUI","mortoizesRaidFails",group) end else d:SelectGroup("ElvUI","mortoizesRaidFails") end end
 end
 function M:BuildUI()
@@ -1005,7 +1005,7 @@ Mechanic roles in ElvUI settings configures expected tank mechanics and assigned
 
 /mrf opens the full workspace. /mrf after opens the compact encounter summary. /mrf help opens this searchable English guide inside ElvUI. /mrf demo loads/resets fictional encounters; /mrf cleardemo removes them. /mrf start <DBM mod ID> starts a supported manual observation outside combat; /mrf stop finishes it. Manual completion is not a verified boss kill.
 
-ElvUI provides profile media, fonts, skins and settings. ElvUI_OptionsUI is deliberately load-on-demand, never a TOC dependency. DBM supplies lifecycle and owns combat logging; Raid Fails never starts or stops the combat-log file.
+ElvUI provides profile media, fonts, skins and settings. ElvUI_Options is deliberately load-on-demand, never a TOC dependency. DBM supplies lifecycle and owns combat logging; Raid Fails never starts or stops the combat-log file.
 
 Raid Cooldowns uses the versioned local result API. SavedVariables names/schema and legacy consumers are retained. GuildDKP owns all financial data. There is no remote review synchronization, arbitrary incoming financial command, note write, inspect loop or LibFail replacement.]]}
 }

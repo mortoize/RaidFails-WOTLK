@@ -1,3 +1,8 @@
+-- Select only at the native constructor boundary; base retains its semantic kind.
+local function MortoizeNativeWidget(gui,kind)
+ if gui and gui.GetWidgetVersion and gui:GetWidgetVersion(kind..'-ElvUI')then return kind..'-ElvUI'end
+ return kind
+end
 local function __m(value) local L=_G["Mortoizes_RaidFails_DocumentationLocale"];return L and L:Source(value)or value end
 local M=MortoizesRaidFails
 local raids={
@@ -42,7 +47,7 @@ function M:DesignWidgets()
         local own,base=spec[1],spec[2]
         if not gui:GetWidgetVersion(own) then
             gui:RegisterWidgetType(own,function()
-                local w=gui:Create(base);w.type=own;local edit=w.editbox or w.editBox
+                local w=gui:Create(MortoizeNativeWidget(gui,base));w.type=own;local edit=w.editbox or w.editBox
                 local acquire,release,parent,disabled=w.OnAcquire,w.OnRelease,w.SetParent,w.SetDisabled
                 local owner=function() return w.mrfLease and not w.mrfDisabled end
                 local function style()
