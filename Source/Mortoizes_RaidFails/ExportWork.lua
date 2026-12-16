@@ -1,6 +1,14 @@
 local function __m(value)local L=_G["Mortoizes_RaidFails_DocumentationLocale"];return L and L:Source(value)or value end
 local M=MortoizesRaidFails
 local job,frame,result
+-- Optional built-in LuaJIT buffer; original data format and Lua 5.1 path.
+local newTextBuffer
+do
+    if type(jit)=="table" and type(require)=="function" then
+        local ok,module=pcall(require,"string.buffer")
+        if ok and type(module)=="table" and type(module.new)=="function" then newTextBuffer=module.new end
+    end
+end
 local intent=0
 local stats={started=0,resumes=0,published=0,cancelled=0,failed=0,active=0,maxResumeMS=0,totalResumeMS=0,maxPublishMS=0}
 M.ExportDiagnostics=stats
@@ -57,6 +65,10 @@ local function beginFormat(j)
     j.thread=coroutine.create(function()
         stats.phase="formatting"
         local batch,bytes,levels,highest,lines,operations,rowCount={},0,{},0,0,0,0
+        local buffer=newTextBuffer and newTextBuffer()
+        local append
+        if buffer then append=function(text)buffer:put(text)end
+        else append=function(text)batch[#batch+1]=text end end
         local function checkpoint(force)
             if j.closed or job~=j then error("Export cancelled",0)end
             operations=operations+1
@@ -64,7 +76,7 @@ local function beginFormat(j)
         end
         local function flush()
             if bytes==0 then return end
-            local piece=table.concat(batch);batch={};bytes=0
+            local piece=buffer and buffer:get()or table.concat(batch);if not buffer then batch={}end;bytes=0
             local level=1
             while levels[level]do
                 piece=levels[level]..piece;levels[level]=nil;level=level+1
@@ -75,8 +87,8 @@ local function beginFormat(j)
         local function add(value)
             local text=type(value)=="number"and tostring(value)or value
             if type(text)~="string"then error("Invalid export row")end
-            if rowCount>0 then batch[#batch+1]="\n";bytes=bytes+1 end
-            batch[#batch+1]=text;bytes=bytes+#text;rowCount=rowCount+1
+            if rowCount>0 then append("\n");bytes=bytes+1 end
+            append(text);bytes=bytes+#text;rowCount=rowCount+1
             local at=1
             while true do
                 local last=string.find(text,"\n",at,true)

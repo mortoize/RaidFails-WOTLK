@@ -1,8 +1,8 @@
 {
   "addon": "Mortoizes_RaidFails",
   "repository": "mortoize/RaidFails-WOTLK",
-  "version": "0.10.2-RC2",
-  "previous_version": "0.10.2-RC1",
+  "version": "0.10.3-RC1",
+  "previous_version": "0.10.2-RC2",
   "roots": [
     "Mortoizes_RaidFails",
     "Mortoizes_RaidFails_EyeOfEternity",
@@ -354,11 +354,14 @@
       "Development",
       "-p",
       "test_lua_compat.py"
+    ],
+    [
+      "Development/test_luajit_runtime.py"
     ]
   ],
   "ci_dependencies": [],
   "dependency_addons": [],
-  "release_notes": "Adds mandatory Lua 5.1 and LuaJIT 2.1 compiler checks for installer Lua and inline XML scripts, with separate per-function constant budgets and required compiler backends. Existing gameplay behavior, data ownership and runtime compatibility contracts are preserved. This release carries the accepted compatibility task's build safeguards; no new native raid/server or quantitative performance acceptance is claimed.",
+  "release_notes": "Private per-job LuaJIT buffer for bounded32KiB export chunks; same cooperative checkpoints, balanced joining, cancellation and source revision guards. Both Lua5.1 and LuaJIT supported; candidate native acceptance pending.",
   "previous_local_candidate": "0.10.0-RC2",
   "integration": {
     "required": true,
