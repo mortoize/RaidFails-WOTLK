@@ -364,7 +364,7 @@
   ],
   "ci_dependencies": [],
   "dependency_addons": [],
-  "release_notes": "Private LuaJIT string.buffer writer for the existing lossless archive codec; same LibSerialize bytes, references, cycles and cooperative traversal. Buffer space freed after successful flush; original Lua5.1 writer retained. Native candidate acceptance pending.",
+  "release_notes": "Private LuaJIT string.buffer writer for the existing lossless archive codec; same LibSerialize bytes, references, cycles and cooperative traversal. Buffer space freed after successful flush; original Lua5.1 writer retained. User accepted the installed candidate. No quantified FPS/RAM or complete native-client coverage claimed.",
   "previous_local_candidate": "0.10.0-RC2",
   "integration": {
     "required": true,
