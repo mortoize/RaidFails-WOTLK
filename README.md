@@ -1,6 +1,6 @@
 <div align="center">
 
-Accepted RC **0.10.4-RC1**: compatible LuaJIT archive byte writer. The user accepted normal operation; quantified FPS/RAM and broader native acceptance remain separate.
+Development candidate **0.10.5-RC1** adds optional streaming file export; native game review pending. Published/accepted **0.10.4-RC1**: compatible LuaJIT archive byte writer. The user accepted normal operation; quantified FPS/RAM and broader native acceptance remain separate.
 
 Accepted Lua 5.1/LuaJIT optimization **0.10.3-RC2**. Normal operation accepted by the user; broader native/performance claims remain separate.
 

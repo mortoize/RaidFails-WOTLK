@@ -235,3 +235,5 @@ Run `python Development/test_external_reports.py`, `python Development/test_ui_r
 **Offline checks and layout previews are not native-client screenshots.** Live rendering, real-client input/focus, dragging/resizing and raid performance require an in-game smoke test. See `Development/RELEASE_0.5.0_HU.md` for the release checklist.
 
 </details>
+
+Development candidate 0.10.5-RC1 adds explicit `/mrf exportfile` and `/mrf exportfile stop`. Windows x64 LuaJIT writes a new owned file; other clients retain copyable export. Original settings/history are retained. Native game acceptance is pending; published download links intentionally identify the accepted 0.10.4-RC1 installer.

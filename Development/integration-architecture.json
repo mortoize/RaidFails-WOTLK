@@ -481,6 +481,18 @@
         "absence": "No ElvUI/general/media/color uses same original defaults; returning native profile observed next existing poll. No foreign writes or task takeover.",
         "failure": "Original conversion/error behavior retained for unsupported values, no global hooks. Full style/locale/resize/operational controls unchanged.",
         "remaining": "Native StabilityMonitor per-poll max+total CPU/heap/GC, visible/render/raid/combat/latency acceptance; host allocation/count/clock evidence is separate."
+      },
+      "candidate_file_export": {
+        "version": "0.10.5-RC1",
+        "owner": "existing original SavedVariables loader and archive reader",
+        "producer": "WriteExportLines readonly original scope",
+        "consumer": "owned frame actor, one request, 32 KiB formatting chunks, 64 KiB native IO region",
+        "output": "new no-overwrite own MortoizeData/Mortoizes_RaidFails/Exports file, read-back length and checksum before commit",
+        "fallback": "existing copyable export on unavailable Windows x64 LuaJIT backend",
+        "lifetime": "drain terminal IO before free; pending logout retains manual allocation until process exit",
+        "authority_handover": false,
+        "peer_protocol_change": false,
+        "native_game_accepted": false
       }
     },
     "Mortoizes_RaidCooldowns": {

@@ -311,3 +311,11 @@
 
 !/Development/test_archive_buffer.py
 !/Development/luajit_reference/StorageCodec_v0103.lua
+
+# Owned bounded file export and mandatory Windows source/installer checks.
+!/Source/Mortoizes_RaidFails/FileExportIO.lua
+!/Source/Mortoizes_RaidFails/FileExportWork.lua
+!/Development/file_export_fixture.py
+!/Development/test_file_export.py
+!/Development/native_file_export.py
+!/Development/windows_file_export_ci.py

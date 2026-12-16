@@ -240,3 +240,8 @@ The existing opt-in archive keeps its original LibSerialize binary format and no
 
 `python -X utf8 -B Development/test_archive_buffer.py` compares the actual codec with the frozen 0.10.3 body on both engines, including error/reuse, numeric/string boundaries, interleaved coroutine writers, legacy readers and actual archive commit/failure preservation. `MRF_ARCHIVE_BUFFER_ARCHIVE=<installer.zip>` selects exact installer bytes and its actual archive/core chain. Full publication CI runs this again on the built ZIP. The codec body hash outside the owned writer dispatch remains fixed. Host encoder benchmarks are not whole-addon/FPS/raid or process-memory acceptance.
 
+## 0.10.5-RC1: streaming file export candidate
+
+Explicit `/mrf exportfile` streams the original selected history into a newly created file under `MortoizeData/Mortoizes_RaidFails/Exports`. The original SavedVariables loader and archive reader keep ownership; no settings/history migration occurs. Windows x64 LuaJIT uses a private, ABI-checked kernel32 backend with one OVERLAPPED operation, 32 KiB formatting chunks, a 64 KiB native IO region and a 64 MiB file limit. Classic clients retain the copyable export. No full export string or EditBox is created by the file path; the source history, largest formatted row and GC costs still exist.
+
+The actor guards scope/source ownership, read-back length/checksum, no-overwrite naming, errors and cancellation. Final FlushFileBuffers and rename can block; neither FPS nor full power-loss durability is promised. Normal cancellation drains before freeing native memory. A still-pending PLAYER_LOGOUT operation retains its manually allocated native region until process exit and may leave an owned `.partial` file. No native game acceptance is claimed yet.

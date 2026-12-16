@@ -116,6 +116,8 @@ def ci(repo=REPO):
     import subprocess
     env=dict(os.environ,MRF_ARCHIVE_BUFFER_ARCHIVE=str(repo/'dist'/result['asset']))
     subprocess.run([sys.executable,'-X','utf8','-B',str(repo/'Development/test_archive_buffer.py')],cwd=repo,env=env,check=True)
+    env=dict(os.environ,MRF_FILE_EXPORT_ARCHIVE=str(repo/'dist'/result['asset']))
+    subprocess.run([sys.executable,'-X','utf8','-B',str(repo/'Development/test_file_export.py')],cwd=repo,env=env,check=True)
     print(json.dumps({'version':result['version'],'files':len(result['files']),'sha256':result['sha256']},indent=2))
 
 def dependencies(repo=REPO):

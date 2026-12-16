@@ -44,8 +44,32 @@ jobs:
           name: release-installer
           path: Development/Mortoizes_RaidFails/dist/*
           retention-days: 7
+  windows_native:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: Development/Mortoizes_RaidFails
+          ref: ${{ env.RELEASE_TAG }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r Development/Mortoizes_RaidFails/requirements-ci.txt
+      - name: Required Windows source and actual installer IO checks
+        run: python -X utf8 -B Development/Mortoizes_RaidFails/Development/windows_file_export_ci.py
+      - run: git -C Development/Mortoizes_RaidFails diff --exit-code
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: native-file-export
+          path: |
+            Development/Mortoizes_RaidFails/dist/native-file-*.json
+            Development/Mortoizes_RaidFails/dist/build-manifest.json
+          retention-days: 7
   publish:
-    needs: build
+    needs: [build, windows_native]
     runs-on: ubuntu-latest
     permissions:
       contents: write

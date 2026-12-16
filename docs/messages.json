@@ -1812,6 +1812,138 @@
       "koKR": "내보낸 내용을 복사할 수 있습니다.",
       "zhCN": "导出内容可以复制。",
       "zhTW": "匯出內容可以複製。"
+    },
+    "FILE_EXPORT_READY_JIT1": {
+      "enUS": "File export ready: %s (%d bytes).",
+      "huHU": "A fájlexport elkészült: %s (%d byte).",
+      "deDE": "Dateiexport fertig: %s (%d Bytes).",
+      "frFR": "Export terminé : %s (%d octets).",
+      "esES": "Exportación lista: %s (%d bytes).",
+      "esMX": "Exportación lista: %s (%d bytes).",
+      "ruRU": "Экспорт готов: %s (%d байт).",
+      "koKR": "파일 내보내기 완료: %s (%d바이트).",
+      "zhCN": "文件导出完成：%s（%d 字节）。",
+      "zhTW": "檔案匯出完成：%s（%d 位元組）。"
+    },
+    "FILE_EXPORT_READY_CHAT_JIT1": {
+      "enUS": "File export ready. The path is in chat.",
+      "huHU": "A fájlexport kész. Az elérési út a chatben látható.",
+      "deDE": "Dateiexport fertig. Der Pfad steht im Chat.",
+      "frFR": "Export terminé. Le chemin figure dans le chat.",
+      "esES": "Exportación lista. La ruta aparece en el chat.",
+      "esMX": "Exportación lista. La ruta aparece en el chat.",
+      "ruRU": "Экспорт готов. Путь указан в чате.",
+      "koKR": "파일 내보내기가 완료되었습니다. 경로는 채팅에 표시됩니다.",
+      "zhCN": "文件导出完成。路径已显示在聊天中。",
+      "zhTW": "檔案匯出完成。路徑已顯示於聊天中。"
+    },
+    "FILE_EXPORT_CANCELLED_JIT1": {
+      "enUS": "File export cancelled. Original data retained.",
+      "huHU": "A fájlexport megszakítva. Az eredeti adatok megmaradtak.",
+      "deDE": "Dateiexport abgebrochen. Originaldaten bleiben erhalten.",
+      "frFR": "Export annulé. Les données originales sont conservées.",
+      "esES": "Exportación cancelada. Se conservan los datos originales.",
+      "esMX": "Exportación cancelada. Se conservan los datos originales.",
+      "ruRU": "Экспорт отменён. Исходные данные сохранены.",
+      "koKR": "파일 내보내기가 취소되었습니다. 원본 데이터는 유지됩니다.",
+      "zhCN": "文件导出已取消。原始数据已保留。",
+      "zhTW": "檔案匯出已取消。原始資料已保留。"
+    },
+    "FILE_EXPORT_FAILED_JIT1": {
+      "enUS": "File export failed. Original data retained.",
+      "huHU": "A fájlexport sikertelen. Az eredeti adatok megmaradtak.",
+      "deDE": "Dateiexport fehlgeschlagen. Originaldaten bleiben erhalten.",
+      "frFR": "Échec de l’export. Les données originales sont conservées.",
+      "esES": "Error al exportar. Se conservan los datos originales.",
+      "esMX": "Error al exportar. Se conservan los datos originales.",
+      "ruRU": "Ошибка экспорта. Исходные данные сохранены.",
+      "koKR": "파일 내보내기에 실패했습니다. 원본 데이터는 유지됩니다.",
+      "zhCN": "文件导出失败。原始数据已保留。",
+      "zhTW": "檔案匯出失敗。原始資料已保留。"
+    },
+    "FILE_EXPORT_BUSY_JIT1": {
+      "enUS": "A file export is already running. Use /mrf exportfile stop.",
+      "huHU": "Már fut egy fájlexport. Megszakítás: /mrf exportfile stop.",
+      "deDE": "Ein Dateiexport läuft bereits. Abbruch: /mrf exportfile stop.",
+      "frFR": "Un export est déjà en cours. Arrêt : /mrf exportfile stop.",
+      "esES": "Ya hay una exportación en curso. Detener: /mrf exportfile stop.",
+      "esMX": "Ya hay una exportación en curso. Detener: /mrf exportfile stop.",
+      "ruRU": "Экспорт уже выполняется. Остановка: /mrf exportfile stop.",
+      "koKR": "파일 내보내기가 이미 진행 중입니다. 중지: /mrf exportfile stop.",
+      "zhCN": "文件导出正在进行。停止：/mrf exportfile stop。",
+      "zhTW": "檔案匯出正在進行。停止：/mrf exportfile stop。"
+    },
+    "FILE_EXPORT_COMBAT_JIT1": {
+      "enUS": "Leave combat and finish the encounter before exporting to a file.",
+      "huHU": "A fájlexporthoz lépj ki a harcból, és fejezd be az összecsapást.",
+      "deDE": "Verlasse den Kampf und beende die Begegnung vor dem Dateiexport.",
+      "frFR": "Quittez le combat et terminez la rencontre avant d’exporter.",
+      "esES": "Sal de combate y termina el encuentro antes de exportar.",
+      "esMX": "Sal de combate y termina el encuentro antes de exportar.",
+      "ruRU": "Завершите бой перед экспортом в файл.",
+      "koKR": "전투와 교전을 끝낸 뒤 파일로 내보내세요.",
+      "zhCN": "请结束战斗后再导出文件。",
+      "zhTW": "請結束戰鬥後再匯出檔案。"
+    },
+    "FILE_EXPORT_EMPTY_JIT1": {
+      "enUS": "No retained encounters selected for file export.",
+      "huHU": "Nincs kijelölt, megőrzött harc a fájlexporthoz.",
+      "deDE": "Keine gespeicherten Begegnungen für den Dateiexport ausgewählt.",
+      "frFR": "Aucune rencontre conservée n’est sélectionnée pour l’export.",
+      "esES": "No hay encuentros guardados seleccionados para exportar.",
+      "esMX": "No hay encuentros guardados seleccionados para exportar.",
+      "ruRU": "Не выбраны сохранённые бои для экспорта.",
+      "koKR": "파일로 내보낼 저장된 전투가 선택되지 않았습니다.",
+      "zhCN": "未选择要导出的已保存战斗。",
+      "zhTW": "未選取要匯出的已儲存戰鬥。"
+    },
+    "FILE_EXPORT_UNAVAILABLE_JIT1": {
+      "enUS": "File export is unavailable in this client. Opening the copyable export.",
+      "huHU": "Ebben a kliensben nincs fájlexport. Megnyílik a másolható export.",
+      "deDE": "Dateiexport ist in diesem Client nicht verfügbar. Kopierbarer Export wird geöffnet.",
+      "frFR": "L’export de fichier est indisponible sur ce client. Ouverture de l’export à copier.",
+      "esES": "Este cliente no permite exportar a un archivo. Se abre la exportación para copiar.",
+      "esMX": "Este cliente no permite exportar a un archivo. Se abre la exportación para copiar.",
+      "ruRU": "Экспорт в файл недоступен. Открывается экспорт для копирования.",
+      "koKR": "이 클라이언트는 파일 내보내기를 지원하지 않습니다. 복사 가능한 내보내기를 엽니다.",
+      "zhCN": "此客户端无法导出文件。正在打开可复制的导出内容。",
+      "zhTW": "此用戶端無法匯出檔案。正在開啟可複製的匯出內容。"
+    },
+    "FILE_EXPORT_WRITING_JIT1": {
+      "enUS": "Writing and verifying the file export...",
+      "huHU": "Fájlexport írása és ellenőrzése...",
+      "deDE": "Dateiexport wird geschrieben und geprüft...",
+      "frFR": "Écriture et vérification de l’export...",
+      "esES": "Escribiendo y verificando la exportación...",
+      "esMX": "Escribiendo y verificando la exportación...",
+      "ruRU": "Запись и проверка экспорта...",
+      "koKR": "파일 내보내기를 기록하고 확인하는 중...",
+      "zhCN": "正在写入并验证导出文件...",
+      "zhTW": "正在寫入並驗證匯出檔案..."
+    },
+    "FILE_EXPORT_SOURCE_JIT1": {
+      "enUS": "Original history must be loaded before file export.",
+      "huHU": "Az eredeti előzményeket be kell tölteni a fájlexport előtt.",
+      "deDE": "Vor dem Dateiexport muss der ursprüngliche Verlauf geladen sein.",
+      "frFR": "L’historique original doit être chargé avant l’export.",
+      "esES": "El historial original debe estar cargado antes de exportar.",
+      "esMX": "El historial original debe estar cargado antes de exportar.",
+      "ruRU": "Перед экспортом необходимо загрузить исходную историю.",
+      "koKR": "파일로 내보내기 전에 원본 기록을 불러와야 합니다.",
+      "zhCN": "导出文件前必须加载原始历史记录。",
+      "zhTW": "匯出檔案前必須載入原始歷史記錄。"
+    },
+    "FILE_EXPORT_LIMIT_JIT1": {
+      "enUS": "File export exceeds 64 MiB. Select fewer encounters.",
+      "huHU": "A fájlexport meghaladja a 64 MiB-ot. Jelölj ki kevesebb harcot.",
+      "deDE": "Der Dateiexport überschreitet 64 MiB. Wähle weniger Begegnungen.",
+      "frFR": "L’export dépasse 64 MiB. Sélectionnez moins de rencontres.",
+      "esES": "La exportación supera 64 MiB. Selecciona menos encuentros.",
+      "esMX": "La exportación supera 64 MiB. Selecciona menos encuentros.",
+      "ruRU": "Размер экспорта превышает 64 MiB. Выберите меньше боёв.",
+      "koKR": "내보내기가 64 MiB를 초과합니다. 더 적은 전투를 선택하세요.",
+      "zhCN": "导出超过 64 MiB。请减少选择的战斗。",
+      "zhTW": "匯出超過 64 MiB。請減少選取的戰鬥。"
     }
   },
   "sourceIndex": {
@@ -1977,7 +2109,18 @@
     "Export cancelled. Start again with the current data.": "EXPORT_CANCELLED_PERFS31",
     "Export unavailable. Original data retained.": "EXPORT_UNAVAILABLE_PERFS31",
     "Export failed. Original data retained.": "EXPORT_FAILED_PERFS31",
-    "Export ready to copy.": "EXPORT_READY_PERFS31"
+    "Export ready to copy.": "EXPORT_READY_PERFS31",
+    "File export ready: %s (%d bytes).": "FILE_EXPORT_READY_JIT1",
+    "File export ready. The path is in chat.": "FILE_EXPORT_READY_CHAT_JIT1",
+    "File export cancelled. Original data retained.": "FILE_EXPORT_CANCELLED_JIT1",
+    "File export failed. Original data retained.": "FILE_EXPORT_FAILED_JIT1",
+    "A file export is already running. Use /mrf exportfile stop.": "FILE_EXPORT_BUSY_JIT1",
+    "Leave combat and finish the encounter before exporting to a file.": "FILE_EXPORT_COMBAT_JIT1",
+    "No retained encounters selected for file export.": "FILE_EXPORT_EMPTY_JIT1",
+    "File export is unavailable in this client. Opening the copyable export.": "FILE_EXPORT_UNAVAILABLE_JIT1",
+    "Writing and verifying the file export...": "FILE_EXPORT_WRITING_JIT1",
+    "Original history must be loaded before file export.": "FILE_EXPORT_SOURCE_JIT1",
+    "File export exceeds 64 MiB. Select fewer encounters.": "FILE_EXPORT_LIMIT_JIT1"
   },
   "translation_notes": "Existing Hungarian retained. Additional locales use build-time machine translation with protected names, commands and format tokens. Addons and CI have no translation-service dependency.",
   "reviewed_hungarian": [
@@ -1999,6 +2142,17 @@
     "EXPORT_CANCELLED_PERFS31",
     "EXPORT_UNAVAILABLE_PERFS31",
     "EXPORT_FAILED_PERFS31",
-    "EXPORT_READY_PERFS31"
+    "EXPORT_READY_PERFS31",
+    "FILE_EXPORT_READY_JIT1",
+    "FILE_EXPORT_READY_CHAT_JIT1",
+    "FILE_EXPORT_CANCELLED_JIT1",
+    "FILE_EXPORT_FAILED_JIT1",
+    "FILE_EXPORT_BUSY_JIT1",
+    "FILE_EXPORT_COMBAT_JIT1",
+    "FILE_EXPORT_EMPTY_JIT1",
+    "FILE_EXPORT_UNAVAILABLE_JIT1",
+    "FILE_EXPORT_WRITING_JIT1",
+    "FILE_EXPORT_SOURCE_JIT1",
+    "FILE_EXPORT_LIMIT_JIT1"
   ]
 }

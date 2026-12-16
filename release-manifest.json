@@ -1,8 +1,8 @@
 {
   "addon": "Mortoizes_RaidFails",
   "repository": "mortoize/RaidFails-WOTLK",
-  "version": "0.10.4-RC1",
-  "previous_version": "0.10.3-RC2",
+  "version": "0.10.5-RC1",
+  "previous_version": "0.10.4-RC1",
   "roots": [
     "Mortoizes_RaidFails",
     "Mortoizes_RaidFails_EyeOfEternity",
@@ -225,7 +225,9 @@
     "Mortoizes_RaidFails_Ulduar/Raid.lua": "Source/Mortoizes_RaidFails_Ulduar/Raid.lua",
     "Mortoizes_RaidFails_VaultOfArchavon/Mortoizes_RaidFails_VaultOfArchavon.toc": "Source/Mortoizes_RaidFails_VaultOfArchavon/Mortoizes_RaidFails_VaultOfArchavon.toc",
     "Mortoizes_RaidFails_VaultOfArchavon/Raid.lua": "Source/Mortoizes_RaidFails_VaultOfArchavon/Raid.lua",
-    "Mortoizes_RaidFails/ExportWork.lua": "Source/Mortoizes_RaidFails/ExportWork.lua"
+    "Mortoizes_RaidFails/ExportWork.lua": "Source/Mortoizes_RaidFails/ExportWork.lua",
+    "Mortoizes_RaidFails/FileExportIO.lua": "Source/Mortoizes_RaidFails/FileExportIO.lua",
+    "Mortoizes_RaidFails/FileExportWork.lua": "Source/Mortoizes_RaidFails/FileExportWork.lua"
   },
   "tests": [
     [
@@ -360,11 +362,14 @@
     ],
     [
       "Development/test_archive_buffer.py"
+    ],
+    [
+      "Development/test_file_export.py"
     ]
   ],
   "ci_dependencies": [],
   "dependency_addons": [],
-  "release_notes": "Private LuaJIT string.buffer writer for the existing lossless archive codec; same LibSerialize bytes, references, cycles and cooperative traversal. Buffer space freed after successful flush; original Lua5.1 writer retained. User accepted the installed candidate. No quantified FPS/RAM or complete native-client coverage claimed.",
+  "release_notes": "Development candidate: explicit /mrf exportfile streams the original selected history into a new owned file on Windows x64 LuaJIT. Bounded chunks, original-owner cold reader, cancellation, read-back verification and no-overwrite publication; classic clients keep the copyable export. No settings/history migration or FPS claim. Native game acceptance is pending.",
   "previous_local_candidate": "0.10.0-RC2",
   "integration": {
     "required": true,
