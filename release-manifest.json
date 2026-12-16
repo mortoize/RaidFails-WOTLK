@@ -369,7 +369,7 @@
   ],
   "ci_dependencies": [],
   "dependency_addons": [],
-  "release_notes": "Development candidate: explicit /mrf exportfile streams the original selected history into a new owned file on Windows x64 LuaJIT. Bounded chunks, original-owner cold reader, cancellation, read-back verification and no-overwrite publication; classic clients keep the copyable export. No settings/history migration or FPS claim. Native game acceptance is pending.",
+  "release_notes": "explicit /mrf exportfile streams the original selected history into a new owned file on Windows x64 LuaJIT. Bounded chunks, original-owner cold reader, cancellation, read-back verification and no-overwrite publication; classic clients keep the copyable export. No settings/history migration or FPS claim. RC publication retains the tested Lua5.1/LuaJIT runtime. Offline/native performance and durability limits remain explicit.",
   "previous_local_candidate": "0.10.0-RC2",
   "integration": {
     "required": true,

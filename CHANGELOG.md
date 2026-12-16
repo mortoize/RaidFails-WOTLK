@@ -1,3 +1,7 @@
+## 2026-12-16: RC publication closure
+
+Bounded streaming file export on Windows x64 LuaJIT; classic clients keep the copyable export. Current installer links and RC publication metadata now identify 0.10.5-RC1. Tested Lua/XML/TOC bytes are unchanged.
+
 ## 0.10.2-RC2 - 2026-12-14
 
 Adds mandatory Lua 5.1 and LuaJIT 2.1 compiler checks for installer Lua and inline XML scripts, with separate per-function constant budgets and required compiler backends. Existing gameplay behavior, data ownership and runtime compatibility contracts are preserved. This release carries the accepted compatibility task's build safeguards; no new native raid/server or quantitative performance acceptance is claimed.
