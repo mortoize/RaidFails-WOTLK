@@ -1,7 +1,7 @@
 {
   "addon": "Mortoizes_RaidFails",
   "repository": "mortoize/RaidFails-WOTLK",
-  "version": "0.10.3-RC1",
+  "version": "0.10.3-RC2",
   "previous_version": "0.10.2-RC2",
   "roots": [
     "Mortoizes_RaidFails",
@@ -361,7 +361,7 @@
   ],
   "ci_dependencies": [],
   "dependency_addons": [],
-  "release_notes": "Private per-job LuaJIT buffer for bounded32KiB export chunks; same cooperative checkpoints, balanced joining, cancellation and source revision guards. Both Lua5.1 and LuaJIT supported; candidate native acceptance pending.",
+  "release_notes": "Private per-job LuaJIT buffer for bounded32KiB export chunks; same cooperative checkpoints, balanced joining, cancellation and source revision guards. Both Lua5.1 and LuaJIT supported; User accepted normal operation; no quantified FPS/full classical-client acceptance claimed. Installer links and accepted-state documentation refreshed.",
   "previous_local_candidate": "0.10.0-RC2",
   "integration": {
     "required": true,

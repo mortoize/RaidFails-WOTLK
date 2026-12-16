@@ -1,6 +1,6 @@
 <div align="center">
 
-Development candidate **0.10.3-RC1**: Private per-job LuaJIT buffer for bounded32KiB export chunks; same cooperative checkpoints, balanced joining, cancellation and source revision guards. Native client acceptance pending.
+Accepted Lua 5.1/LuaJIT optimization **0.10.3-RC2**. Normal operation accepted by the user; broader native/performance claims remain separate.
 
 # Mortoize's Raid Fails
 
@@ -16,7 +16,7 @@ Development candidate **0.10.3-RC1**: Private per-job LuaJIT buffer for bounded3
 
 **Review encounter incidents, mechanic context and reasoned decisions in one workspace.**
 
-[Download](https://github.com/mortoize/RaidFails-WOTLK/releases/download/v0.10.2-RC2/RaidFails-WOTLK-0.10.2-RC2.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/RaidFails-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
+[Download](https://github.com/mortoize/RaidFails-WOTLK/releases/download/v0.10.3-RC2/RaidFails-WOTLK-0.10.3-RC2.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/RaidFails-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
 
 [Features](#features) · [Quick start](#quick-start) · [Install](#install-and-update) · [Languages](#documentation-and-languages) · [Help](#help-and-support)
 
@@ -47,9 +47,9 @@ Original, unmodified native-client capture from an earlier development candidate
 **Original World of Warcraft 3.3.5a · build 12340 · Interface 30300 · Lua 5.1.**
 
 <!-- installer-download:start -->
-**Download the installable RC ZIP:** [RaidFails-WOTLK-0.10.2-RC2.zip](https://github.com/mortoize/RaidFails-WOTLK/releases/download/v0.10.2-RC2/RaidFails-WOTLK-0.10.2-RC2.zip)
+**Download the installable RC ZIP:** [RaidFails-WOTLK-0.10.3-RC2.zip](https://github.com/mortoize/RaidFails-WOTLK/releases/download/v0.10.3-RC2/RaidFails-WOTLK-0.10.3-RC2.zip)
 
-Latest published installer: **0.10.2-RC2** — RC prerelease. [Release notes and SHA256 checksums](https://github.com/mortoize/RaidFails-WOTLK/releases/tag/v0.10.2-RC2). Use the installer ZIP; GitHub's automatic source archive is for development.
+Latest published installer: **0.10.3-RC2** — RC prerelease. [Release notes and SHA256 checksums](https://github.com/mortoize/RaidFails-WOTLK/releases/tag/v0.10.3-RC2). Use the installer ZIP; GitHub's automatic source archive is for development.
 <!-- installer-download:end -->
 
 Close WoW completely, extract every addon folder from the ZIP directly into `Interface/AddOns`, enable the addon and its dependencies, then restart the entire client. Keep your own WTF/SavedVariables when updating.
