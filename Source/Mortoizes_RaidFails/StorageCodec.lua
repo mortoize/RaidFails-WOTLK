@@ -1,3 +1,26 @@
+-- Optional byte writer for this addon's private codec instances only.
+-- The LibSerialize wire format, references and cooperative object walk stay intact.
+local createBufferWriter
+do
+    if type(jit)=="table" and type(require)=="function" then
+        local ok,mod=pcall(require,"string.buffer")
+        if ok and type(mod)=="table" and type(mod.new)=="function" then
+            local make=mod.new
+            createBufferWriter=function()
+                local made,sink=pcall(make)
+                if not made or sink==nil then return end
+                local checked,put,get,free=pcall(function()return sink.put,sink.get,sink.free end)
+                if not checked or type(put)~="function" or type(get)~="function" or type(free)~="function" then return end
+                return function(str)put(sink,str)end,function()
+                    local value=get(sink)
+                    free(sink)
+                    return value
+                end
+            end
+        end
+    end
+end
+
 -- Each owned archive job needs independent closure-local reference tables.
 local function newCodec()
 --[[
@@ -392,6 +415,10 @@ end
 -- 1. WriteString(str)
 -- 2. Flush()
 local function CreateWriter()
+    if createBufferWriter then
+        local write,flush=createBufferWriter()
+        if write then return write,flush end
+    end
     local bufferSize = 0
     local buffer = {}
 

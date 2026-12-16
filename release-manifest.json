@@ -1,8 +1,8 @@
 {
   "addon": "Mortoizes_RaidFails",
   "repository": "mortoize/RaidFails-WOTLK",
-  "version": "0.10.3-RC2",
-  "previous_version": "0.10.2-RC2",
+  "version": "0.10.4-RC1",
+  "previous_version": "0.10.3-RC2",
   "roots": [
     "Mortoizes_RaidFails",
     "Mortoizes_RaidFails_EyeOfEternity",
@@ -357,11 +357,14 @@
     ],
     [
       "Development/test_luajit_runtime.py"
+    ],
+    [
+      "Development/test_archive_buffer.py"
     ]
   ],
   "ci_dependencies": [],
   "dependency_addons": [],
-  "release_notes": "Private per-job LuaJIT buffer for bounded32KiB export chunks; same cooperative checkpoints, balanced joining, cancellation and source revision guards. Both Lua5.1 and LuaJIT supported; User accepted normal operation; no quantified FPS/full classical-client acceptance claimed. Installer links and accepted-state documentation refreshed.",
+  "release_notes": "Private LuaJIT string.buffer writer for the existing lossless archive codec; same LibSerialize bytes, references, cycles and cooperative traversal. Buffer space freed after successful flush; original Lua5.1 writer retained. Native candidate acceptance pending.",
   "previous_local_candidate": "0.10.0-RC2",
   "integration": {
     "required": true,

@@ -1,5 +1,7 @@
 <div align="center">
 
+Development candidate **0.10.4-RC1**: compatible LuaJIT archive byte writer; native acceptance pending. The published installer linked below remains the accepted previous version.
+
 Accepted Lua 5.1/LuaJIT optimization **0.10.3-RC2**. Normal operation accepted by the user; broader native/performance claims remain separate.
 
 # Mortoize's Raid Fails

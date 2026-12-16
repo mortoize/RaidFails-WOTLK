@@ -76,12 +76,16 @@ class ArchiveInterestTests(unittest.TestCase):
           end
           assert(result and #result==20)
           for n=1,20 do assert(result[n].name=='repeated name'and result[n].first==result[n].second and result[n].first.value=='shared')end''')
-    def test_existing_codec_implementation_body_is_unchanged(self):
+    def test_codec_body_outside_owned_writer_hook_is_unchanged(self):
         source=Path(os.environ['MRF_TEST_SOURCE'])if os.environ.get('MRF_TEST_SOURCE')else Path(__file__).parent.parent/'Source/Mortoizes_RaidFails'
         text=(source/'StorageCodec.lua').read_text('utf-8-sig')
         prefix='-- Each owned archive job needs independent closure-local reference tables.\nlocal function newCodec()\n'
         suffix='return LibSerialize\nend\nMortoizesRaidFails.NewStorageCodecInstance = newCodec\nMortoizesRaidFails.StorageCodec = newCodec()\nreturn MortoizesRaidFails.StorageCodec\n'
-        self.assertTrue(text.startswith(prefix)and text.endswith(suffix))
+        self.assertTrue(prefix in text and text.endswith(suffix))
+        text=prefix+text.split(prefix,1)[1]
+        hook='    if createBufferWriter then\n        local write,flush=createBufferWriter()\n        if write then return write,flush end\n    end\n'
+        self.assertEqual(text.count(hook),1)
+        text=text.replace(hook,'',1)
         self.assertEqual(hashlib.sha256(text[len(prefix):-len(suffix)].encode()).hexdigest(),'021dd4bd0af9ae57783afc67ba023aba16d73854691a307590e6e6d207c070b1')
     def test_invalid_archive_headers_are_retained_with_explicit_error(self):
         for field in ('archiveFields','archivePayload','archiveFormat'):

@@ -308,3 +308,6 @@
 !/Development/test_luajit_runtime.py
 !/Development/luajit_reference/
 !/Development/luajit_reference/ExportWork.lua
+
+!/Development/test_archive_buffer.py
+!/Development/luajit_reference/StorageCodec_v0103.lua

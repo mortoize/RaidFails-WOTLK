@@ -232,3 +232,11 @@ Private per-job LuaJIT buffer for bounded32KiB export chunks; same cooperative c
 ## 0.10.3-RC2
 
 Accepted first-pass Lua 5.1/LuaJIT behavior is unchanged. Refresh installer download links and accepted-state release metadata; previous immutable RC package is retained.
+
+
+## 0.10.4-RC1: private LuaJIT archive writer
+
+The existing opt-in archive keeps its original LibSerialize binary format and normal SavedVariables loader. Each owned codec/job gets an independent optional string.buffer byte writer, retaining shared references, cycles, errors, filters and cooperative traversal. The successful flush immediately frees buffer space. Missing/partial/unavailable constructors use the existing Lua5.1 writer. No new file backend, automatic migration, global library modification or profiler/JIT/GC change.
+
+`python -X utf8 -B Development/test_archive_buffer.py` compares the actual codec with the frozen 0.10.3 body on both engines, including error/reuse, numeric/string boundaries, interleaved coroutine writers, legacy readers and actual archive commit/failure preservation. `MRF_ARCHIVE_BUFFER_ARCHIVE=<installer.zip>` selects exact installer bytes and its actual archive/core chain. Full publication CI runs this again on the built ZIP. The codec body hash outside the owned writer dispatch remains fixed. Host encoder benchmarks are not whole-addon/FPS/raid or process-memory acceptance.
+
