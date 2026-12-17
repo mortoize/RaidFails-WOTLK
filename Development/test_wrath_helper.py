@@ -63,6 +63,22 @@ local tank,observed=M:ReadMechanicTank(SourceGUID,nil,now);assert(tank==nil and 
         self.run_lua('''TankPull();GetPartyAssignment=function()GUID.target=Npc(99999);return true end
 local tank,observed=M:ReadMechanicTank(SourceGUID,nil,now);assert(tank==nil and observed==true)''')
 
+    def test_previously_found_tank_rebind_in_later_participant_query_is_rejected(self):
+        self.run_lua('''TankPull();local first,calls;calls=0;GetPartyAssignment=function()return true end
+UnitDetailedThreatSituation=function(unit)calls=calls+1;if not first then first=unit;return true,3 end
+GUID[first]='REBOUND';return true,1 end
+local tank,observed=M:ReadMechanicTank(SourceGUID,nil,now)
+assert(calls>=2 and tank==nil and observed==true)''')
+
+    def test_actual_incident_uses_unknown_when_earlier_tank_rebinds_later(self):
+        self.run_lua('''TankPull();local units=M:MechanicUnits();local firstGUID,firstUnit=next(units)
+local dest=firstGUID=='P1'and'P2'or'P1'
+GetPartyAssignment=function(_,unit)return GUID[unit]==firstGUID end;UnitGroupRolesAssigned=function()return'DAMAGER'end
+UnitDetailedThreatSituation=function(unit)if unit==firstUnit then return true,3 end;GUID[firstUnit]='REBOUND';return true,1 end
+local args=RoutePacket('SPELL_DAMAGE',TankSpell,SourceGUID,dest)
+M.frame.scripts.OnEvent(M.frame,'COMBAT_LOG_EVENT_UNFILTERED',unpack(args,1,args.n))
+local i=M.db.current.incidents[1];assert(i.mechanicPlayers[dest].state=='UNKNOWN'and i.evidence[1].mechanic.state=='UNKNOWN')''')
+
     def test_ambiguous_tanks_remain_unknown(self):
         self.run_lua('''TankPull();GetPartyAssignment=function()return true end;UnitDetailedThreatSituation=function()return true,3 end
 local tank,observed=M:ReadMechanicTank(SourceGUID,nil,now);assert(tank==nil and observed==true)''')
@@ -122,6 +138,14 @@ assert(M.db.current~=old and #old.incidents==0 and #old.timeline==0 and #M.db.cu
 M.Normalize=function(self,...)local e=normalize(self,...);SwapPull();return e end
 Damage();assert(M.db.current~=old and #old.incidents==0 and #M.db.current.incidents==0)''')
 
+    def test_timeline_notify_reentrancy_stops_old_event_before_new_pull_routing(self):
+        self.run_lua('''TankPull();local old=M.db.current;M.raidPacks.ICC.researchRoutes['SPELL_INTERRUPT:'..TankSpell]={TankRule}
+local notify=M.Notify;local armed=true;M.Notify=function(self)notify(self);if armed then armed=false;SwapPull()end end
+local args=RoutePacket('SPELL_INTERRUPT',TankSpell,SourceGUID,'P1',133)
+M.frame.scripts.OnEvent(M.frame,'COMBAT_LOG_EVENT_UNFILTERED',unpack(args,1,args.n))
+assert(M.db.current~=old and #old.timeline==1 and #old.incidents==0)
+assert(#M.db.current.timeline==0 and #M.db.current.incidents==0)''')
+
     def test_no_pull_does_not_query_native_getter(self):
         self.run_lua('''M:InitializeStore({}, {},now);local n=0;CombatLogGetCurrentEventInfo=function()n=n+1;error('stale')end
 M.frame.scripts.OnEvent(M.frame,'COMBAT_LOG_EVENT_UNFILTERED');assert(n==0)''')
@@ -167,6 +191,20 @@ for _,profile in ipairs(profiles)do LibStub={GetLibrary=function()return profile
  EqualTuple(args,Capture(M:GetCombatLogEventInfo(unpack(args,1,args.n))))end
 LibStub={GetLibrary=function()error('broken loader')end};EqualTuple(args,Capture(M:GetCombatLogEventInfo(unpack(args,1,args.n))))
 LibStub=nil;EqualTuple(args,Capture(M:GetCombatLogEventInfo(unpack(args,1,args.n))));LibStub=stub''')
+
+    def test_metadata_index_metamethod_cannot_break_original_legacy_fallback(self):
+        self.run_lua('''local args=Capture(42,'UNIT_DIED','S','S',0,'P1','One',0);local stub=LibStub
+local mt={__index=function()error('metadata trap')end}
+for _,lib in ipairs({setmetatable({},mt),setmetatable({API_VERSION=1},mt)})do
+ LibStub={GetLibrary=function()return lib end};EqualTuple(args,Capture(M:GetCombatLogEventInfo(unpack(args,1,args.n))))end
+LibStub=setmetatable({},mt);EqualTuple(args,Capture(M:GetCombatLogEventInfo(unpack(args,1,args.n))));LibStub=stub''')
+
+    def test_short_ingress_without_own_adapter_drops_before_normalize(self):
+        self.run_lua('''TankPull();M.GetCombatLogEventInfo=nil;local calls=0;local normalize=M.Normalize
+M.Normalize=function(self,...)calls=calls+1;return normalize(self,...)end
+local args=Capture(42,'UNIT_DIED','S','S',0,'P1','One',0)
+for n=0,7 do M.frame.scripts.OnEvent(M.frame,'COMBAT_LOG_EVENT_UNFILTERED',unpack(args,1,n))end
+assert(calls==0);Damage();assert(calls==1 and #M.db.current.incidents==1)''')
 
     def test_native_only_short_and_marker_profiles_do_not_read_latest_event(self):
         self.run_lua('''TankPull();local calls=0;CombatLogGetCurrentEventInfo=function()calls=calls+1;return 42,'UNIT_DIED',false,'S','S',0,0,'P1','One',0,0 end

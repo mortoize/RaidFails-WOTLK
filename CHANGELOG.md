@@ -1,3 +1,9 @@
+## 0.10.8-RC2 - 2026-12-17
+
+- Close additional adversarial review cases: a tank found earlier cannot survive token rebind during a later participant query; timeline Notify reentry cannot route an old event into a replacement pull.
+- Short ingress also drops without the own adapter, and partial helper metadata cannot invoke throwing index metamethods before protected fallback.
+- Preserve the RC1 installer and receipts. Both engines exercise these regressions through the actual runtime/incident chain; no native game or performance acceptance is inferred.
+
 ## 0.10.8-RC1 - 2026-12-17
 
 - Embed own LibMortoizeWrathAPI API1/minor1 with standalone LibStub bootstrap. Capture CLEU only in the actual callback, preserving the complete legacy tuple on absent/partial/error/stale native results. Native-only ingress remains unqualified and is dropped.

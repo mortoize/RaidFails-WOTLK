@@ -56,7 +56,7 @@ function M:ReadMechanicTank(sourceGUID,tankNPC,at)
     end
     if not mob then return nil,false end
     if not mechanicFresh(self,p,live,epoch,mob,mobGUID) then return nil,true end
-    local found,observed
+    local found,foundUnit,observed
     for guid,unit in pairs(units) do if p.roster[guid] and UnitGUID(unit)==guid then
         local _,status=UnitDetailedThreatSituation(unit,mob)
         -- A lost binding invalidates this query, including the cached-tank fallback.
@@ -67,9 +67,11 @@ function M:ReadMechanicTank(sourceGUID,tankNPC,at)
         if role==true then
             if found then return nil,true end -- ambiguous ownership is not proof
             found={guid=guid,at=at,sourceGUID=mobGUID,via='Native source-specific threat status '..status}
+            foundUnit=unit
         end
     end end
     if not mechanicFresh(self,p,live,epoch,mob,mobGUID) then return nil,true end
+    if found and not mechanicFresh(self,p,live,epoch,foundUnit,found.guid) then return nil,true end
     return found,observed
 end
 local defensives={[48707]=true,[48792]=true,[498]=true,[642]=true,[871]=true,[2565]=true,[12975]=true,[61336]=true,[22812]=true,[47585]=true,[19263]=true,[33206]=true,[47788]=true,[6940]=true}
@@ -259,7 +261,7 @@ frame:RegisterEvent("PLAYER_ALIVE")
 frame:RegisterEvent("PLAYER_UNGHOST")
 frame:RegisterEvent("UNIT_FLAGS")
 local function observeCombatLog(p,epoch,...)
-    if select('#',...)==0 or M.db.current~=p or M.mechanicQueryEpoch~=epoch then return end
+    if select('#',...)<8 or M.db.current~=p or M.mechanicQueryEpoch~=epoch then return end
     local e=M:Normalize(...)
     if M.db.current==p and M.mechanicQueryEpoch==epoch then M:Observe(e) end
 end
@@ -281,7 +283,7 @@ frame:SetScript("OnEvent",function(_,event,...)
     elseif M.db and (event=="PLAYER_ENTERING_WORLD" or event=="ZONE_CHANGED_NEW_AREA" or event=="RAID_INSTANCE_WELCOME") then M:ReconcileLocalWipe(clock());M:LoadRaidForZone()
     elseif M.db and (event=="PLAYER_DEAD" or event=="PLAYER_ALIVE" or event=="PLAYER_UNGHOST" or event=="UNIT_FLAGS") then M:ReconcileLocalWipe(clock())
     elseif M.db and event=="COMBAT_LOG_EVENT_UNFILTERED" and M.db.current then
-        if select('#',...)==0 then return end
+        if select('#',...)<8 then return end
         local p,epoch=M.db.current,M.mechanicQueryEpoch
         if M.GetCombatLogEventInfo then observeCombatLog(p,epoch,M:GetCombatLogEventInfo(...))
         else observeCombatLog(p,epoch,...) end

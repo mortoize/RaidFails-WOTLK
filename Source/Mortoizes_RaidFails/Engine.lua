@@ -1,5 +1,5 @@
 -- Original 3.3.5a, Lua 5.1. No LibFail global or external saved data writes.
-local M = { version = "0.10.8-RC1", schema = 3, rules = {}, listeners = {} }
+local M = { version = "0.10.8-RC2", schema = 3, rules = {}, listeners = {} }
 MortoizesRaidFails = M
 M.title = "|cff76b8e7Mortoize's|r |cffd7b56dRaid Fails|r"
 M.severityAmounts={MINOR=10,MEDIUM=25,MAJOR=50,WIPE=100}
@@ -137,6 +137,7 @@ function M:Observe(e)
         if #p.timeline<2000 then p.timeline[#p.timeline+1]=self:Copy(e) else p.timelineDropped=(p.timelineDropped or 0)+1 end
         self:Notify()
     end
+    if self.db.current~=p or self.mechanicQueryEpoch~=epoch then return end
     if self.ProcessRules then self:ProcessRules(e) end
 end
 -- Local, versioned integration. This is not a remote command or money API.

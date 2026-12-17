@@ -2,7 +2,7 @@
 
 2026-12-17. Vizsgált termékforrás: a helper `8a270fff4c4d6d269be722edecc1dfe3570c288d` commitjának öt payloadja, változatlanul beágyazva. API1/minor1; a fő Lua SHA256 `c133839ed8032568e9510b5a7ce865e113de8a2c133097f0f5eb11c032be57f2`. A fájlonkénti pin a `wrath-helper-lock.json` része.
 
-A root tényleges `Development/test_library.py` suite-ját külön, read-only futtattam: **50/50 PASS**, Lua5.1 és LuaJIT2.1. A review nem módosította a helper repositoryját. A tényleges RaidFails fő TOC és LoD payloadok saját suite-ja34tesztet futtat, köztük7378route-végrehajtást (527út ×7providerprofil ×2motor), és ugyanígy fut az actualZIP-ből. Ezek modellezett kliens-API-val végzett eredmények, nem natív C/FPS minősítés.
+A root tényleges `Development/test_library.py` suite-ját külön, read-only futtattam: **50/50 PASS**, Lua5.1 és LuaJIT2.1. A review nem módosította a helper repositoryját. A tényleges RaidFails fő TOC és LoD payloadok saját suite-ja39tesztet futtat, köztük7378route-végrehajtást (527út ×7providerprofil ×2motor), és ugyanígy fut az actualZIP-ből. Ezek modellezett kliens-API-val végzett eredmények, nem natív C/FPS minősítés.
 
 ## Helyesség, hiba és callback-scope
 
