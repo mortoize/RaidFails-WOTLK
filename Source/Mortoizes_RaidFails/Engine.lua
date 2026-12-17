@@ -1,5 +1,5 @@
 -- Original 3.3.5a, Lua 5.1. No LibFail global or external saved data writes.
-local M = { version = "0.10.7-RC1", schema = 3, rules = {}, listeners = {} }
+local M = { version = "0.10.8-RC1", schema = 3, rules = {}, listeners = {} }
 MortoizesRaidFails = M
 M.title = "|cff76b8e7Mortoize's|r |cffd7b56dRaid Fails|r"
 M.severityAmounts={MINOR=10,MEDIUM=25,MAJOR=50,WIPE=100}
@@ -96,7 +96,9 @@ function M:AddIncident(id, e, key)
     if not p or not rule or not p.policy[id] or not p.policy[id].enabled then return end
     if rule.boss~=p.boss then return end
     if rule.playerOnly and not p.roster[e.destGUID] then return end
+    local epoch=self.mechanicQueryEpoch
     local interpretation=self.ClassifyMechanic and self:ClassifyMechanic(id,e)
+    if self.db.current~=p or self.mechanicQueryEpoch~=epoch then return end
     key=id..":"..tostring(key or e.destGUID or "raid")
     if interpretation then key=key..":"..tostring(e.sourceGUID)..":"..interpretation.state end
     local i=self.episodes[key]
@@ -124,10 +126,13 @@ function M:AddIncident(id, e, key)
 end
 function M:Observe(e)
     local p=self.db and self.db.current
+    if type(e)~='table' or type(e.event)~='string' then return end
     if p and p.localWipeReason then return end
     if not p or not self.db.enabled or type(e.time)~="number" or e.time<p.started then return end
     if p.status=="ENDING" and e.time>p.finalizeAt then return end
+    local epoch=self.mechanicQueryEpoch
     if self.TrackMechanicEvent then self:TrackMechanicEvent(e) end
+    if self.db.current~=p or self.mechanicQueryEpoch~=epoch then return end
     if self:IsEncounterContextSpell(p,e.spellId) or e.event=="UNIT_DIED" or e.event=="SPELL_RESURRECT" or e.event=="SPELL_INTERRUPT" or e.event=="SPELL_DISPEL" or e.event=="SPELL_STOLEN" then
         if #p.timeline<2000 then p.timeline[#p.timeline+1]=self:Copy(e) else p.timelineDropped=(p.timelineDropped or 0)+1 end
         self:Notify()

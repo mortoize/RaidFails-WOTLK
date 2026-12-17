@@ -94,19 +94,25 @@ function M:IsEncounterContextSpell(p,spell)
 end
 function M:ProcessRules(e)
     local p=self.db.current;local pack=p and self.raidPacks[p.raidKey];if not pack then return end
+    local epoch=self.mechanicQueryEpoch
     for _,id in ipairs(pack.researchRoutes[e.event..':'..tostring(e.spellId)] or {}) do
         local r=self.rules[id];local guid=r.participant=='source' and e.sourceGUID or e.destGUID
         local valid=r.boss==p.boss and p.roster[guid]
         if r.sourceNPC then valid=valid and self:MechanicNPC(e.sourceGUID)==r.sourceNPC end
         if pack.destinationNPC[id] then valid=valid and self:MechanicNPC(e.destGUID)==pack.destinationNPC[id] end
-        if valid then self:AddIncident(id,e,pack.episodeKeys[id] or guid) end
+        if valid then
+            self:AddIncident(id,e,pack.episodeKeys[id] or guid)
+            if self.db.current~=p or self.mechanicQueryEpoch~=epoch then return end
+        end
     end
     local rule=pack.damageRules[e.spellId]
     if rule and (e.event=='SPELL_DAMAGE' or e.event=='SPELL_PERIODIC_DAMAGE' or e.event=='SPELL_MISSED' or e.event=='SPELL_PERIODIC_MISSED') then
         self:AddIncident(rule,e,pack.sharedRules[rule] and 'raid' or e.destGUID)
+        if self.db.current~=p or self.mechanicQueryEpoch~=epoch then return end
     end
     for _,route in ipairs(pack.specialRoutes) do if e.event==route.event and route.extraSpells[e.extraSpellId] then
         self:AddIncident(route.rule,e,route.key=='sourceTime' and tostring(e.sourceGUID)..':'..tostring(e.time) or e.sourceGUID)
+        if self.db.current~=p or self.mechanicQueryEpoch~=epoch then return end
     end end
 end
 
@@ -149,6 +155,7 @@ function M:SetMechanicAssignment(id,guid,on)
     self:Notify();return true
 end
 function M:ResetMechanicContext()
+    self.mechanicQueryEpoch=(self.mechanicQueryEpoch or 0)+1
     self.mechanicLive={tanks={},pins={},auras={}}
 end
 function M:TrackMechanicEvent(e)

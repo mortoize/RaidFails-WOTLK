@@ -11,6 +11,18 @@ function M:Roster()
     local g=UnitGUID("player");if g then r[g]=UnitName("player") end;return r
 end
 -- Read-only original-client role/threat data. No inspect request or idle poll.
+local function mechanicContext(self)
+    if not self.mechanicLive then self:ResetMechanicContext() end
+    return self.db and self.db.current,self.mechanicLive,self.mechanicQueryEpoch
+end
+local function mechanicFresh(self,p,live,epoch,unit,guid)
+    if unit and (not UnitGUID or UnitGUID(unit)~=guid) then return false end
+    return (self.db and self.db.current)==p and self.mechanicLive==live and self.mechanicQueryEpoch==epoch
+end
+function M:InvalidateMechanicUnits()
+    self.mechanicQueryEpoch=(self.mechanicQueryEpoch or 0)+1
+    if self.mechanicLive then self.mechanicLive.units=nil end
+end
 function M:MechanicUnits()
     local live=self.mechanicLive;if not live then self:ResetMechanicContext();live=self.mechanicLive end
     if not UnitGUID or not GetNumRaidMembers then return {},{} end
@@ -22,43 +34,55 @@ function M:MechanicUnits()
     live.units,live.tokens,live.unitAt=units,tokens,now;return units,tokens
 end
 function M:MechanicRole(guid)
+    local p,live,epoch=mechanicContext(self)
     local units=self:MechanicUnits();local unit=units[guid]
-    if not unit or UnitGUID(unit)~=guid or UnitIsDeadOrGhost and UnitIsDeadOrGhost(unit) then return nil,'Role unavailable' end
-    if GetPartyAssignment then local assigned=GetPartyAssignment('MAINTANK',unit);if assigned==true or assigned==1 then return true,'Raid MAINTANK assignment' end end
-    if UnitGroupRolesAssigned then
+    if not unit or not mechanicFresh(self,p,live,epoch,unit,guid) or UnitIsDeadOrGhost and UnitIsDeadOrGhost(unit) then return nil,'Role unavailable' end
+    local result,via
+    if GetPartyAssignment then local assigned=GetPartyAssignment('MAINTANK',unit);if assigned==true or assigned==1 then result,via=true,'Raid MAINTANK assignment' end end
+    if result==nil and UnitGroupRolesAssigned then
         local role=UnitGroupRolesAssigned(unit)
-        if role=='TANK' then return true,'Native assigned TANK role'
-        elseif role=='HEALER' or role=='DAMAGER' then return false,'Native assigned '..role..' role' end
+        if role=='TANK' then result,via=true,'Native assigned TANK role'
+        elseif role=='HEALER' or role=='DAMAGER' then result,via=false,'Native assigned '..role..' role' end
     end
-    return nil,'No explicit native tank role'
+    if not mechanicFresh(self,p,live,epoch,unit,guid) then return nil,'Role unavailable' end
+    return result,via or 'No explicit native tank role'
 end
 function M:ReadMechanicTank(sourceGUID,tankNPC,at)
     if not UnitDetailedThreatSituation then return nil,false end
-    local units,tokens=self:MechanicUnits();local mob
+    local p,live,epoch=mechanicContext(self);if not p then return nil,false end
+    local units,tokens=self:MechanicUnits();local mob,mobGUID
     for _,unit in ipairs(tokens) do local guid=UnitGUID(unit)
-        if guid and (tankNPC and self:MechanicNPC(guid)==tankNPC or not tankNPC and guid==sourceGUID) then mob=unit;break end
+        if guid and (tankNPC and self:MechanicNPC(guid)==tankNPC or not tankNPC and guid==sourceGUID) then mob,mobGUID=unit,guid;break end
     end
     if not mob then return nil,false end
-    local mobGUID=UnitGUID(mob);local found,observed
-    for guid,unit in pairs(units) do if self.db.current.roster[guid] and UnitGUID(unit)==guid then
+    if not mechanicFresh(self,p,live,epoch,mob,mobGUID) then return nil,true end
+    local found,observed
+    for guid,unit in pairs(units) do if p.roster[guid] and UnitGUID(unit)==guid then
         local _,status=UnitDetailedThreatSituation(unit,mob)
+        -- A lost binding invalidates this query, including the cached-tank fallback.
+        if not mechanicFresh(self,p,live,epoch,unit,guid) or not mechanicFresh(self,p,live,epoch,mob,mobGUID) then return nil,true end
         if type(status)=='number' then observed=true end
-        if status and status>=2 and self:MechanicRole(guid)==true then
+        local role=status and status>=2 and self:MechanicRole(guid)
+        if not mechanicFresh(self,p,live,epoch,unit,guid) or not mechanicFresh(self,p,live,epoch,mob,mobGUID) then return nil,true end
+        if role==true then
             if found then return nil,true end -- ambiguous ownership is not proof
             found={guid=guid,at=at,sourceGUID=mobGUID,via='Native source-specific threat status '..status}
         end
     end end
+    if not mechanicFresh(self,p,live,epoch,mob,mobGUID) then return nil,true end
     return found,observed
 end
 local defensives={[48707]=true,[48792]=true,[498]=true,[642]=true,[871]=true,[2565]=true,[12975]=true,[61336]=true,[22812]=true,[47585]=true,[19263]=true,[33206]=true,[47788]=true,[6940]=true}
 function M:MechanicDefensives(guid)
     if not UnitBuff then return end
-    local units=self:MechanicUnits();local unit=units[guid];if not unit or UnitGUID(unit)~=guid then return end
+    local p,live,epoch=mechanicContext(self)
+    local units=self:MechanicUnits();local unit=units[guid];if not unit or not mechanicFresh(self,p,live,epoch,unit,guid) then return end
     local result={}
     for n=1,40 do local name,_,_,_,_,_,expires,_,_,_,spell=UnitBuff(unit,n)
         if not name then break end
         if defensives[spell] then result[#result+1]={spellId=spell,name=name,expires=expires};if #result>=8 then break end end
     end
+    if not mechanicFresh(self,p,live,epoch,unit,guid) then return end
     return result
 end
 function M:GroupAllDead()
@@ -234,7 +258,14 @@ frame:RegisterEvent("PLAYER_DEAD")
 frame:RegisterEvent("PLAYER_ALIVE")
 frame:RegisterEvent("PLAYER_UNGHOST")
 frame:RegisterEvent("UNIT_FLAGS")
+local function observeCombatLog(p,epoch,...)
+    if select('#',...)==0 or M.db.current~=p or M.mechanicQueryEpoch~=epoch then return end
+    local e=M:Normalize(...)
+    if M.db.current==p and M.mechanicQueryEpoch==epoch then M:Observe(e) end
+end
 frame:SetScript("OnEvent",function(_,event,...)
+    if event=="PLAYER_ENTERING_WORLD" or event=="PLAYER_LEAVING_WORLD" or event=="ZONE_CHANGED_NEW_AREA" or event=="RAID_INSTANCE_WELCOME" then M:ResetMechanicContext()
+    elseif event=="RAID_ROSTER_UPDATE" then M:InvalidateMechanicUnits() end
     if (event=="PLAYER_ENTERING_WORLD" or event=="PLAYER_LEAVING_WORLD") and M.ObserveRaidWorld then M:ObserveRaidWorld(event) end
     if event=="ADDON_LOADED" then
         local addon=...
@@ -249,7 +280,11 @@ frame:SetScript("OnEvent",function(_,event,...)
     elseif M.db and event=="PLAYER_LOGIN" then M:AttachMinimap();M:LoadRaidForZone()
     elseif M.db and (event=="PLAYER_ENTERING_WORLD" or event=="ZONE_CHANGED_NEW_AREA" or event=="RAID_INSTANCE_WELCOME") then M:ReconcileLocalWipe(clock());M:LoadRaidForZone()
     elseif M.db and (event=="PLAYER_DEAD" or event=="PLAYER_ALIVE" or event=="PLAYER_UNGHOST" or event=="UNIT_FLAGS") then M:ReconcileLocalWipe(clock())
-    elseif M.db and event=="COMBAT_LOG_EVENT_UNFILTERED" and M.db.current then M:Observe(M:Normalize(...))
+    elseif M.db and event=="COMBAT_LOG_EVENT_UNFILTERED" and M.db.current then
+        if select('#',...)==0 then return end
+        local p,epoch=M.db.current,M.mechanicQueryEpoch
+        if M.GetCombatLogEventInfo then observeCombatLog(p,epoch,M:GetCombatLogEventInfo(...))
+        else observeCombatLog(p,epoch,...) end
     elseif M.db and event=="RAID_ROSTER_UPDATE" and M.db.current then
         if M.mechanicLive then M.mechanicLive.units=nil end
         for guid,name in pairs(M:Roster()) do M.db.current.roster[guid]=name end

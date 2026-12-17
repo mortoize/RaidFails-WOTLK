@@ -1,8 +1,8 @@
 {
   "addon": "Mortoizes_RaidFails",
   "repository": "mortoize/RaidFails-WOTLK",
-  "version": "0.10.7-RC1",
-  "previous_version": "0.10.6-RC1",
+  "version": "0.10.8-RC1",
+  "previous_version": "0.10.7-RC1",
   "roots": [
     "Mortoizes_RaidFails",
     "Mortoizes_RaidFails_EyeOfEternity",
@@ -23,13 +23,22 @@
   "files": {
     "Mortoizes_RaidFails/Archive.lua": "Source/Mortoizes_RaidFails/Archive.lua",
     "Mortoizes_RaidFails/CHANGELOG.md": "CHANGELOG.md",
+    "Mortoizes_RaidFails/COMPATIBILITY.md": "COMPATIBILITY.md",
     "Mortoizes_RaidFails/CONTRIBUTING.md": "CONTRIBUTING.md",
     "Mortoizes_RaidFails/Catalog.lua": "Source/Mortoizes_RaidFails/Catalog.lua",
     "Mortoizes_RaidFails/Demo.lua": "Source/Mortoizes_RaidFails/Demo.lua",
     "Mortoizes_RaidFails/EXTERNAL_API.md": "Source/Mortoizes_RaidFails/EXTERNAL_API.md",
     "Mortoizes_RaidFails/Engine.lua": "Source/Mortoizes_RaidFails/Engine.lua",
+    "Mortoizes_RaidFails/ExportWork.lua": "Source/Mortoizes_RaidFails/ExportWork.lua",
+    "Mortoizes_RaidFails/FileExportIO.lua": "Source/Mortoizes_RaidFails/FileExportIO.lua",
+    "Mortoizes_RaidFails/FileExportWork.lua": "Source/Mortoizes_RaidFails/FileExportWork.lua",
     "Mortoizes_RaidFails/Help.lua": "Source/Mortoizes_RaidFails/Help.lua",
     "Mortoizes_RaidFails/LICENSE": "LICENSE",
+    "Mortoizes_RaidFails/Libs/LibMortoizeWrathAPI-1.0/LICENSE": "Source/Mortoizes_RaidFails/Libs/LibMortoizeWrathAPI-1.0/LICENSE",
+    "Mortoizes_RaidFails/Libs/LibMortoizeWrathAPI-1.0/LibMortoizeWrathAPI-1.0.lua": "Source/Mortoizes_RaidFails/Libs/LibMortoizeWrathAPI-1.0/LibMortoizeWrathAPI-1.0.lua",
+    "Mortoizes_RaidFails/Libs/LibMortoizeWrathAPI-1.0/LibMortoizeWrathAPI-1.0.xml": "Source/Mortoizes_RaidFails/Libs/LibMortoizeWrathAPI-1.0/LibMortoizeWrathAPI-1.0.xml",
+    "Mortoizes_RaidFails/Libs/LibMortoizeWrathAPI-1.0/LibStub/LibStub.lua": "Source/Mortoizes_RaidFails/Libs/LibMortoizeWrathAPI-1.0/LibStub/LibStub.lua",
+    "Mortoizes_RaidFails/Libs/LibMortoizeWrathAPI-1.0/THIRD_PARTY.json": "Source/Mortoizes_RaidFails/Libs/LibMortoizeWrathAPI-1.0/THIRD_PARTY.json",
     "Mortoizes_RaidFails/Media/Launcher.svg": "Source/Mortoizes_RaidFails/Media/Launcher.svg",
     "Mortoizes_RaidFails/Media/Launcher.tga": "Source/Mortoizes_RaidFails/Media/Launcher.tga",
     "Mortoizes_RaidFails/MortoizeGuide.lua": "Source/Mortoizes_RaidFails/MortoizeGuide.lua",
@@ -53,6 +62,7 @@
     "Mortoizes_RaidFails/TESTING.md": "TESTING.md",
     "Mortoizes_RaidFails/THIRD_PARTY_NOTICES.md": "THIRD_PARTY_NOTICES.md",
     "Mortoizes_RaidFails/UI.lua": "Source/Mortoizes_RaidFails/UI.lua",
+    "Mortoizes_RaidFails/WrathAPI.lua": "Source/Mortoizes_RaidFails/WrathAPI.lua",
     "Mortoizes_RaidFails/docs/README.hu.md": "docs/README.hu.md",
     "Mortoizes_RaidFails/docs/README.md": "docs/README.md",
     "Mortoizes_RaidFails/docs/SCREENSHOTS.md": "docs/SCREENSHOTS.md",
@@ -224,11 +234,7 @@
     "Mortoizes_RaidFails_Ulduar/Mortoizes_RaidFails_Ulduar.toc": "Source/Mortoizes_RaidFails_Ulduar/Mortoizes_RaidFails_Ulduar.toc",
     "Mortoizes_RaidFails_Ulduar/Raid.lua": "Source/Mortoizes_RaidFails_Ulduar/Raid.lua",
     "Mortoizes_RaidFails_VaultOfArchavon/Mortoizes_RaidFails_VaultOfArchavon.toc": "Source/Mortoizes_RaidFails_VaultOfArchavon/Mortoizes_RaidFails_VaultOfArchavon.toc",
-    "Mortoizes_RaidFails_VaultOfArchavon/Raid.lua": "Source/Mortoizes_RaidFails_VaultOfArchavon/Raid.lua",
-    "Mortoizes_RaidFails/ExportWork.lua": "Source/Mortoizes_RaidFails/ExportWork.lua",
-    "Mortoizes_RaidFails/FileExportIO.lua": "Source/Mortoizes_RaidFails/FileExportIO.lua",
-    "Mortoizes_RaidFails/FileExportWork.lua": "Source/Mortoizes_RaidFails/FileExportWork.lua",
-    "Mortoizes_RaidFails/COMPATIBILITY.md": "COMPATIBILITY.md"
+    "Mortoizes_RaidFails_VaultOfArchavon/Raid.lua": "Source/Mortoizes_RaidFails_VaultOfArchavon/Raid.lua"
   },
   "tests": [
     [
@@ -378,6 +384,9 @@
       "Development",
       "-p",
       "test_ec_navigation.py"
+    ],
+    [
+      "Development/test_wrath_helper.py"
     ]
   ],
   "ci_dependencies": [
@@ -388,7 +397,7 @@
     }
   ],
   "dependency_addons": [],
-  "release_notes": "ElvUI7 EC presentation: native product navigation, bounded topic pages and preserved operational callbacks. Optional optionsNavigation API1; reviewed core 2026.12.17-Mortoize-RC4 / 690863b950af8e8dbc40f799b5273ffed6795882. Native acceptance pending. See COMPATIBILITY.md.",
+  "release_notes": "Embedded LibMortoizeWrathAPI API1/minor1; callback-local CLEU adapter with complete legacy fallback and native-only disabled. Guard role/threat/defensive query GUID/pull/epoch freshness and drop empty ingress. No aura cache, wire or SavedVariables change; native game/performance acceptance pending.",
   "previous_local_candidate": "0.10.0-RC2",
   "integration": {
     "required": true,

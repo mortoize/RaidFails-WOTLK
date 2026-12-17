@@ -321,3 +321,18 @@
 !/Development/windows_file_export_ci.py
 
 !/Development/test_ec_navigation.py
+
+# Versioned own Wrath helper and required regressions.
+!/Source/Mortoizes_RaidFails/Libs/
+!/Source/Mortoizes_RaidFails/Libs/LibMortoizeWrathAPI-1.0/
+!/Source/Mortoizes_RaidFails/Libs/LibMortoizeWrathAPI-1.0/LibStub/
+!/Development/test_wrath_helper.py
+!/Development/wrath_helper_fixture.py
+!/Development/wrath-helper-lock.json
+!/Source/Mortoizes_RaidFails/WrathAPI.lua
+!/Source/Mortoizes_RaidFails/Libs/LibMortoizeWrathAPI-1.0/LibMortoizeWrathAPI-1.0.lua
+!/Source/Mortoizes_RaidFails/Libs/LibMortoizeWrathAPI-1.0/LibMortoizeWrathAPI-1.0.xml
+!/Source/Mortoizes_RaidFails/Libs/LibMortoizeWrathAPI-1.0/LICENSE
+!/Source/Mortoizes_RaidFails/Libs/LibMortoizeWrathAPI-1.0/THIRD_PARTY.json
+!/Source/Mortoizes_RaidFails/Libs/LibMortoizeWrathAPI-1.0/LibStub/LibStub.lua
+!/Development/WRATH_HELPER_REVIEW_HU.md

@@ -9,7 +9,7 @@ def client(full_toc=False):
     def full_core():
         l=LuaRuntime(unpack_returned_tuples=True)
         for name in ['tests/cleu335.lua','ui_mock.lua']:l.execute((D/name).read_text('utf-8'))
-        l.execute("function GetLocale()return 'enUS'end;function GetRealmName()return 'Fixture'end;function LibStub()return nil end")
+        l.execute("function GetLocale()return 'enUS'end;function GetRealmName()return 'Fixture'end;LibStub=nil")
         load=l.eval('function(s,n,a)return assert(loadstring(s,n))(n,a)end')
         for line in (source/'Mortoizes_RaidFails.toc').read_text('utf-8-sig').splitlines():
             if line.endswith('.lua'):load((source/line).read_text('utf-8-sig'),'Mortoizes_RaidFails',l.table())

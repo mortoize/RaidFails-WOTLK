@@ -493,6 +493,26 @@
         "authority_handover": false,
         "peer_protocol_change": false,
         "native_game_accepted": false
+      },
+      "internal_wrath_adapter_contract": {
+        "library": "LibMortoizeWrathAPI-1.0",
+        "api_version": 1,
+        "minor": 1,
+        "embedding": "Own pinned MIT library plus unchanged LibStub2 bootstrap; no required WA/ElvUI/helper addon.",
+        "producer": "Actual COMBAT_LOG_EVENT_UNFILTERED callback with complete supplied legacy8 tuple.",
+        "consumer": "Owned WrathAPI adapter -> Runtime.Normalize -> Observe/Rules -> owned incident/review/history.",
+        "freshness": "Complete supplied callback is native equality reference; explicit-arity fallback exactly once. Native-only/short ingress dropped; no last-event replay/cache/dispatcher. Unit reads require pre/post GUID plus same pull/live/world/roster epoch.",
+        "storage_owner": "Only existing RF account/character SavedVariables; helper is stateless and query epochs are own RAM. No wire/ABI/persist schema changes.",
+        "failure_and_absence": "Missing/partial/error/stale helper or native getter preserves full original legacy tuple. Unstable unit query returns unknown; replaced pull/context aborts old processing before publication.",
+        "native_owner_return": "MRC remains assignment/opportunity owner; DBM encounter owner; RF own timeline/manual review remain. No aura background subscription or new automatic failure/financial decision.",
+        "native_game_accepted": false
+      },
+      "embedded_wrath_api_contract": {
+        "contract": "WrathAPI",
+        "embedded": true,
+        "separate_addon_dependency": false,
+        "own_fallback": "Original complete callback tuple; short/invalid ingress dropped before normalizer.",
+        "ownership": "Existing task/incident/timeline/SV/wire unchanged."
       }
     },
     "Mortoizes_RaidCooldowns": {
@@ -1423,6 +1443,36 @@
       "freshness": "Options combat deferral copies route. Tooltip generation clear/hide cancels pending geometry work. Diagnostics RAM-only bounded30s/24samples, disabled by default; geometry reads affect native layout.",
       "failure_and_absence": "Missing/partial optional core adapter uses native options route; no takeover of business state. Core metric getters tolerate unavailable values; native reader/rendering remains owner. Native visual acceptance pending.",
       "native_owner_return": "Late native/provider Show and queued generation revalidate current tooltip. Independent release labels are not runtime gates."
+    },
+    "WrathAPI": {
+      "api": 1,
+      "library_major": "LibMortoizeWrathAPI-1.0",
+      "minor": 1,
+      "repository": "mortoize/LibMortoizeWrathAPI-1.0",
+      "distribution": "Pinned embedded copies; one compatible LibStub instance; no standalone addon dependency.",
+      "producer": "Current callback legacy8 args and an optional matching native11 getter; own unit GUID getter.",
+      "consumer": "Private WA/MRC/RaidFails ingress adapters; gameplay/state/review/authority remain addon-owned.",
+      "storage": "No SV, event cache, aura cache, subscriptions, timers or frame; returned Capture records are caller-owned.",
+      "fallback": "Complete supplied legacy tuple preserved including arity/nil/false; missing/partial/throw/stale native provider falls back exactly once.",
+      "native_only": "Unqualified; short callbacks yield no event and never read retained latest-event data.",
+      "identity": "Current unit GUID is a read address binding; product owns pre/post query plus pull/world/roster epoch checks.",
+      "compatibility": "API contract/minor and required methods; not matching addon release numbers.",
+      "remaining": "Current native contract/workload acceptance; later ordered aura service is a separate pilot."
+    }
+  },
+  "embedded_libraries": {
+    "LibMortoizeWrathAPI-1.0": {
+      "kind": "embedded_library",
+      "repository": "mortoize/LibMortoizeWrathAPI-1.0",
+      "canonical_repository": "D:/WotLK/Addons/Development/LibMortoizeWrathAPI-1.0",
+      "candidate_worktree": "C:/Users/LaszloKAISER/.codex/worktrees/wrath-helper/LibMortoizeWrathAPI-1.0",
+      "source_pin": "8a270fff4c4d6d269be722edecc1dfe3570c288d",
+      "api": 1,
+      "minor": 1,
+      "runtime_addon_roots": [],
+      "user_accepted": false,
+      "release_created": false,
+      "installed": false
     }
   }
 }

@@ -1,3 +1,9 @@
+## 0.10.8-RC1 - 2026-12-17
+
+- Embed own LibMortoizeWrathAPI API1/minor1 with standalone LibStub bootstrap. Capture CLEU only in the actual callback, preserving the complete legacy tuple on absent/partial/error/stale native results. Native-only ingress remains unqualified and is dropped.
+- Reject role, threat and defensive reads whose unit GUID, pull or world/roster context changes during the query. Stop the old event before a follow-up rule can publish into a replacement pull.
+- Preserve existing incident/review/history, defensive filters and legacy behavior. No background aura cache, new wire format or SavedVariables migration. Actual source/installer regressions run under Lua5.1 and LuaJIT; native raid/performance acceptance remains separate.
+
 ## 0.10.7-RC1 - 2026-12-17
 
 - Adapt EC navigation and topic pages to ElvUI 7; retain setting owners and operational controls.

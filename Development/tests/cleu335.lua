@@ -1,5 +1,6 @@
 
 now=100
+strmatch=string.match
 function GetTime() return now end
 function time() return 1000 end
 function GetNumRaidMembers() return 10 end

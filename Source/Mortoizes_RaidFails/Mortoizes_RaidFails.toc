@@ -3,16 +3,19 @@
 ## Title: |cff1784d1ElvUI|r |cff76b8e7Mortoize's|r |cffd7b56dRaid Fails|r
 ## Notes: Evidence-based raid observations and encounter-end review. /mrf
 ## Author: Mortoize
-## Version: 0.10.7-RC1
+## Version: 0.10.8-RC1
 ## X-Part-Of: ElvUI
 ## X-Category: Raid
 ## OptionalDeps: ElvUI, DBM-Core, ElvUI_GuildDKP
 ## SavedVariables: MortoizesRaidFailsDB, MortoizeLocale_Mortoizes_RaidFails
 ## SavedVariablesPerCharacter: MortoizesRaidFailsCharDB
+Libs/LibMortoizeWrathAPI-1.0/LibStub/LibStub.lua
+Libs/LibMortoizeWrathAPI-1.0/LibMortoizeWrathAPI-1.0.lua
 MortoizeLocale.lua
 MortoizeMessages.lua
 MortoizeGuide.lua
 Engine.lua
+WrathAPI.lua
 Review.lua
 Rules.lua
 Catalog.lua

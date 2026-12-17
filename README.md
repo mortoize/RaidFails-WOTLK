@@ -1,4 +1,4 @@
-> Current development candidate: `0.10.7-RC1`, reviewed with ElvUI `2026.12.17-Mortoize-RC4`. See [compatibility](COMPATIBILITY.md). Native acceptance is pending.
+> Current development candidate: `0.10.8-RC1`: standalone embedded Wrath API1 helper and guarded CLEU/unit queries. Legacy operation remains complete; native raid/performance acceptance is pending. ElvUI presentation compatibility remains documented in [compatibility](COMPATIBILITY.md).
 
 <div align="center">
 

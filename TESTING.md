@@ -1,5 +1,11 @@
 # Testing
 
+## 0.10.8-RC1: callback-local shared helper and unit-query correctness
+
+`python -X utf8 -B Development/test_wrath_helper.py` loads the actual main TOC and LoD raid payloads on both real Lua5.1/LuaJIT engines. It checks standalone LibStub/API1 bootstrapping, partial/missing/error/stale provider fallback, full arity/nils, native-only rejection, nested and identical events, and role/threat/defensive GUID/pull/world/roster rebinds through actual incident/evidence consumers. Every527owned route is compared under legacy/native and five invalid-provider profiles, with identical full pull state and manual-review boundaries.
+
+Set `MRF_WRATH_HELPER_ARCHIVE` to the actual installer ZIP to run the same suite from package bytes. Publication CI runs both source and actual ZIP. The five embedded library files are pinned by commit/SHA in `Development/wrath-helper-lock.json`; no WA/ElvUI runtime dependency is introduced. There is no shared aura cache, dispatcher, timer or native-only context qualification in this first helper version. These model regressions do not certify native C timing, raid mechanics, rendering or FPS.
+
 Python 3.13 and the Lupa Lua 5.1 backend are used for portable checks.
 
 ```text
