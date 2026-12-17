@@ -1,3 +1,5 @@
+> Current development candidate: `0.10.7-RC1`, reviewed with ElvUI `2026.12.17-Mortoize-RC4`. See [compatibility](COMPATIBILITY.md). Native acceptance is pending.
+
 <div align="center">
 
 **0.10.6-RC1**: Bounded streaming file export on Windows x64 LuaJIT; classic clients keep the copyable export. Lua 5.1/LuaJIT compatibility is preserved.

@@ -319,3 +319,5 @@
 !/Development/test_file_export.py
 !/Development/native_file_export.py
 !/Development/windows_file_export_ci.py
+
+!/Development/test_ec_navigation.py

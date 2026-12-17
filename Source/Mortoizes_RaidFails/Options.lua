@@ -89,6 +89,8 @@ function M:DesignOptions(root)
     local p=root.args;root.childGroups="tree"
     wrap(root,"collection","Observation collection",1,{"intro","open","enabled"})
     wrap(root,"retention","Retained history",2,{"history","runHelp","endRun"})
+    root.args.collection.inline=false
+    root.args.retention.inline=false
     wrap(p.after,"output","Summary output",1,{"intro","report","channel","timing","results","empty","access"})
     wrap(p.after,"window","Review window",2,{"review"})
     wrap(p.dkp,"policy","Deduction policy",1,{"enabled","mode"})

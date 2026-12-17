@@ -1,3 +1,12 @@
+-- Route only this addon's ElvUI pages through the optional owned adapter.
+local function MortoizeSelectGroup(dialog, app, ...)
+ local engine = ElvUI and ElvUI[1]
+ if app == 'ElvUI' and engine and engine.Mortoize and type(engine.Mortoize.SelectOptionsPath) == 'function' and type(engine.MortoizeOpenOptions) == 'function' then
+  return engine:MortoizeOpenOptions({...})
+ end
+ return dialog:SelectGroup(app, ...)
+end
+-- End owned options route adapter.
 local function __m(value) local L=_G["Mortoizes_RaidFails_DocumentationLocale"];return L and L:Source(value)or value end
 -- UI implementation stays in the original TOC entry for cached-client compatibility.
 local M=MortoizesRaidFails
@@ -602,7 +611,7 @@ function M:OpenConfiguration(group,topic)
     if InCombatLockdown() then self.pendingConfiguration={group,topic};self:Print(__m("ElvUI settings will open after combat."));return end
     local e=elv();if not e or not e.MortoizeOpenOptions then self:Print(__m("ElvUI is required for settings."));return end;local d=e.Libs and e.Libs.AceConfigDialog
     if not (d and d.OpenFrames and d.OpenFrames.ElvUI) then e:MortoizeOpenOptions() end;self:InstallOptions();d=e.Libs and e.Libs.AceConfigDialog
-    if d and d.SelectGroup then if group then if topic then d:SelectGroup("ElvUI","mortoizesRaidFails",group,topic) else d:SelectGroup("ElvUI","mortoizesRaidFails",group) end else d:SelectGroup("ElvUI","mortoizesRaidFails") end end
+    if d and d.SelectGroup then if group then if topic then MortoizeSelectGroup(d, "ElvUI","mortoizesRaidFails",group,topic) else MortoizeSelectGroup(d, "ElvUI","mortoizesRaidFails",group) end else MortoizeSelectGroup(d, "ElvUI","mortoizesRaidFails") end end
 end
 function M:BuildUI()
     if self.window then return end

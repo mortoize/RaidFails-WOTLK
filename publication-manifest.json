@@ -19,6 +19,7 @@
     "Development/IntegrationPatches/CellPullInteger.json",
     "Development/archive_fixture.py",
     "Development/cleu_fixture.py",
+    "Development/elvui7_gate.py",
     "Development/export_fixture.py",
     "Development/file_export_fixture.py",
     "Development/integration-architecture.json",
@@ -41,6 +42,7 @@
     "Development/test_cleu_normalization.py",
     "Development/test_design_identity.py",
     "Development/test_display_labels.py",
+    "Development/test_ec_navigation.py",
     "Development/test_export_work.py",
     "Development/test_file_export.py",
     "Development/test_lazy_documentation.py",
@@ -269,7 +271,6 @@
     "docs/zhTW/localization.md",
     "publication-manifest.json",
     "release-manifest.json",
-    "requirements-ci.txt",
-    "Development/elvui7_gate.py"
+    "requirements-ci.txt"
   ]
 }
