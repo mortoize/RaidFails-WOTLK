@@ -187,8 +187,13 @@ local profiles={{},{API_VERSION=2},{API_VERSION=1,GetCombatLogEventInfo=true},
  {API_VERSION=1,GetCombatLogEventInfo=function()error('partial')end},
  {API_VERSION=1,GetCombatLogEventInfo=function()end},
  {API_VERSION=1,GetCombatLogEventInfo=function()return 1 end}}
-for _,profile in ipairs(profiles)do LibStub={GetLibrary=function()return profile end}
- EqualTuple(args,Capture(M:GetCombatLogEventInfo(unpack(args,1,args.n))))end
+for _,profile in ipairs(profiles)do local calls=0;local expected=0
+ if type(profile.GetCombatLogEventInfo)=='function'then
+  expected=1;local getter=profile.GetCombatLogEventInfo;profile.GetCombatLogEventInfo=function(...)calls=calls+1;return getter(...)end
+  profile.GetCapability=function()return'available','native'end
+ end
+ LibStub={GetLibrary=function()return profile end}
+ EqualTuple(args,Capture(M:GetCombatLogEventInfo(unpack(args,1,args.n))));assert(calls==expected)end
 LibStub={GetLibrary=function()error('broken loader')end};EqualTuple(args,Capture(M:GetCombatLogEventInfo(unpack(args,1,args.n))))
 LibStub=nil;EqualTuple(args,Capture(M:GetCombatLogEventInfo(unpack(args,1,args.n))));LibStub=stub''')
 
@@ -198,6 +203,30 @@ local mt={__index=function()error('metadata trap')end}
 for _,lib in ipairs({setmetatable({},mt),setmetatable({API_VERSION=1},mt)})do
  LibStub={GetLibrary=function()return lib end};EqualTuple(args,Capture(M:GetCombatLogEventInfo(unpack(args,1,args.n))))end
 LibStub=setmetatable({},mt);EqualTuple(args,Capture(M:GetCombatLogEventInfo(unpack(args,1,args.n))));LibStub=stub''')
+
+    def test_partial_or_throwing_capability_uses_original_without_shared_getter(self):
+        self.run_lua('''local args=Capture(42,'UNIT_DIED','S','S',0,'P1','One',0);local stub=LibStub;local calls=0
+local caps={false,true,function()error('capability failed')end,function()return'available'end,
+ function()return'unsupported','native'end,function()return'available','legacy'end}
+for _,cap in ipairs(caps)do
+ LibStub={GetLibrary=function()return{API_VERSION=1,GetCapability=cap,GetCombatLogEventInfo=function()calls=calls+1;error('must bypass')end}end}
+ EqualTuple(args,Capture(M:GetCombatLogEventInfo(unpack(args,1,args.n))))
+end
+LibStub=stub;assert(calls==0)''')
+
+    def test_actual_no_native_ingress_bypasses_result_pack_and_recovers_late_provider(self):
+        self.run_lua('''TankPull();local lib=LibStub('LibMortoizeWrathAPI-1.0',true)
+local get,cap=lib.GetCombatLogEventInfo,lib.GetCapability;local gets,caps=0,0
+lib.GetCombatLogEventInfo=function(...)gets=gets+1;return get(...)end
+lib.GetCapability=function(...)caps=caps+1;return cap(...)end
+CombatLogGetCurrentEventInfo=nil;C_CombatLog=nil
+for i=1,2000 do Damage()end
+local incident=M.db.current.incidents[1];assert(gets==0 and caps==2000 and incident.count==2000 and #incident.evidence==24 and incident.omitted==1976)
+local packet=RoutePacket('SPELL_DAMAGE',TankSpell,SourceGUID,'P1');local native=NativePacket(packet)
+CombatLogGetCurrentEventInfo=function()return unpack(native,1,native.n)end
+Damage();assert(gets==1 and caps==2001 and incident.count==2001)
+CombatLogGetCurrentEventInfo=nil;Damage();assert(gets==1 and caps==2002 and incident.count==2002)
+lib.GetCombatLogEventInfo,lib.GetCapability=get,cap''')
 
     def test_short_ingress_without_own_adapter_drops_before_normalize(self):
         self.run_lua('''TankPull();M.GetCombatLogEventInfo=nil;local calls=0;local normalize=M.Normalize
@@ -231,7 +260,7 @@ assert(i.evidence[1].amount==200 and i.evidence[2].amount==100)''')
     def test_shared_adapter_pull_change_is_guarded_before_normalize(self):
         self.run_lua('''TankPull();local old=M.db.current;local calls=0;local normalize=M.Normalize
 M.Normalize=function(self,...)calls=calls+1;return normalize(self,...)end
-LibStub={GetLibrary=function()return{API_VERSION=1,GetCombatLogEventInfo=function(_,...)SwapPull();return ... end}end}
+LibStub={GetLibrary=function()return{API_VERSION=1,GetCapability=function()return'available','native'end,GetCombatLogEventInfo=function(_,...)SwapPull();return ... end}end}
 Damage();assert(calls==0 and M.db.current~=old and #old.incidents==0 and #M.db.current.incidents==0)''')
 
     def test_all_527_actual_routes_keep_full_incident_state_in_all_provider_profiles(self):

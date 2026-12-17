@@ -10,15 +10,20 @@ local function shared()
     local ok,lib=pcall(getLibrary,stub,MAJOR,true)
     if ok and type(lib)=='table' and rawget(lib,'API_VERSION')==1 then
         local getter=rawget(lib,'GetCombatLogEventInfo')
-        if type(getter)=='function' then return lib,getter end
+        if type(getter)=='function' then return lib,getter,rawget(lib,'GetCapability') end
     end
 end
 function M:GetCombatLogEventInfo(...)
     local count=select('#',...)
     -- A latest-event getter alone cannot establish this callback's identity.
     if count<8 then return end
-    local lib,getter=shared()
+    local lib,getter,capability=shared()
     if lib then
+        if type(capability)~='function' then return ... end
+        local ok,status,provider=pcall(capability,lib,'combatlog')
+        -- No result pack on the healthy no-native path. Presence is re-read on
+        -- every callback so late native installation/removal remains observable.
+        if not ok or status~='available' or provider~='native' then return ... end
         local result=capture(pcall(getter,lib,...))
         if result[1] and result.n==count+1 then return unpack(result,2,result.n) end
     end

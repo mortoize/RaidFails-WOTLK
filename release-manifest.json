@@ -1,7 +1,7 @@
 {
   "addon": "Mortoizes_RaidFails",
   "repository": "mortoize/RaidFails-WOTLK",
-  "version": "0.10.8-RC2",
+  "version": "0.10.8-RC3",
   "previous_version": "0.10.7-RC1",
   "roots": [
     "Mortoizes_RaidFails",

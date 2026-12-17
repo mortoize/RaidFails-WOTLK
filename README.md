@@ -1,4 +1,4 @@
-> Current development candidate: `0.10.8-RC2`: standalone embedded Wrath API1 helper and guarded CLEU/unit queries. Legacy operation remains complete; native raid/performance acceptance is pending. ElvUI presentation compatibility remains documented in [compatibility](COMPATIBILITY.md).
+> Current development candidate: `0.10.8-RC3`: standalone embedded Wrath API1 helper and guarded CLEU/unit queries. Legacy operation remains complete; native raid/performance acceptance is pending. ElvUI presentation compatibility remains documented in [compatibility](COMPATIBILITY.md).
 
 <div align="center">
 

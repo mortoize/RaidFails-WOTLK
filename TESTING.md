@@ -1,6 +1,6 @@
 # Testing
 
-## 0.10.8-RC2: callback-local shared helper and unit-query correctness
+## 0.10.8-RC3: callback-local shared helper and unit-query correctness
 
 `python -X utf8 -B Development/test_wrath_helper.py` loads the actual main TOC and LoD raid payloads on both real Lua5.1/LuaJIT engines. It checks standalone LibStub/API1 bootstrapping, partial/missing/error/stale provider fallback, full arity/nils, native-only rejection, nested and identical events, and role/threat/defensive GUID/pull/world/roster rebinds through actual incident/evidence consumers. Every527owned route is compared under legacy/native and five invalid-provider profiles, with identical full pull state and manual-review boundaries.
 

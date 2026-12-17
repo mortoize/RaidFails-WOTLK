@@ -2,7 +2,7 @@
 
 2026-12-17. Vizsgált termékforrás: a helper `8a270fff4c4d6d269be722edecc1dfe3570c288d` commitjának öt payloadja, változatlanul beágyazva. API1/minor1; a fő Lua SHA256 `c133839ed8032568e9510b5a7ce865e113de8a2c133097f0f5eb11c032be57f2`. A fájlonkénti pin a `wrath-helper-lock.json` része.
 
-A root tényleges `Development/test_library.py` suite-ját külön, read-only futtattam: **50/50 PASS**, Lua5.1 és LuaJIT2.1. A review nem módosította a helper repositoryját. A tényleges RaidFails fő TOC és LoD payloadok saját suite-ja39tesztet futtat, köztük7378route-végrehajtást (527út ×7providerprofil ×2motor), és ugyanígy fut az actualZIP-ből. Ezek modellezett kliens-API-val végzett eredmények, nem natív C/FPS minősítés.
+A root tényleges `Development/test_library.py` suite-ját külön, read-only futtattam: **50/50 PASS**, Lua5.1 és LuaJIT2.1. A review nem módosította a helper repositoryját. A tényleges RaidFails fő TOC és LoD payloadok saját suite-ja41tesztet futtat, köztük7378route-végrehajtást (527út ×7providerprofil ×2motor), és ugyanígy fut az actualZIP-ből. Ezek modellezett kliens-API-val végzett eredmények, nem natív C/FPS minősítés.
 
 ## Helyesség, hiba és callback-scope
 
@@ -23,6 +23,8 @@ Az identitáshelper egyetlen typed/fresh UnitGUID olvasást ad; a callernek tov�
 ## RaidFails befogadási határ
 
 A vékony saját adapter API_VERSION1 és releváns methodtype szerint választ. Hiányos sharedservice, kivétel, üres vagy hibás arity esetén eredeti teljes legacytuple fallback; üres/rövid ingress explicit DROP Normalize előtt. A pcall/capture védőréteg költsége a teljes pipeline mérésének része, nem állítunk gyorsulást csak a library névből.
+
+A későbbi RC3 review a no-native hot pathot külön lezárta: callbackenként friss, protected GetCapability eredmény `available/legacy` esetén az eredeti tuple közvetlenül visszatér, resultpack és shared tuplegetter nélkül. A tényleges Runtime2000eseményes kontrollja motoronként0shared tuplegetter-hívást igazol; a natív getter késői telepítése és eltávolítása a következő callbacken megfigyelt. Nincs capability/frame/timestamp cache. A methodcallcount nem natív CPU/FPS-mérés.
 
 A valódi Runtime→Rules→incident/evidence tesztek kétmotoron ellenőrzik a role/defensive/threat rebindet, mob+participant kötést, pull/epochváltást, következő route leállítását, nested gettert és a történeti evidence megőrzését. Az eredeti8prefix normalizer és review/scope/MRC-owner/SV/wire változatlan. A worldgap csak az élő query/tank/pin/mirror kontextust üríti; a pull incident/timeline története nem törlődik.
 

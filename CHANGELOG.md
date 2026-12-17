@@ -1,3 +1,8 @@
+## 0.10.8-RC3 - 2026-12-17
+
+- Re-read the shared combat-log capability on each callback and bypass the protected result-pack path when the provider is legacy. Missing/partial/failing capability still preserves the supplied tuple; late native install/removal recovers without cached failure or frame deduplication.
+- Actual runtime controls exercise2000legacy events per engine without invoking the shared tuple getter, then native installation and removal. Preserve previous candidate installers and receipts; native performance acceptance remains pending.
+
 ## 0.10.8-RC2 - 2026-12-17
 
 - Close additional adversarial review cases: a tank found earlier cannot survive token rebind during a later participant query; timeline Notify reentry cannot route an old event into a replacement pull.
