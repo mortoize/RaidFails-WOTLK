@@ -59,7 +59,23 @@
       "responsibility": "Térkép/Quest/gathering/navigáció és saját karakterablakok gazdája.",
       "module_responsibilities": "Legacy/Engine és map/guide: natív működés; Database/Quest-adatok: kész generációk; CharacterBridge: readonly karakter/Quest API; MCR_Items/Nodes/IndoorData: saját adatmodulok; Social/Spellbook és launcherdock: felület.",
       "storage_semantics": "MCRMapOpts/MCRCombatOpts/MCRGatherDB/MCRLegacyData account; MCRCharacterData és MCRPunkAttackers karakterhelyi. Statikus adatmodulnak nincs önálló személyes DB-je.",
-      "absence_and_takeover": "Hiányában a GRM nem navigál és nem gyárt Quest-célokat; a többi nézete működhet. InspectData nélküli tooltip nem indít másik inspectet. Idegen karakterre nem alkalmazható a player Quest-állapota."
+      "absence_and_takeover": "Hiányában a GRM nem navigál és nem gyárt Quest-célokat; a többi nézete működhet. InspectData nélküli tooltip nem indít másik inspectet. Idegen karakterre nem alkalmazható a player Quest-állapota.",
+      "accepted_luajit_RC": {
+        "version": "0.4.11-RC1",
+        "commit": "81346f592e01d5483245d17530ab8a56a8f2fcd9",
+        "release": "https://github.com/mortoize/CarboniteRevisited-WOTLK/releases/tag/v0.4.11-RC1",
+        "proof": "_Knowledge/LuaJITClose_20261216/FINAL_VERIFICATION.json",
+        "original_storage_API_and_Lua51_fallback_preserved": true
+      },
+      "native_minimap_adapter": {
+        "producer": "Native FrameXML instance/tracking/TimeManager state; ElvUI native hide/geometry requests",
+        "consumer": "Carbonite minimap header while MapMMButOwn=true",
+        "storage": "Existing ElvUI profile dock settings; no new SavedVariables or schema",
+        "capabilities": "Native Frame and child Button methods/events; native dropdown and difficulty state; no LuaJIT requirement",
+        "freshness": "Current native visibility events and profile; combat geometry deferred",
+        "absence": "Missing native control omitted and rediscovered by normal scan/events",
+        "return_of_owner": "Release restores native/ElvUI requested parent/anchors/scale/visibility; child callbacks/events untouched"
+      }
     },
     "ElvUI_GearLens": {
       "repository": "mortoize/GearLens-WOTLK",
@@ -99,7 +115,8 @@
       "responsibility": "Egyetlen saját GS/GLS számoló és item/karakter értékelő.",
       "module_responsibilities": "LegacyScore: GS; CharacterScore: GLS/signature; ObservedProfile és inspect watcher: közös megfigyelés; Talent/Plans/Upgrade/Tooltip: olvasó UI és tervek.",
       "storage_semantics": "GS/GLS közös eredménye az InspectData SetMetric API-jába kerül; talenttár/nyelv account, tervek és összehasonlítás karakterhelyi. ElvUI profilbeállítások az ElvUI saját DB-jében is lehetnek.",
-      "absence_and_takeover": "Hiányában GRM és GuildDKP hard dependency miatt nem töltődik be. Más opcionális fogyasztó nem számol saját helyettesítő GLS-t. Merfin/Talented nélkül csak a hozzájuk kötött katalógus/import képesség hiányzik."
+      "absence_and_takeover": "Hiányában GRM és GuildDKP hard dependency miatt nem töltődik be. Más opcionális fogyasztó nem számol saját helyettesítő GLS-t. Merfin/Talented nélkül csak a hozzájuk kötött katalógus/import képesség hiányzik.",
+      "partial_display_cache": "Private scalar result cache may reuse incomplete enhancement/profession labels for <2s, keyed by native computation input/model/profile; never SetMetric for displayOnly. Readiness/profession changes or retry expiry recompute; revocation blocks reads before cache."
     },
     "ElvUI_GRM": {
       "repository": "mortoize/GRM-WOTLK",
@@ -153,9 +170,16 @@
         }
       },
       "responsibility": "Guildszemélyek, main/alt kapcsolatok, profilok, kérelmek, guildpolicy és védett guildműveletek gazdája.",
-      "module_responsibilities": "Store/Roster/Permissions/DataView: identitás és jog; Profile/ProfileScores/ObservationGate: megfigyelés és stabil profil; Requests/WhisperProvider: kérelmek; NoteSemantics/OfficerNote: ellenőrzött írás; Sync: scoped dokumentumcsere; Personal/DataStore/CharacterBridge adapterek: olvasás.",
+      "module_responsibilities": "Store/Roster/Permissions/DataView: identitás és jog; Profile/ProfileScores/SharedProfiles/ObservationGate: élő és mentett natív megfigyelés, stabil profil, külön GS/GLS/iLvl/szakmák; Requests/WhisperProvider: kérelmek; NoteSemantics/OfficerNote: kezelt profilformátum és ellenőrzött írás; explicit Public Note-mentés: egy karakter és natív concurrency; Sync: scoped dokumentumcsere; Personal/DataStore/CharacterBridge adapterek: olvasás.",
       "storage_semantics": "GRM335DB guildszintű rekordok/profiles/profilesV2/requestsV2/policy/audit; GRM335PersonalDB személyes nézet, GRM335CharDB karakterállapot. Native Guild Note/Officer Note a szerveren; helyi másolat nem írási ACK.",
-      "absence_and_takeover": "DataStore/Carbonite nélkül az érintett személyes adatnézet részleges, nincs idegen DB-írás. Más addon GRM hiányában nem gyárt main/alt identitást és nem vesz át profil- vagy note-írást. A shared snapshot fogyasztása nem igényel új inspectet."
+      "absence_and_takeover": "DataStore/Carbonite nélkül az érintett személyes adatnézet részleges, nincs idegen DB-írás. Más addon GRM hiányában nem gyárt main/alt identitást és nem vesz át profil- vagy note-írást. A shared snapshot fogyasztása nem igényel új inspectet.",
+      "accepted_luajit_RC": {
+        "version": "2.9.6-RC1",
+        "commit": "4199b5ff31e4a7fb296cfd4e943ccaac90fd43af",
+        "release": "https://github.com/mortoize/GRM-WOTLK/releases/tag/v2.9.6-RC1",
+        "proof": "_Knowledge/LuaJITClose_20261216/FINAL_VERIFICATION.json",
+        "original_storage_API_and_Lua51_fallback_preserved": true
+      }
     },
     "ElvUI_GuildDKP": {
       "repository": "mortoize/GuildDKP-WOTLK",
@@ -193,7 +217,15 @@
       "responsibility": "Raid/loot megfigyelés, licit/foglalás, pénzügyi döntés, visszaigazolt DKP-könyvelés és annak naplója.",
       "module_responsibilities": "Runtime/Raid/Loot/History: helyi megfigyelés; BankResolver/Finance/OfficerNote: friss pénzügyi jogosultság és ACK; Bids/Reservations/Queries: saját folyamatok; BoundedComm/ConfigTransfer: szinkron; WhisperProvider: dkp parancs.",
       "storage_semantics": "ElvUI_MortoizeGuildDKPDB: guild/bank, journal, loot/raid history, policy és outbox. Szerver Officer Note pénzügyi mezője az aktuális natív igazság; GRM-main és pénzügyi bank külön fogalom.",
-      "absence_and_takeover": "Opcionális GRM nélkül a natív roster/note és saját bankfeloldás működik korlátai szerint. RaidFails incidens nem indít automatikus DKP-büntetést. DBM hiányában megfigyelési fallback nem minősíthet bizonytalan végét biztos WIPE-nak. Pénzügyet más addon nem vesz át."
+      "absence_and_takeover": "Opcionális GRM nélkül a natív roster/note és saját bankfeloldás működik korlátai szerint. RaidFails incidens nem indít automatikus DKP-büntetést. DBM hiányában megfigyelési fallback nem minősíthet bizonytalan végét biztos WIPE-nak. Pénzügyet más addon nem vesz át.",
+      "comm_decoder_contract": "GuildDKPCommDecoder",
+      "accepted_luajit_RC": {
+        "version": "0.16.5-RC1",
+        "commit": "db4c4f8fcb39b1325b4084d4562455ebe0f9dfd8",
+        "release": "https://github.com/mortoize/GuildDKP-WOTLK/releases/tag/v0.16.5-RC1",
+        "proof": "_Knowledge/LuaJITClose_20261216/FINAL_VERIFICATION.json",
+        "original_storage_API_and_Lua51_fallback_preserved": true
+      }
     },
     "ElvUI_InspectData": {
       "repository": "mortoize/InspectData-WOTLK",
@@ -482,30 +514,21 @@
         "failure": "Original conversion/error behavior retained for unsupported values, no global hooks. Full style/locale/resize/operational controls unchanged.",
         "remaining": "Native StabilityMonitor per-poll max+total CPU/heap/GC, visible/render/raid/combat/latency acceptance; host allocation/count/clock evidence is separate."
       },
-      "candidate_file_export": {
-        "version": "0.10.5-RC1",
-        "owner": "existing original SavedVariables loader and archive reader",
-        "producer": "WriteExportLines readonly original scope",
-        "consumer": "owned frame actor, one request, 32 KiB formatting chunks, 64 KiB native IO region",
-        "output": "new no-overwrite own MortoizeData/Mortoizes_RaidFails/Exports file, read-back length and checksum before commit",
-        "fallback": "existing copyable export on unavailable Windows x64 LuaJIT backend",
-        "lifetime": "drain terminal IO before free; pending logout retains manual allocation until process exit",
-        "authority_handover": false,
-        "peer_protocol_change": false,
-        "native_game_accepted": false
+      "accepted_luajit_archive_writer": {
+        "release": "https://github.com/mortoize/RaidFails-WOTLK/releases/tag/v0.10.4-RC1",
+        "source_commit": "fd586453d89ef17be0ddc01fc3bec5b6ed1d2409",
+        "owner": "own per-codec optional string.buffer writer",
+        "format": "same original LibSerialize bytes and references/cycles",
+        "fallback": "existing Lua5.1 writer",
+        "stored_data_authority": "normal original SavedVariables/archive loader",
+        "proof": "_Knowledge/LuaJITArchiveWriterPublication_20261216/FINAL_VERIFICATION.json"
       },
-      "internal_wrath_adapter_contract": {
-        "library": "LibMortoizeWrathAPI-1.0",
-        "api_version": 1,
-        "minor": 1,
-        "embedding": "Own pinned MIT library plus unchanged LibStub2 bootstrap; no required WA/ElvUI/helper addon.",
-        "producer": "Actual COMBAT_LOG_EVENT_UNFILTERED callback with complete supplied legacy8 tuple.",
-        "consumer": "Owned WrathAPI adapter -> Runtime.Normalize -> Observe/Rules -> owned incident/review/history.",
-        "freshness": "Complete supplied callback is native equality reference; explicit-arity fallback exactly once. Native-only/short ingress dropped; no last-event replay/cache/dispatcher. Unit reads require pre/post GUID plus same pull/live/world/roster epoch.",
-        "storage_owner": "Only existing RF account/character SavedVariables; helper is stateless and query epochs are own RAM. No wire/ABI/persist schema changes.",
-        "failure_and_absence": "Missing/partial/error/stale helper or native getter preserves full original legacy tuple. Unstable unit query returns unknown; replaced pull/context aborts old processing before publication.",
-        "native_owner_return": "MRC remains assignment/opportunity owner; DBM encounter owner; RF own timeline/manual review remain. No aura background subscription or new automatic failure/financial decision.",
-        "native_game_accepted": false
+      "accepted_luajit_RC": {
+        "version": "0.10.5-RC1",
+        "commit": "442c2064f61088f9b154515d619ff3ae3a406e40",
+        "release": "https://github.com/mortoize/RaidFails-WOTLK/releases/tag/v0.10.5-RC1",
+        "proof": "_Knowledge/LuaJITClose_20261216/FINAL_VERIFICATION.json",
+        "original_storage_API_and_Lua51_fallback_preserved": true
       },
       "embedded_wrath_api_contract": {
         "contract": "WrathAPI",
@@ -513,6 +536,18 @@
         "separate_addon_dependency": false,
         "own_fallback": "Original complete callback tuple; short/invalid ingress dropped before normalizer.",
         "ownership": "Existing task/incident/timeline/SV/wire unchanged."
+      },
+      "internal_wrath_adapter_contract": {
+        "contract": "WrathAPI",
+        "api": 1,
+        "minor": 2,
+        "source_pin": "15905be1be891756861607235b7cf7ac5bd936b6",
+        "producer": "Fresh native ordered common-field read, per-capability metadata and modern notifications",
+        "consumer": "Incident defensive demand query max40/14IDs/max8; metadata/UI/owned loader",
+        "storage": "No new SavedVariables, no foreign cache or wire ownership",
+        "fallback": "Original full legacy read on absent/partial/fault; explicit native aura pilot if full-workload unqualified",
+        "identity": "Pre/post GUID plus existing pull/session/epoch ownership retained",
+        "source_implementation_pending": false
       }
     },
     "Mortoizes_RaidCooldowns": {
@@ -874,7 +909,35 @@
       "responsibility": "Raid/Party cooldown-feladatok, koordinátor, Premade, Ready Check válaszablak, native pull/break és Visual Plan.",
       "module_responsibilities": "Runtime/AssignmentSync/Comm: aktív feladat és revision/epoch; encounter adatmodulok: boss-szabályok; ReadyBuffs/RaidTools: Ready Check és DBM timer; FailsBridge: bizonyíték-export; PaladinProtocol: natív vagy privát PLPWR adapter; Visual: régi visual-adatok gazdája.",
       "storage_semantics": "MortoizesRaidCooldownsAccountDB account Premade; MortoizesRaidCooldownsDB karakterbeállítás/policy/history; Visual modul saját TOC-SV táblái. Aktív koordináció és visszajelzések RAM-ban is élnek.",
-      "absence_and_takeover": "ElvUI vagy DBM-Core hiányában hard dependency miatt nem töltődik be. RaidFails hiányában saját encounter/feladat marad, nincs incidensexport. PallyPower hiányában meglévő privát PLPWR adapter; visszatérő natív PallyPower elsőbbséget kap, globálját nem gyártjuk. GRM nélkül nincs kitalált main-kapcsolat."
+      "absence_and_takeover": "ElvUI vagy DBM-Core hiányában hard dependency miatt nem töltődik be. RaidFails hiányában saját encounter/feladat marad, nincs incidensexport. PallyPower hiányában meglévő privát PLPWR adapter; visszatérő natív PallyPower elsőbbséget kap, globálját nem gyártjuk. GRM nélkül nincs kitalált main-kapcsolat.",
+      "internal_task_panel_work_contract": {
+        "producer": "Actual native manual/automatic tasks, existing cast/aura spell-family maps and32task admission; current native ElvUI profile fonts and real panel widgets.",
+        "consumer": "Owned Observe task traversal and StyleFont called by same existing six-panel StyleActivePanels/cadence/combat path.",
+        "storage_owner": "Same MRC native task/result/evidence/capability/book/wire ownership. Private RAM font string memo holds one scalar font/style context and up to16size strings, no widget/profile/unknown owner retention.",
+        "freshness": "Current effective font/size/style read each call; exact original mrcFont string compared before native apply, external reset works. Colors still restored every call; hidden/visible full traversal and native font/skin cache retained. Current profile changes replace bounded memo; unsupported mutable tostring/NaN uses original path.",
+        "limits": "Existing32task limit and original family maps stay; only unnecessary empty cast/aura iterator tables removed. No index/lifecycle/retention/wire/ABI change. Full six-panel output, fonts, colors, callback behavior retained.",
+        "absence": "No new dependencies, ownership takeover or foreign SV writes. ElvUI/profile absence and return use previous defaults. Task completion remains FINAL/idempotent; all MRC/RaidFails snapshot/revision/native guards retained.",
+        "remaining": "Native StabilityMonitor per-relevant-CLEU/frame max+total, heap/GC/taskCount/panelCount normalized costs, actual hidden/visible/profile-change burst/raid/combat/ACK/render acceptance."
+      },
+      "embedded_wrath_api_contract": {
+        "contract": "WrathAPI",
+        "embedded": true,
+        "separate_addon_dependency": false,
+        "own_fallback": "Original complete callback tuple; short/invalid ingress dropped before normalizer.",
+        "ownership": "Existing task/incident/timeline/SV/wire unchanged."
+      },
+      "internal_wrath_adapter_contract": {
+        "contract": "WrathAPI",
+        "api": 1,
+        "minor": 2,
+        "source_pin": "15905be1be891756861607235b7cf7ac5bd936b6",
+        "producer": "Fresh native ordered common-field read, per-capability metadata and modern notifications",
+        "consumer": "BuffWatch/ReadyBuffs request-fresh projection; narrow metadata/social; owned texture writer",
+        "storage": "No new SavedVariables, no foreign cache or wire ownership",
+        "fallback": "Original full legacy read on absent/partial/fault; explicit native aura pilot if full-workload unqualified",
+        "identity": "Pre/post GUID plus existing pull/session/epoch ownership retained",
+        "source_implementation_pending": false
+      }
     },
     "Mortoizes_Auctions": {
       "repository": "mortoize/Auctions-WOTLK",
@@ -907,7 +970,63 @@
       "responsibility": "Natív AH, shopping/posting, piaci megfigyelés és korlátos saját ledger.",
       "module_responsibilities": "Natív AH query/scan/posting; shopping és piaci history; mail/ledger és saját UI; opcionális bag/craft/Carbonite adapterek.",
       "storage_semantics": "MortoizesAuctionsDB account piaci rekordok/ledger/settings. A személyes AH-ledger nem DKP, nem más addon bankkönyve.",
-      "absence_and_takeover": "Hiányzó opcionális tároló/craft provider mezője ismeretlen, nincs kitalált készlet. Natív AH-hozzáférés feltétel; hiányában nincs háttérből aukciózás. Más addon nem veszi át a kereskedést."
+      "absence_and_takeover": "Hiányzó opcionális tároló/craft provider mezője ismeretlen, nincs kitalált készlet. Natív AH-hozzáférés feltétel; hiányában nincs háttérből aukciózás. Más addon nem veszi át a kereskedést.",
+      "internal_job_progress_contract": {
+        "producer": "Native BAG_UPDATE -> existing bags callback (initial yield, current native bags/bank visibility, profession progress/list pricing); independent keyed jobs from browser/maintenance/scan/ledger/planner consumers.",
+        "consumer": "Owned Core.Tick existing prework -> snapshot of ready keys -> cyclic service under unchanged soft jobs budget -> same native render/driver lifecycle.",
+        "storage_owner": "Same native Auctions jobs[key] coroutine API and native stock/SV/procurement/ledger owners. RAM key queue/queued flags; bags retain active coroutine plus at most one latest pending function. No new persisted queue or foreign writes.",
+        "freshness": "Bags finish-then-rerun, current bags/bank visibility and native source read at execution. Other keys keep latest-selection semantics. Exact coroutine owner checked on completion/error; reentrant replacement survives. New keys wait next tick; an existing ready key still uses its latest replacement at service, direct cancellations recognized; cancelled pending bags and empty queue references released.",
+        "limits": "Only ready keys at tick admission serviced at most once that tick; serviced live key moves to tail across soft-budget breaks. Single resume/native calls not preemptible; prework remains outside jobs budget, total Tick measured separately. No hard2ms guarantee.",
+        "absence": "No tasks taken over from other addons; native callbacks/errors/logging/default arity retained. No recipe/index/session/financial/ACK schema changes. Missing/closed native bank still protected by original checks.",
+        "remaining": "B17 native recipecapture/freshness slicing and GRM/DataStore overlap analysis remain separate open parts; native StabilityMonitor full Tick/prework/single resume/job queue age/CPU/heap/latency and actual auction/mail/bank/profession/cancellation acceptance pending."
+      },
+      "internal_profession_progress_contract": {
+        "producer": "Existing native BAG_UPDATE finish-then-rerun bags coroutine; native complete bag/bank snapshot and ProfessionProgressChanged.",
+        "consumer": "Existing professionProgress job -> same native RefreshProfessionProgress/current panel/skill/material data; explicit transaction-time stock/quote revalidation remains.",
+        "storage_owner": "Private captured coroutine reference for one dependency lifetime only, same native jobs map and Auctions stock/profession/list/procurement owners. No revision/schema/wire/foreign SV changes.",
+        "freshness": "At first service capture the current bags coroutine; wait while that exact owner remains. Completion/error/cancellation releases the barrier; a future dirty batch cannot extend it forever. A bags job added after queueing but before first service is included. Current native complete snapshot consumed; later dirty snapshots trigger next updates.",
+        "failure": "Original native job error/logging and cancellation policies remain; current committed cache stays available. A transaction still synchronously rechecks stock if bags is pending, preserving the original native purchase/quote/freshness guards.",
+        "limits": "No extra native read or periodic poll. Existing deduplication/cadence/round-robin unchanged, one bounded coroutine reference; no future-stream wait.",
+        "remaining": "B17 native recipecapture/session/filter/header/id/link/reagent slicing and GRM/DataStore collector closure remain open, plus native StabilityMonitor/render/auction/mail/profession/CPU/heap/latency/ACK acceptance."
+      },
+      "internal_native_recipe_capture_contract": {
+        "producer": "Own native recipe SHOW/UPDATE/SKILL_LINES_CHANGED events; existing native profession, row id/link/reagents/output/yield/metadata getters.",
+        "consumer": "Native event route builds a private recipe book in Core nativeRecipes job; same RecipeCatalog/picker/materials/native CraftQueue consumers. Existing bag/profession producer-consumer contracts remain.",
+        "storage_owner": "Auctions nativeRecipes own character book and unchanged persistent fields/caps. Private shallow character-map/record/recipe-map copies, aliases and work tokens are RAM only. Both native synchronous CaptureKnownRecipes and Skillet adapter invalidate drafts before own in-place updates.",
+        "freshness": "One native session epoch covers SHOW/UPDATE/CLOSE/skill/filter/header setters. Read-only secure hooks; native function pointer owners/raw profession/link/count/rank/search text, own db/map/record/recipes/current character and same-row name/kind/spell link validated. Native getters may reenter; final cheap owner validation after getter validation and atomic publication only while current.",
+        "failure": "Source changes cancel private draft and debounce/restart; close cancels without reopening. Core owns errors; existing frame releases failed/external-cancelled private graph with bounded retries. Missing native hook/setter capabilities or unknown current CaptureKnownRecipes/setter owner uses original synchronous public entry with zero extra arguments. Default synchronous boolean return stays compatible.",
+        "limits": "Between complete native rows, soft 2ms or 64 row steps; cheap private-map/alias/count loops checkpoint at 512 steps or soft2ms. Single native call/row, catalog sort, native widget publication remain indivisible. No native filter mutation held across yields, no shared collector indices, no foreign book writes. Existing/native controls stay available; existing translated READING status while draft builds.",
+        "remaining": "Other explicit guide/picker/rescan refresh callers remain synchronous pending separate lifetime/consumer closure; GRM/DataStore actual collector overlap remains. Native StabilityMonitor CPU/heap/latency/raid/combat/auction/mail/render/ACK remains pending."
+      },
+      "internal_manual_recipe_request_contract": {
+        "producer": "Five own recipe picker open/workspace reopen/rescan, profession-guide Refresh and AH professions-panel Refresh callbacks request the existing own native snapshot worker.",
+        "consumer": "Existing visible recipe catalog refresh plus ProfessionProgressChanged current-guide dirty notification/current AH panel job. UI immediately consumes previous committed book and then atomically completed native book; no callback captures initiating route/frame/selection.",
+        "storage_owner": "Same S36 private COW map/record/recipe-map/current character owners and nativeRecipes persistent schema/caps. No new persisted request/revision or financial/foreign owner.",
+        "freshness": "RequestKnownRecipes reuses valid current native work, otherwise shares exact existing beginCapture with native source/session/filter/header/search/getter/row/book guards. Completion refreshes current view without restoring obsolete user selection or reopening hidden manual views. Native-event immediate host opening remains separate.",
+        "failure": "Current/unknown synchronous CaptureKnownRecipes wrapper still receives zero arguments; missing native capabilities or closed-session manual request retains original synchronous fallback. Native close/source changes/error/cancel have same S36 private lifetime and no halfpublication. Default public CaptureKnownRecipes stays synchronous.",
+        "limits": "No extra native polling or UI-frame continuation closure. Same soft2ms/64row/512cheap-step budget and indivisible native row/final sort/render. Synchronous Skillet adapter read before applicable UI refresh remains and needs separate cost evidence when provider present.",
+        "remaining": "B17 actual GRM/DataStore overlap, optional own Skillet adapter cost and visible initial/final catalog/render cost remain. All native StabilityMonitor/heap/latency/raid/combat/auction/mail/ACK/render acceptance pending."
+      },
+      "internal_skillet_alias_lookup_contract": {
+        "producer": "Optional Skillet capability reader: server recipes/current player, DecodeRecipe protected call; existing own native recipe book.",
+        "consumer": "Same own CaptureSkilletRecipes -> nativeRecipes alias/difficulty/group/yield fields, then current native request/material/queue consumers. External Skillet queue/cache is read-only.",
+        "storage_owner": "Same own character nativeRecipes record/fields/caps. A lazy callback-local profession/name/output index plus ambiguity sentinel, updated after valid insertion, is RAM only and released after capture.",
+        "freshness": "Direct numeric/string recipe ID wins first. Unique profession/name/item-token-or-nil identity resolves current own row; ambiguous aliases always use original live pairs scan, including after table resize. Unsupported/metatable records use original lookup; in-place difficulty changes and native draft invalidation unchanged.",
+        "failure": "Decode pcall/error/invalid rows/unknown profession/caps and existing native/Skillet fields preserve frozen own S37 behavior. No foreign writer/task takeover or shared native index. Synchronous public return unchanged.",
+        "limits": "Native book max3000, visited provider entries5000, one ephemeral bounded index only on direct-ID miss. Fewer O(N*M) scans; extra temporary index memory, row/native call and adapter callback remain synchronous. No native timing/CPU/heap improvement claimed.",
+        "collector_evidence": "Actual own GRM PersonalNative and DataStore_Crafts bodies reproduced in S38 COLLECTOR_RUNTIME.json with mocked native view/dispatcher: DS fullShow restores filters/headers/selection, invalidates private Auctions snapshot which restarts on restored view; separate GRM minmax .3s coalescing, actual DS DoTradeSkill native handback and unregister-before-cooldown-only update, linked skip. No collector source changes; not whole-product startup/native acceptance.",
+        "remaining": "Visible initial/final catalog/render and actual native StabilityMonitor/session/filter/header/Skillet/provider/heap/latency/raid/combat/auction/mail/ACK acceptance remain."
+      },
+      "internal_sorted_book_contract": {
+        "producer": "Same public RecipeCatalog/default book-desc ordering and current RenderRecipePicker -> current SortWorkshopRows. Public catalog/getter/extension input traversal remains unchanged.",
+        "consumer": "Same public SortWorkshopRows arguments, in-place rows and one boolean missing-item-info result; current public wrapper receives original UI arguments/return.",
+        "storage_owner": "No saved field/schema/protocol/task/financial owner change. Per-call values/comparator and one module-load table.sort reference only; no row/book cache retained.",
+        "freshness": "After unchanged values/native GetItemInfo/extension pass, only known book/true-desc dense plain finite-scalar/index rows in strict existing comparator order can skip native sort. Equal keys, sparse/metatable/protectedfalse/unsupported/nonfinite inputs, other modes/ascending and replaced module-load sort reference retain original table.sort behavior.",
+        "failure": "Original comparator/value/return and native callback order retained. Unsupported data retains original result/error/partial order; hidden/current view/native source lifetimes remain unchanged. Public RecipeCatalog is untouched; first-sort removal was rejected after VM callback-order evidence.",
+        "secondary_fix": "Skillet private index metatable guard now uses ~=nil, so protected __metatable=false records retain legacy dynamic alias reads. Exact frozen S37 callback reproduces old S38 regression and verifies fix; normal unique-index path unchanged.",
+        "native_status": "Existing WoW process observed read-only in-world. Both matching persisted character profiles disable StabilityMonitor/ElvUI/Auctions and installed adapter hash differs; no app input/deploy/WTF write/native candidate measurement. S38 narrative corrected with originals preserved.",
+        "remaining": "Native CPU/heap/latency/raid/combat/auction/mail/provider/render acceptance and bounded indivisible catalog/call/widget/synchronous adapter costs remain explicit. User requested pause after S39; do not begin next task."
+      }
     },
     "Mortoizes_RaidHelper": {
       "repository": "mortoize/RaidHelper-WOTLK",
@@ -944,7 +1063,8 @@
       "responsibility": "Guild Calendar, raidjelentkezések, main-first tervezés és explicit comp publikálás.",
       "module_responsibilities": "Calendar/event/signup/planner: saját workflow; Protocol/Transport: MRH2; GRM/score/Quest olvasók; MRC bridge: jóváhagyott összetétel átadása.",
       "storage_semantics": "MortoizesRaidHelperDB account guildesemény/terv/állapot; MortoizesRaidHelperCharDB karakterhelyi beállítás. Natív Calendar szerveradat és helyi draft elkülönül.",
-      "absence_and_takeover": "GRM hiányában tényleges karakterrel tervez, nem feltételezett mainnel. MRC hiányában nincs comp-átadás, a saját terv megmarad. Publikálás vagy későbbi rosterzaj nem indíthat önkényes invite/rearrange hurkot."
+      "absence_and_takeover": "GRM hiányában tényleges karakterrel tervez, nem feltételezett mainnel. MRC hiányában nincs comp-átadás, a saját terv megmarad. Publikálás vagy későbbi rosterzaj nem indíthat önkényes invite/rearrange hurkot.",
+      "transport_contract": "RaidHelperTransport"
     },
     "Mortoizes_AutoFlood": {
       "repository": "mortoize/AutoFlood-WOTLK",
@@ -1005,7 +1125,7 @@
         }
       },
       "responsibility": "Közös whisperparancs-katalógus, súgó, előnézet és saját helyi konfiguráció.",
-      "module_responsibilities": "LibMortoizeWhisper: egy közös registry/parser/throttle/router; Core/External/Options: állapot és ElvUI felület. dkp/grm/invite provider a saját üzleti addonban regisztrál.",
+      "module_responsibilities": "LibMortoizeWhisper: egy közös registry/parser/throttle/router; Core/External/Options: állapot és ElvUI felület. dkp/grm/invite provider a saját üzleti addonban regisztrál. WhisperHelp: generated public documentation only, separate from operational providers; Diagnostics distinguishes missing execution bridges.",
       "storage_semantics": "MortoizesWhisperHelperDB és locale karakterhelyi; registry/queue RAM. Kérelem nem itt, hanem az üzleti provider saját tárában keletkezik.",
       "absence_and_takeover": "Önálló Helper hiányában a GuildDKP/GRM/MRC embedded példányai ugyanazt a könyvtárat működtetik. Hiányzó GRM providerhez nincs DKP-fallback. Korlátozott jog/roster readiness nem azonos a hiányzó addonnal; ezt az UI-nak is el kell különítenie."
     },
@@ -1246,6 +1366,273 @@
       "module_responsibilities": "DataStore core: modulregistry/API/guild comm; 15 DataStore_* modul: achievements/auctions/characters/containers/crafts/currencies/inventory/mails/pets/quests/reputations/skills/spells/stats/talents.",
       "storage_semantics": "DataStoreDB + modulonként saját account DB (pontos név a root-táblában); account/realm/character kulcsok. A GRM személyes nézete csak publikált API-n keresztül olvas.",
       "absence_and_takeover": "Egy hiányzó modul csak a saját adatterületét teszi elérhetetlenné. GRM nem indít helyette offline karakter-szkennelést, nem ír DS-táblába. Altoholic nem aktív és nem telepítendő vissza."
+    },
+    "Mortoizes_RealmTools": {
+      "repository": "mortoize/RealmTools-WOTLK",
+      "main_toc": "Mortoizes_RealmTools/Mortoizes_RealmTools.toc",
+      "roots": {
+        "Mortoizes_RealmTools": {
+          "dependencies": [
+            "ElvUI"
+          ],
+          "optional_dependencies": [
+            "Mortoizes_RaidCooldowns",
+            "ElvUI_InspectData"
+          ],
+          "account_saved_variables": [
+            "MortoizesRealmToolsAccountDB"
+          ],
+          "character_saved_variables": [
+            "MortoizesRealmToolsDB"
+          ]
+        }
+      },
+      "responsibility": "Moduláris, játékból elérhető GM/Playerbots/FastForward/Dungeon Master munkafolyamatok saját kezelőfelülete.",
+      "module_responsibilities": "Core: identity, fixed actions and typed native parameters; transport: native single-flight; GM:714 reviewed routes including13 DM commands, dedicated item/level/talent/profession/money workflows; PB: Class team builder, bounded observations/control and optional MRC invite handoff; FF: native profile/Spec/preview/apply/reserve/status/cancel/recovery; Gossip: current NPC-bound DM/Instance Tools; UI: lazy groups, pooled controls, player/GM views, history/favorites and ElvUI profile fonts. R7 UI: compact module/workspace navigation, native CheckButton server GM mode with confirmed checkmark, target context, visible-only pooled rows, GUID-bound bot selection, own launcher and independent botbar. R8: automatic login discovery, direct explicit execution, local/automatic Class-Spec resolution and bounded account-scope FF lifecycle tracking. R9: permanent FF server jobs/status/history/capability-gated management, separate local tracking; selected-Player SELF via original secure action and existing guid proof. R10: context-scoped errors/results; all-state native FF list auto-read once per fresh view with server-wide filters and automatic pre-action Status; separate action rows and content-sized result popups; lazy trainer acquisition catalog and bounded serial profession setup; named DM configuration profile and task-specific workspaces. R11/R12: automatic native command/access capability filtering across UI and before wire; scoped PB inventory/detail with only login/logout/summon/revive; compact PB/DM account status/grant/revoke; guest DM coverage and safe exit; bounded reviewed deferred system-JSON adapter.",
+      "storage_semantics": "MortoizesRealmToolsDB schema1 remains character-local UI/module/favorite/team-recovery settings. MortoizesRealmToolsAccountDB schema1 owns ffSerial and at most32 ABI1 FF records: request/job ID, issuer identity, realm/host, GUID, expected profile, timestamps/hash/state; no account name/raw command/reply. Legacy character FF migration is idempotent and preserves newer account state, collisions, capacity overflow and future schemas without eviction. Drafts, lookup/catalog caches(max64), active flows and100 history rows are RAM only. Sensitive input is masked and cleared on navigation/send; private results expire after60s or close. No foreign SavedVariables writes. Normal WoW reload/logout persists; a crash before saving can lose tracking. R9 server list/filter/detail/history and full ISO UTC metadata remain identity-bound RAM; no server jobs are adopted into SavedVariables. Local permanent flag is optional ABI1 data; legacy numeric timestamps remain compatible. R10: profession recipes lazy by skill, at most2 cached groups; one frozen target-bound profession job and results, context result cache at most32, all RAM. No schema change or full server-job adoption. R11/R12 additive account schema1 adminSerial/adminOperations ABI1, max16 minimal own request/operation records; unresolved entries are not evicted. Names, list pages(max3x20), explicit account status, raw envelopes and permission leases remain RAM. Max7 read-only operation checks through125s, max4 resume on opening; Stop/close detaches monitoring, late results do not restart it. Future/malformed schema preserved and writes blocked.",
+      "absence_and_takeover": "ElvUI hard dependency. Nem támogatott vagy megtagadott szerveradapter ismeretlen, nem hiány. Nincs InspectData-inspect, GearLens GS/GLS vagy MRC invite átvétel, és nincs idegen SavedVariables-írás. Native PB addclass saját szerveres lifecycle; a szerver saját addclass/group lifecycle-ja épít; a kliens sorosan ellenőriz, nem dupláz invite-ot. Az explicit világbot/player invite kizárólag a kompatibilis MRC QueuePlayerInvite/CancelInviteSource útját használja. Hiányánál külön kézi Blizzard chatátadás, nincs InviteUnit fallback.",
+      "runtime_routes": {
+        "fastforward_jobs": {
+          "producer": "Existing native FF profiles/Spec/preview/apply/reserve/status/list/history/cancel/retry/restore over AzerothCore own-sender addon whisper",
+          "consumer": "Realm Tools FF Protocol/Jobs/Flow/Management and compact list/detail UI",
+          "storage_owner": "Own account MortoizesRealmToolsAccountDB schema1 / max32 ABI1 jobs; character-local UI remains separate",
+          "capability": "Ordered TalentSteps; ISO UTC/null timestamps and neverExpires; explicit list/status/history; native canCancel/canRetry/canRestore flags and unique operation IDs",
+          "freshness": "Identity, job/request ID, revision, GUID and expected profile. Server pages20 descending IDs; bounded history cursor, fresh Status capability lease30s rechecked at wire. One explicit mutation; no replay. Timeout reconciliation reads Status only. Existing max4 startup watches /5 reads/job/30s remain. R10 auto-read on list opening (30s freshness, no background polling); newest filter coalescing; Cancel/Retry/Restore reads Status automatically when stale, preserves exact job/request/GUID/context/input. Unconfirmed own records reconcile exact request IDs; old expired records stay expired.",
+          "absence": "Absent/denied/invalid management replies preserve the last valid list and revoke action freshness; no invented capabilities or deadlines. Business errors remain visible. Private names/full replies only RAM.",
+          "native_owner_return": "FF alone decides RBAC, permanent first-login binding, job target locks/CAS revision, unused Retry/Restore proof, preparation/travel and audit history. Old expired records are never restored implicitly."
+        },
+        "class_team": {
+          "producer": "Native group GUID/Class units and PB bot list/addclass responses",
+          "consumer": "Realm Tools TeamBuilder",
+          "storage_owner": "Own character-local teamRecovery ABI1 (max25 GUID/Class records), all plans/runtime queues RAM",
+          "capability": "detected PB, native group leader, normal non-LFG/PvP context, no combat, fresh reviewed plan",
+          "freshness": "identity/group fingerprint at each mutation; exactly one matching new GUID/Class + fresh positive native roster before next Class request; <=4 readbacks/30s; timeout no mutation retry",
+          "absence": "failed native reads preserve observations as unknown; unresolved login blocks a new run across normal reload/logout; explicit recovery or acknowledgement, no auto replay",
+          "native_owner_return": "PB server owns login/progression/group creation and normal party-to-raid conversion; no client InviteUnit/TargetUnit/kick/respec in preserve mode",
+          "optional_preparation": "Explicit new-bots-only FF policy: matching native 0x00000000 player low GUID, native Specs, fresh preview then apply/status; server completion before next addclass; >=32 ledger capacity gate; four bounded status reads/30s; changed hash or uncertain/failed native job stops. Existing members are never prepared automatically; planned profile changes do not imply actual AI/gear readiness."
+        },
+        "bot_observation_control": {
+          "producer": "native correlated one-bot whisper request plus observed group/target GUID and PB roster",
+          "consumer": "Realm Tools BotControls",
+          "storage_owner": "RAM only:64 observation records,128 request cooldown keys,one pending query and one frozen <=40-recipient control run",
+          "freshness": "5s query deadline,30s repeat cooldown, GUID/class/actor checks, request-time timestamp; replies have no native request ID and engine correlation remains unverified",
+          "capability": "who read-only partial talents/spec/raw PB gear value; co/nc/de ? are explicit reads; structured one-engine deltas and fixed controls reviewed before dispatch",
+          "absence": "no native full inspect/GS/GLS invention; zero Talent points not a prepared build; no control from world observation alone",
+          "native_owner_return": "server bot action/security owns effects; sending is not behaviour ACK; no automatic gear/Talent/progression changes"
+        },
+        "mrc_invite": {
+          "producer": "Realm Tools explicit named/GUID-bound request",
+          "consumer": "Native MortoizesRaidCooldowns QueuePlayerInvite(name,source,maximum), CancelInviteSource(source), CanInvitePlayers(false)",
+          "storage_owner": "MRC owns its native invitation queue/settings; consumer writes no foreign SavedVariables, own intent/status RAM",
+          "capability": "optional MRC structural capability methods, tested actual current installer; compatible API not equal release labels",
+          "freshness": "exact current actor/unit GUID and original owner revalidated; membership proof from native group GUID, queue acceptance not joined",
+          "absence": "missing/incompatible/replaced owner blocks automatic route; explicit native ChatFrame_OpenChat /invite draft returns to Blizzard for player submission, no Invoke InviteUnit fallback",
+          "native_owner_return": "MRC retains rate/leadership/LFG/combat/guild/conversion and actual InviteUnit; Stop cancels only realmtools source, other sources preserved"
+        },
+        "native_forms": {
+          "producer": "Reviewed own C++ handler declarations/legacy grammar facts; native server replies",
+          "consumer": "Realm Tools fixed NativeForms/Parameters",
+          "storage_owner": "Own route-ID favorites and character settings; schemas lazy groups(max3), drafts(max32) and search index(max709) RAM only",
+          "capability": "665 core +44 module registrations; exact typed prefixes; native permissions and business validation authoritative; disabled local modules also block generic routes",
+          "freshness": "Actor identity and selected GUID before each dispatch; no synthetic world readback; existing money and FF workflows cannot be bypassed",
+          "absence": "No automatic help storm or mutation retry; absent/denied/unknown server remains unknown; no arbitrary command-prefix editor",
+          "native_owner_return": "Native handler remains executor; sensitive replies use an ephemeral hidden local view, never foreign storage"
+        },
+        "npc_gossip": {
+          "producer": "Original3.3.5a GetGossipText/GetGossipOptions and UnitGUID(npc) for own reviewed NPC entries500000/987456/987457",
+          "consumer": "Own DM and Instance Tools current conversation views",
+          "storage_owner": "Snapshot/options RAM only; own positive dmActivity hint in character-local settings",
+          "capability": "Live user-opened native conversation only; no remote NPC open or fabricated start/reset API",
+          "freshness": "Same actor, NPC GUID, bounded menu text/options and generation at review and click; at most32 options; no automatic clicking",
+          "absence": "Closed/changed/unknown NPC invalidates selection; DM global status is not personal run status; known active hint blocks team changes even after temporary exit",
+          "native_owner_return": "One explicit native SelectGossipOption(index), original Blizzard conversation remains usable; server owns costs, limits, confirmation, travel and final effects"
+        },
+        "inspect_observation": {
+          "producer": "Native optional InspectData API3 / observationBundle1 / metricPipeline1, native GS/GLS metric providers",
+          "consumer": "Realm Tools InspectAdapter: explicit read and explicit request handoff only",
+          "storage_owner": "InspectData retains its queue/capture/cache; GearLens retains score calculation. Realm Tools holds one copied read-only RAM view and one owner callback; no foreign SavedVariables writes",
+          "capability": "GetObservation, IsCaptureVerified and Fingerprint; Request only when explicit and supported; compatibility by API shape, not release labels",
+          "freshness": "Exact current GUID/name/class/actor and same provider; native record timestamp not future; GS/GLS must match the same fingerprint/stamp/active group, nonpartial and eligible equipment/build. Older native records are labelled at their observation age, never promoted to readiness",
+          "absence": "Missing/incompatible/replaced owner blocks requests; no NotifyInspect or parallel inspect fallback; unknown metrics stay nil, not zero or PB gear-value conversions; owner callback invalidates only own view",
+          "native_owner_return": "Request(unit,true) returns to native owner queue. Acceptance is not inspect completion; no own inspect timer/poll, no automatic respec/equip/AI-role assertion"
+        },
+        "launcher": {
+          "producer": "Realm Tools own native32px button and optional LibDataBroker launcher object",
+          "consumer": "Native Minimap, optional broker display and optional Carbonite MinimapDock",
+          "storage_owner": "Realm Tools character-local ui.minimap only; dock retains its geometry/order/settings",
+          "capability": "Original native Button OnClick/drag; optional structural LDB GetDataObjectByName/NewDataObject and dock IsLauncher/RegisterButton/Place/Release; no release-label gate",
+          "freshness": "One stable own native button per login; drag only while parent is Minimap and out of combat; no idle OnUpdate",
+          "absence": "No broker/dock required. Incompatible LDB ignored. No global widget patch, DBIcon dependency, menu or foreign SV write Options failure cannot prevent native icon creation; late Minimap recovers on PLAYER_ENTERING_WORLD without a ticker. Explicit Show changes own hide only; current dock/closed-dock location is reported.",
+          "native_owner_return": "Late ADDON_LOADED may register LDB object without replacing/duplicating button; a dock owns parent/scale/anchors while docked; native owner Release restores saved parent/points and own minimap positioning resumes"
+        },
+        "elvui_options": {
+          "producer": "Actual native ElvUI AceConfigRegistry/ConfigDialog group grammar and FeedGroup, AceGUI native InlineGroup/EditBox",
+          "consumer": "Realm Tools own options subtree: valid native inline groups and private input; owned instance color lease after own FeedGroup path only",
+          "storage_owner": "Only own character-local settings. Border restoration and original OnRelease capture RAM only; no foreign SavedVariables",
+          "capability": "Original-WotLK group supports inline/guiInline, not dialogControl. Private input dialogControl remains valid; hard required ElvUI, no release-label gate",
+          "freshness": "Current dialog instance checked by identity; path[1] must be mortoizesRealmTools; active child widgets only, no polling or global widget prototype override",
+          "absence": "No private widget owner uses native input; absent/incompatible dialog hook leaves valid native groups; launcher initializes before options",
+          "native_owner_return": "Rebuilt options rebind compatible dialog once; release restores original native border/OnRelease before pooled reuse; foreign paths unchanged"
+        },
+        "action_readiness": {
+          "producer": "Native AzerothCore own-sender ping and command replies; explicit own UI action events",
+          "consumer": "Realm Tools Actions/Broker and UI connection/result controls",
+          "storage_owner": "Realm Tools RAM only; connection, one-time discovery identity, errors/results and GM mode observation are not persisted",
+          "capability": "Automatic once-per-identity read-only login discovery; manual refresh remains. Explicit GM on/off needs no manual ping; direct user action, no mandatory Preview/review or mutation replay.",
+          "freshness": "Actor/sender/counter/channel correlation. Selected exact-target snapshots remain; SELF uses separate secure click plus native GUID proof. GM checkmark only follows native completion in this session.",
+          "absence": "Unverified modules may initiate read-only discovery but never replay the blocked mutation. Denied/native business errors visible. Focused edits/pickers defer background rendering.",
+          "native_owner_return": "Native server retains gm on/off, Money/Skill/Profession, PB membership and FF changes. Handler completion is not general business acceptance. Native secure target selection only; no RBAC grant, foreign SV writes or mutation retries."
+        },
+        "automatic_discovery": {
+          "producer": "Original PLAYER_ENTERING_WORLD once per identity",
+          "consumer": "Single-flight broker and module evidence",
+          "storage_owner": "Bounded RAM queue/cache only",
+          "capability": "Read-only ping + existing module probes/catalog; no GM-on, new server extension or mutation probe",
+          "freshness": "Identity-bound callbacks; explicit work goes ahead of queued background probes; active command remains single",
+          "absence": "Timeout leaves unknown; manual check can recover without replaying mutations",
+          "native_owner_return": "Each native module retains its own handlers"
+        },
+        "self_target": {
+          "producer": "Original 3.3.5a SecureActionButtonTemplate physical click; existing native guid command response",
+          "consumer": "Realm Tools SelfTarget + reviewed selected-Player action/native form + single-flight Broker",
+          "storage_owner": "Identity/page/input/frame-lease-bound RAM intent and optional previous-target token only",
+          "capability": "Original macrotext targets player, then fixed private slash stages guid proof; exact Player GUID required before unchanged native command. No direct insecure TargetUnit, .gm self or server extension. Named routes remain direct.",
+          "freshness": "Out of combat, current actor/page/input/frame lease/target/window, deadline30s; at most3 read-only proof attempts. No mutation replay. Previous target requires a separate hardware click.",
+          "absence": "No hardware/denied or mismatched GUID/changed target/combat/Stop/close cancels unsent mutation. Unknown timeout never repeats a command. Native NPC/GO routes are excluded.",
+          "native_owner_return": "Native client owns protected selection and last-target restoration. Existing server handlers own rights and side effects; no server changes."
+        },
+        "profession_setup": {
+          "producer": "Versioned trainer_spell/trainer/spell_required/spell_ranks acquisition facts + original 3.3.5a Spell and SkillLineAbility facts",
+          "consumer": "Realm Tools GM Profession plan and serial controller",
+          "storage_owner": "Own versioned catalog, lazy2 skill caches; one RAM plan/results, no SavedVariables or foreign Spellbook storage",
+          "capability": "Existing learn/setskill commands; explicit reviewed catalog profile; default trainer-only mode, separate native learn all recipes for full/max teaching",
+          "freshness": "Frozen actor/target GUID, page/workspace/input revision, no combat, visible window; SELF original hardware-click/guid proof then exact target for the batch; serial <=5 steps/s with at most1 step queued",
+          "absence": "Unknown prerequisites skipped; other-player Spellbook unavailable; missing/mismatched catalog rejects recipe setup. Stop/failure/timeout/target/input/identity/navigation/combat/close halts unsent steps; partial native results retained, no automatic retry/rollback",
+          "native_owner_return": "Server owns native GM permissions/learn/setskill and hooks. This is GM catalog teaching, not trainer purchases; normal NPC trainer ownership/costs unchanged."
+        },
+        "dungeonmaster_profile": {
+          "producer": "Reviewed deployed DM configuration profile, native command results and actual NPC gossip",
+          "consumer": "Expedition/Roguelike/current/NPC/admin workspaces",
+          "storage_owner": "Own versioned profile; own identity-bound native observations RAM",
+          "capability": "Existing13 DM commands; difficulty/theme names as catalog, random theme0 supported; custom server IDs explicit",
+          "freshness": "Profile explicitly labeled non-live; status counts cannot prove configuration. Exact Session ID for admin inspect/end; own in/out/leave distinct from global counts; original NPC GUID/menu lease retained",
+          "absence": "No invented session roster/current-run API; unknown own state remains last observation. Different server uses explicit custom IDs",
+          "native_owner_return": "DM server owns admission, run state, group cooldown clearing, scaling/affixes/loot and config reload; addon never toggles GM mode automatically"
+        },
+        "native_access": {
+          "producer": "Existing native permission-filtered commands/help, sensitive own account rank, and own PB/DM access status nested JSON",
+          "consumer": "Realm Tools Core Access, Actions and all UI entry points",
+          "storage_owner": "Own identity-bound RAM evidence, 30s lease; no persisted roles or permissions",
+          "capability": "Exact native leaf or default-handler proof, actual own Use/group coverage, internal SEC guards where source requires them; GM mode is independent",
+          "freshness": "Prepare/Execute/before-wire checks; stale original unchanged intent renews read-only, actor/target/input/context/combat/Stop cancels. DM group generation/debounce rejects late coverage.",
+          "absence": "Unknown/denied/missing tools hidden including empty parents, search, favourites, native forms and shortcuts. Common help/settings/history/minimap remain. Local preferences never grant rights.",
+          "native_owner_return": "Native RBAC/command database overrides and module guards remain authoritative. No mutation probes, no role selector, no server changes."
+        },
+        "native_bot_admin": {
+          "producer": "Existing Playerbots admin list/show/operation and four mutation commands over native deferred replies",
+          "consumer": "Realm Tools AdminProtocol/Admin and Bot inventory/detail",
+          "storage_owner": "Own max16 ABI1 operation ledger; bot/AI metadata and max3 pages of20 rows RAM only",
+          "capability": "Operator admin endpoint independent of PB.Use. Login/logout/summon/revive only; human/unverified/stale sessions excluded. Random autonomous login or current actor as master; summon/revive open-world.",
+          "freshness": "Actor/realm/request/action/payload/GUID/incarnation/revision/session/AI proof; cursor60s and filter snapshot; accepted is not completed; logout character+AI save receipts required.",
+          "absence": "Timeout/uncorrelated error remains uncertain, no mutation replay. Stop/close detaches at most7 reads through125s; late receipts do not resume. No implicit bot adoption/invite/bar.",
+          "native_owner_return": "PB owns sessions, login admission, lifecycle, persistence and save receipts; broader/global automation belongs to SOAP."
+        },
+        "module_access_admin": {
+          "producer": "Existing PB/DM access status/grant/revoke/operation, nested deferred JSON",
+          "consumer": "Realm Tools compact Module access page",
+          "storage_owner": "Explicit account status/name RAM only; minimal own operation ledger shared max16",
+          "capability": "Native operator permission and source SEC guard, explicit canonical account status, separate effective/local grant/local deny",
+          "freshness": "30s exact-account status; original request/action/actor/target/payload must match detailed operation before completed; queued ID alone is unverified.",
+          "absence": "No role fallback, request-ID lookup or fabricated access history. Unknown result is not retried. Inherited/global grants and local denies unchanged.",
+          "native_owner_return": "FeatureAccessMgr owns strict operator/target security, realm-local grants, asynchronous operation completion and inheritance."
+        }
+      }
+    },
+    "MortoizeLuaLab": {
+      "repository": "mortoize/LuaLab-WOTLK",
+      "repository_visibility": "private",
+      "main_toc": "MortoizeLuaLab/MortoizeLuaLab.toc",
+      "roots": {
+        "MortoizeLuaLab": {
+          "dependencies": [],
+          "optional_dependencies": [
+            "ElvUI"
+          ],
+          "account_saved_variables": [
+            "MortoizeLuaLabDB"
+          ],
+          "character_saved_variables": []
+        }
+      },
+      "responsibility": "Opt-in Lua/LuaJIT diagnostics, bounded benchmark, explicit own-file roundtrip and Windows x64 overlapped IO/cancellation probes. No gameplay or inter-addon data producer.",
+      "module_responsibilities": "Core: bounded own reports/schema and scheduling; Probes: fixed functional tests; AsyncFile: explicit fixed-path own-file Windows IO, QPC, terminal-completion lifetime and cleanup; PersistentFile: synthetic own-envelope commit/reload probe; WrathAPI: explicit read-only player API equivalence, 30-second own event/timer observation and bounded aura/bubble/JSON comparison; TargetGeometry: explicit player/target geometry snapshot and bounded manual orientation calibration; DeepWrath: explicit60s/4096event passive observer with full CLEU parity, eight unit aura bindings, range/LoC and own timer surface checks, combat allowed only in this read-only mode; UI: native window with optional ElvUI own-button skin/profile font.",
+      "storage_semantics": "Own account schema1 DB, six latest reports and serial; bounded plain Lua reports/IO metrics only. Normal client persistence; unknown/malformed schemas preserved with new results RAM-only. Explicit own temporary file under Interface/AddOns/MortoizeLuaLab, CREATE_NEW/exclusive/DELETE_ON_CLOSE, deletion verified. Native HeapAlloc buffer MAX=1MiB plus32-byte OVERLAPPED; freed only after terminal completion. If VM shutdown races pending IO, cancel/close and retain native buffer until process exit. No foreign SavedVariables or personal identifiers. Explicit persistent diagnostic only: fixed MortoizeData/MortoizeLuaLab/Probe nonce files and a synthetic persistentProbe field in own schema1 SV. Original reports/settings remain on native persistence. Staging, flush, readback, envelope schema/scope/checksum, first commit, replacement/backup, reload verification, and exact-set cleanup. No production migration.",
+      "absence_and_takeover": "Absent modules report ABSENT/UNTESTED; no native task takeover, foreign SavedVariables, inspect/score/comm service, debug hook, profiler start/stop or global JIT/GC tuning.",
+      "runtime_routes": {
+        "wrathclassicapi_diagnostics": {
+          "producer": "Explicit current-client API reads and own temporary event/timer frame; current player only for aura/item observations",
+          "consumer": "Own comparison report; no gameplay or other addon consumes diagnostic data",
+          "storage_owner": "Own schema1 max6 reports, scalar counts/types/timings only; GUID/aura keys/native frame objects remain transient RAM and are discarded",
+          "capability": "Per-function and per-event checks, common legacy/modern fields, separate PRESENT/ABSENT/UNTESTED/FAIL; unchanged Interface30300 Lua51 fallback",
+          "freshness": "Explicit run, current player GUID and stable before/after snapshots; no persisted native identity or reusable gameplay snapshot",
+          "absence": "Missing capability or unobserved/empty workload is not PASS; no item requests, cast, target/CVar/frame mutation, foreign data or task takeover",
+          "native_owner_return": "Stop/combat/hide/logout removes own event registrations and cancels own handles. Late callbacks are generation-guarded. Original client/addon persistence and all gameplay owners remain authoritative."
+        },
+        "capability_report": {
+          "producer": "Fixed own probes of current client Lua APIs and allowlisted built-in modules",
+          "consumer": "Own report window and normal own SavedVariables persistence",
+          "storage_owner": "MortoizeLuaLabDB schema1 / max6 reports",
+          "capability": "schema1 PASS/PRESENT/ABSENT/UNTESTED/FAIL; complete and partial distinguished",
+          "freshness": "Run ID, UTC timestamp when available, engine/arch/build/version; each explicit run reads current APIs",
+          "absence": "Missing/denied/ambiguous capabilities never become PASS; future storage schemas remain unchanged",
+          "native_owner_return": "Client retains normal persistence, protected APIs and scheduling; no server operations"
+        },
+        "optional_elvui_style": {
+          "producer": "Optional loaded ElvUI media.normFont and Skins.HandleButton",
+          "consumer": "Only own native button instances and fontstrings",
+          "storage_owner": "RAM presentation only; no ElvUI writes",
+          "capability": "Structural optional API; no addon-version equality requirement",
+          "freshness": "Current optional owner read during lazy UI creation",
+          "absence": "Native standalone controls/font fallback",
+          "native_owner_return": "ElvUI retains skin/profile ownership; no prototype hooks"
+        },
+        "explicit_windows_io": {
+          "producer": "User-invoked fixed own-file Windows x64 kernel32 operations through private FFI asm aliases",
+          "consumer": "Own report and bounded plain IO metrics; no native callback into Lua",
+          "storage_owner": "Own CREATE_NEW temporary file; own native buffer and OVERLAPPED, at most one outstanding request; own schema1 reports",
+          "capability": "Windows x64 FFI+validated32-byte ABI and fixed kernel32 functions; separate async/sync/cancel commands",
+          "freshness": "New explicit run; current APIs; immutable request buffer until terminal completion; no game state",
+          "absence": "ABSENT or UNTESTED without file; ambiguous/immediate completion is not observed-pending proof; IO/cleanup failures are FAIL",
+          "native_owner_return": "Windows owns pending IO until completion, including cancellation race. No early free; no blocking wait or off-main Lua. Closed/deleted file verified; pending VM-shutdown memory survives until process exit."
+        },
+        "persistent_probe": {
+          "producer": "User-invoked synthetic fixture from normally loaded original own SavedVariables",
+          "consumer": "Own persistent diagnostic envelope; no gameplay consumer",
+          "storage_owner": "LuaLab own schema1 fixture, fixed nonce-scoped data-only files outside addon install root",
+          "capability": "Windows x64 FFI; CREATE_NEW staging, explicit synchronous FlushFileBuffers, same-directory MoveFileExW/ReplaceFileW and backup",
+          "freshness": "Own token + generation + payload length/checksum + original values; original-loaded source before any file selection",
+          "absence": "Missing/0 byte selects legacy; future/corrupt/denied/pending preserve all data and stop; classic reports unavailable, no native call",
+          "native_owner_return": "Client retains real SV load/save. Probe files persist for explicit reload check, then exact byte-validated own cleanup; no directory deletion."
+        },
+        "target_geometry_diagnostics": {
+          "producer": "Explicit public UnitPosition(player/target), GetPlayerFacing and optional checked UnitDistanceSquared reads; own target/world event frame only while watching",
+          "consumer": "Own live view and manual expected-direction diagnostic report; no gameplay, WA or other addon consumer",
+          "storage_owner": "Own schema1 max6 scalar reports; absolute positions, player/target GUID and calibration baselines remain transient RAM and are discarded on stop",
+          "capability": "Per-function validation, exact finite position tuple/map and local-visibility guard; derived horizontal bearing from player body heading; manual labels distinguish computability from native axis calibration",
+          "freshness": "At most10Hz/60s/600samples/16marks; GUID and position reread guard; reset on target/world changes or unknown samples; own snapshots older than0.3s hidden. Native source internal age unknown; no persisted gameplay snapshot",
+          "absence": "Missing, invalid, invisible, map-mismatched, unstable or near-zero direction remains unknown; checked distance is consistency only. No fallback to nameplates, memory, roster-cache direction or attack-error inference",
+          "native_owner_return": "Stop/combat/hide/logout unregisters own events and drops live data/baselines. Original client controls movement, facing, camera, targeting, combat and normal persistence; no CVar or foreign addon changes"
+        },
+        "deep_wrath_observation": {
+          "producer": "Explicit public in-CLEU getter and legacy event arguments; at most8 allowlisted unit aura APIs, passive swing getter/own LoC, own short native timers",
+          "consumer": "Own bounded scalar diagnostic report only; no gameplay or other addon consumes data",
+          "storage_owner": "Own schema1/max6 reports; raw names/GUID/aura signatures/CLEU data transient RAM; unit maps cleared on stop",
+          "capability": "Per-function/payload and nil/arity contracts; native missing/partial remains ABSENT/UNTESTED; only deep_watch may observe combat",
+          "freshness": "Current CLEU handler; stable before/after legacy/native aura read and GUID; one unit/frame; local visibility; alias window0.05s. Own timers generation guarded",
+          "absence": "No fabricated direction/range or item ACK; no item/server request, shared EnableRangeCheck flag, network, IO, other addon hook or global VM change",
+          "native_owner_return": "Stop/hide/logout unregister own events, cancel own handles and invalidate late After. Client owns all combat, targeting, movement, UI and persistence; all other test modes retain combat stop"
+        }
+      }
     }
   },
   "acceptance": {
@@ -1262,7 +1649,7 @@
     "compatibility": "API/capability/data schemas, never equal addon release labels",
     "artifact_hashes": "reproducible test provenance only; not runtime version requirements"
   },
-  "scope": "16 own maintained products, their addon roots/modules and embedded shared libraries. External addons are boundaries only.",
+  "scope": "18 own maintained products, including standalone private Lua Lab diagnostics; external addons remain dependency boundaries.",
   "observed_at": "2026-12-09",
   "communication_edges": [
     {
@@ -1275,7 +1662,7 @@
       "from": "ElvUI_GRM",
       "to": "ElvUI_InspectData",
       "transport": "helyi callback/olvasás",
-      "contract": "UPDATE/METRIC/PROFESSIONS/REPORTED; releváns guild/GUID és friss, teljes snapshot; kész adatnál nincs új inspect"
+      "contract": "UPDATE/METRIC/PROFESSIONS és GetCharacter/GetMetric/GetProfessions natív archívum; guild/GUID/snapshot, eredeti timestamp, stabil teljes PvE megfigyelés; nincs új inspect. REPORTED külön csak olvasott nézet, nem natív note-írási forrás."
     },
     {
       "from": "ElvUI_GRM",
@@ -1387,7 +1774,7 @@
     }
   ],
   "external_boundaries": {
-    "ElvUI": "Natív fork UI/profil/font/skin; hard dependencyt tiszteletben tartjuk. A plugin mező az ElvDB-ben is lakhat, TOC-SV hiánya nem jelent RAM-only működést.",
+    "ElvUI": "Natív fork UI/profil/font/skin; hard dependencyt tiszteletben tartjuk. A plugin mező az ElvDB-ben is lakhat, TOC-SV hiánya nem jelent RAM-only működést. Opcionális AceSerializer iteratorDeserializeVersion1: a library a wire-parser gazdája, GuildDKP a korlátos RAM staging és végső pénzügyi alkalmazás gazdája; hiánykor eredeti protected fallback.",
     "DBM-Core/Cell/Merfin": "DBM encounter/pull/break; Cell frame/ready UI; Merfin lootkatalógus/media/WA API. Saját MRC és külső Cell ablak külön felület; az egyik nem bizonyítja a másikat.",
     "WeakAuras/LibGetFrame": "WA trigger/aura a WA-é; RUIS csak engedélyezett geometria. Védett embedded LGF fájlt/worker-t nem cserélünk vakon; kiválasztott LibStub minor és életciklus számít.",
     "PallyPower": "Jelenleg nincs külön telepített mappája; MRC privát PLPWR adapter megengedett. Ha elérhető, natív PallyPower elsőbbséget kap.",
@@ -1396,10 +1783,77 @@
   "runtime_contracts": {
     "InspectData": {
       "api": 3,
-      "metricPipeline": 1
+      "metricPipeline": 1,
+      "selfNativeBuild": 1,
+      "observationBundle": 1,
+      "capture_evidence_v1": {
+        "provider": "InspectData native queue/Read/Commit; explicit trusted native Commit input contract retained",
+        "consumer": "GearLens GS/GLS/compatibility/ranking and GRM native shared intake/write validation",
+        "storage_owner": "InspectDataDB.captureEvidence GUID -> packed proof bound to original encoded observation; runtime request serial/scope/generation. No foreign SV writes.",
+        "capability": "captureEvidenceVersion=1; IsCaptureVerified(record); raw captureVerified/captureKind/captureGeneration",
+        "freshness": "GUID/request token/current guild scope. Preserve request inventory evidence before or after talent-ready; repeated stable post-reply input plus native gems or matching inventory response. Changed equipment revokes proof across reload; identical notices retain it. Answered background work can yield after the native gap; superseding request requires its own inventory response.",
+        "failure_and_absence": "Unconfirmed/legacy packed rows remain history; scores unknown until confirmed. Existing provider without optional capability retains legacy API behavior; matching addon release labels not required.",
+        "native_owner_return": "Only native confirmed observations restore score publication; no second inspect queue or peer-report promotion."
+      },
+      "recent_foreign_v1": {
+        "capability": "recentForeignVersion=1; transientForeign on native non-guild records",
+        "storage_owner": "InspectData RAM only, max32 recent non-group foreign records, 300s from original confirmed capture; associated metrics/professions remain temporary.",
+        "producer": "Confirmed native Commit. Explicit trusted native input constructor contract retained.",
+        "consumer": "GearLens native/cached tooltip/GS/GLS; returning state C on retained lookup. GRM excludes transientForeign from automatic native note intake.",
+        "freshness": "GUID and guild/realm scope, fixed TTL not extended by reads. Actual gear change revokes quality; scope/expiry/capacity release input/temporary data.",
+        "failure_and_absence": "Expired or unverified input cannot score. No foreign SavedVariables, no new inspect queue and no native Guild Note promotion. Legacy provider without capability keeps its existing lifecycle.",
+        "native_owner_return": "Fresh current native observations restore quality; a later guild join needs a fresh guild observation."
+      }
     },
     "WhisperProvider": {
-      "api": 1
+      "api": 1,
+      "library_minor": 8,
+      "optional_capabilities": {
+        "helpArguments": 1,
+        "deliveryCallbacks": 1,
+        "catalogue": 1,
+        "documentationCatalog": 1,
+        "commandHelp": 1,
+        "structuredHelp": 1
+      },
+      "help_signature": "help(context, topic, optional_argument); old two-argument providers remain valid",
+      "outcome_completion": "optional callback after all queued chunks are successfully sent; enqueue success is not completion or server delivery ACK",
+      "queue": {
+        "maximum_messages": 32,
+        "outcome_ttl_seconds": 60,
+        "outcome_maximum_send_attempts": 3
+      },
+      "storage_owner": "business provider owns requests; shared registry and output queue remain RAM only",
+      "catalog_owner": "GRM SpecModel/Profile catalogs; Helper consumes read-only provider metadata",
+      "freshness": "queued help revalidates visibility/status and optional content stamp; Cell keyword/condition changes invalidate output",
+      "absence": "old ABI1 providers without new optional metadata still work; no foreign action takeover",
+      "documentation_catalog": {
+        "producer": "WhisperHelper docs/whisper-help.json, generated WhisperHelp.lua; reviewed public owner syntax",
+        "consumer": "BuildHelp/Catalogue only",
+        "storage": "RAM helpProviders, separate from executable providers",
+        "api": "RegisterHelp; no roots/execute/token/status/visibility callbacks accepted",
+        "absence": "Public command guides remain available without business providers. No foreign task takeover or SavedVariables writes.",
+        "recovery": "Visible native provider supersedes fallback; queued help rechecks selected provider identity.",
+        "freshness": "Static public syntax reviewed on owner changes; never snapshots private words, roster or active sessions."
+      },
+      "command_help": {
+        "api": "optional helpQuery(context,root,argument) -> public query or nil; diagnostics(context localOnly) -> local strings",
+        "owner": "native GRM Requests retains sender policy, native rights, request approval and note acknowledgement",
+        "storage": "RAM only; no foreign SavedVariables",
+        "failure": "read-only help before action checks; receiver native-right denial differs from sender policy rejection; stale roster index waits",
+        "recovery": "revalidated native roster restores sender membership; real false native rights continue to deny requests",
+        "transport": "up to five root module messages; normal topic/output batches default to three; queue remains 32"
+      },
+      "structured_help": {
+        "metadata": "helpMode='stream' optional; absent metadata preserves old topic paging",
+        "batch_limit": 16,
+        "queue_limit": 32,
+        "help_ttl_seconds": 30,
+        "explicit_pages": "legacy 2 content rows plus continuation; oversized topics also use consistent legacy pages",
+        "privacy": "every queued row revalidates the same provider/stamp guard",
+        "native_owner": "GRM Requests.ParseProfile/ProfileCommand prepare the existing profile schema; shortcuts never clear-all or write notes",
+        "grammar": "specs and GS accept an unambiguous whitespace or comma separator; Class, ranges, trailing input and canonical 31-byte limits remain enforced"
+      }
     },
     "RaidFailsPack": {
       "api": 1,
@@ -1408,9 +1862,89 @@
     },
     "GRMSharedObservation": {
       "api": 1,
-      "maximum_snapshot_age_seconds": 30,
+      "maximum_live_snapshot_age_seconds": 30,
       "active_build_only": true,
-      "native_inspect_talents_read": false
+      "native_inspect_talents_read": false,
+      "native_archive_states": [
+        "C",
+        "U"
+      ],
+      "archive_requires_live_unit": false,
+      "archive_keeps_observation_time": true,
+      "archive_never_overrides_newer_observations": true,
+      "peer_reports_to_native_notes": false,
+      "explicit_public_save_requires_expected_native_note": true,
+      "automatic_score_evidence": {
+        "storage_owner": "GRM own character profile: gearScoreEvidence/offGearScoreEvidence local only, excluded from peer projection",
+        "binding": "class/spec/gear fingerprint/talent fingerprint/raw GS/original detectedAt per neutral build slot",
+        "consumer": "Automatic BuildPublicNote projection and queued native write revalidation",
+        "failure": "Exclude unverified positive score plus associated spec from automatic projection; retain stored history and explicit manual saves. Fresh verified lower native values remain valid."
+      },
+      "transient_foreign": "IsNativeCaptureVerified rejects transientForeign independently of roster status. Retained outsider data never becomes automatic guild-note evidence through a later roster change."
+    },
+    "GuildDKPRaidLoot": {
+      "api": 1,
+      "global": "MortoizeGuildDKPRaidLootAPI",
+      "capabilities": {
+        "api": 1,
+        "context": 1,
+        "nativeRollOwner": 1,
+        "manualRollNotice": 1
+      },
+      "producer": "ElvUI_GuildDKP/RaidLootAPI.lua",
+      "consumers": [
+        "Mortoizes_RaidCooldowns/DKPLootBridge.lua (optional read-only adapter)",
+        "ElvUI/Modules/Misc/LootRoll.lua (nativeRollOwnerBridge=1)"
+      ],
+      "storage_owner": "GuildDKP owns policy/session/history; context and callbacks are RAM snapshots. Premade owns saved roster plans; no foreign SavedVariables writes.",
+      "context": "GetContext returns a copy: source PLANNED/ACTIVE/SIMULATION, status, guild/realm/raid size, selection key, policy revision, LM identity, native writer identity, desired/actual loot method and threshold, distribution, collection/settlement state, session and roles epoch.",
+      "freshness": "Consumer revalidates current guild, realm, raid size and plan/session identity; native writes revalidate current RL rights, roster GUID and native state. Roll intents bind exact roll ID/kind and expire or cancel on manual choice and terminal events.",
+      "ownership": "GetNativeRollHandling returns NONE/DKP/MANUAL without native side effects. ElvUI yields to DKP/MANUAL and notifies NotifyManualRoll before its native RollOnLoot. Only current authorized native owner writes; one Main Tank requires a validated secure user click.",
+      "absence": "Missing, old or failing optional provider preserves manual/native choice and saved Premade flags; absence never enables task takeover. Context does not overwrite the saved LM.",
+      "recovery": "Re-read optional capabilities and current context on refresh; callback tokens can unregister. Native owner resumes when compatible policy explicitly returns NONE; late/duplicate events cannot recreate cancelled intents.",
+      "versions": "API/capability values are independent of product versions; no matching release label requirement."
+    },
+    "RaidHelperTransport": {
+      "protocol": 2,
+      "prefix": "MRH2",
+      "wire_fragment_bytes": 128,
+      "maximum_body_bytes": 65536,
+      "maximum_queue_packets": 1024,
+      "packet_rate_per_second": 2,
+      "byte_rate_per_second": 360,
+      "packet_token_cap": 4,
+      "byte_token_cap": 720,
+      "local_storage": "Send descriptors, lanes, lifecycle/expiry tokens and partial transfers are RAM only; business SavedVariables/native Calendar owners unchanged.",
+      "scheduling": "Finish the active wire message. Up to four bounded transport-control messages; alternate ready business/page FIFO with ordinary sync bulk. Ready state-changing messages and page responses share FIFO order.",
+      "control_body_limit_bytes": 1024,
+      "queue_deadline_seconds": 120,
+      "response_idle_seconds": 120,
+      "export_idle_seconds": 120,
+      "response_wait_owner": "Final successful TARGETGET native API return; exact import token/page/scope. Native API return is local transport progress, not business or server ACK.",
+      "large_reply_kinds": [
+        "OWN_ACK",
+        "OWN_REJECT"
+      ],
+      "large_reply_admission": "WHISPER from the current public-event signup coordinator; actual reply still validates epoch, operationID, playerKey and digest.",
+      "freshness_and_failure": "Current scope/membership/private ACL, exact import/export owners and hard expiry before send/apply; bounded cancellation, failed admission rollback, error/absence retain unsent packet and exact native error, no duplicate acceptance.",
+      "compatibility": "Existing protocol2 framing and message payloads retained. Legacy receivers still lack large reply paging (previously these replies failed sender admission); existing working mixed peers remain valid. No matching product version requirement."
+    },
+    "GuildDKPCommDecoder": {
+      "api_version": 1,
+      "provider": "Managed mortoize/ElvUI fork, AceSerializer-3.0 optional iterator API; default protected Deserialize remains the grammar owner.",
+      "capability": [
+        "iteratorDeserializeVersion=1",
+        "iteratorDeserializeOwner==Deserialize",
+        "DeserializeIterator(iter,decodeString)"
+      ],
+      "consumer": "GuildDKP own CommDecode/BoundedComm/Runtime; only queued large native messages opt in. Current parser/default pointer identity is bound and rechecked.",
+      "storage_owner": "Only own queued RAM payload/coroutine/partial graph and numeric diagnostics until final original callback. Existing guild/account financial and native Officer Note owners unchanged.",
+      "wire": "Unchanged Ace revision1 and MORTGDKP2; library minor4, optional ABI1 and product release labels are distinct.",
+      "limits": "512KiB/raw24000token/32depth/16streams/2MiB buffered/32queue/2MiB queued; active worker counts until release.2048step/8192text-byte/2ms best-effort resume checkpoints, no hard native wall-time guarantee.",
+      "freshness": "Current book/simulation/registration/serializer/limits/source checked during progress and before final dispatch; Runtime keeps original native role/session/epoch/sequence/full-row guards. Private marker prevents untrusted prepared tuples.",
+      "failure_and_absence": "Missing/unknown/replaced/hooked optional provider uses original protected path; custom/config/small immediate route unchanged. Extra top values/hidden logical depth use compatibility fallback. Reset/cancel releases graph/thread; malformed recovery projection cannot partially publish drops/held state.",
+      "native_owner_return": "A compatible current provider enables own queued staging again; no foreign SV/note writes, peer data promotion or task takeover. No matching release version required.",
+      "acceptance": "Actual original/fork API parity, installer candidate+missing/returning reference provider, actual isolated fork and actual dependency ZIP peer, producer/consumer/source/ZIP/queue/reentry/GC/financial/recovery controls; native StabilityMonitor and raid/combat/ACK remain separate."
     },
     "ElvUI_Presentation": {
       "api": 1,
@@ -1457,7 +1991,1453 @@
       "native_only": "Unqualified; short callbacks yield no event and never read retained latest-event data.",
       "identity": "Current unit GUID is a read address binding; product owns pre/post query plus pull/world/roster epoch checks.",
       "compatibility": "API contract/minor and required methods; not matching addon release numbers.",
-      "remaining": "Current native contract/workload acceptance; later ordered aura service is a separate pilot."
+      "remaining": "Current native contract/workload acceptance; later ordered aura service is a separate pilot.",
+      "DBM_consumer": {
+        "contract": 1,
+        "minor": 1,
+        "state": "stateless",
+        "payload_owner": "DBM current raw callback",
+        "fallback": "exact supplied legacy tuple; native-only closed",
+        "storage_or_wire_change": false,
+        "proof": "D:\\WotLK\\Addons\\_Knowledge\\DBMWrathImplementation_20261217\\CI_VERIFICATION.json"
+      },
+      "DBM_geometry_display": {
+        "producer": "Optional UnitPosition; original GetPlayerMapPosition/DBM MapSizes and LibRangeCheck fallback",
+        "consumer": "DBM-owned group range display only; original public distance and boss/Arrow paths preserved",
+        "storage": "One lexical update context; no cross-update unit cache or SavedVariables",
+        "freshness": "Visible/existing GUID-bound current read; provider/origin checks; filter creates a new context",
+        "native_default": false,
+        "native_qualification": "Current-client provenance and complete workload pending",
+        "native_pilot": "Session-only opt-in or explicit alternating existing updates, max600/60s",
+        "probe_ownership": "DBM, private token/generation; no frame/timer/network/game control",
+        "helper_API1_minor1_unchanged": true,
+        "wire_or_foreign_storage_change": false,
+        "proof": "D:\\WotLK\\Addons\\_Knowledge\\DBMGeometryImplementation_20261217\\FINAL_VERIFICATION.json"
+      },
+      "supported_minors": [
+        1,
+        2
+      ],
+      "ordered_aura_extension": {
+        "api": 1,
+        "introduced_minor": 2,
+        "methods": [
+          "ReadAuraByIndex",
+          "CaptureUnitAuras"
+        ],
+        "producer": "Optional native C_UnitAuras index provider, local unit binding; consumer owns original whole-query legacy fallback",
+        "ownership": "Fresh caller-owned ordered common-field records; explicit caller coverage1..512; no shared retained cache/frames/timers/subscriptions",
+        "freshness": "GUID/existence/local visibility and getter references checked around synchronous request; staged partial output discarded",
+        "tuple_semantics": "No invented rank/consolidate/history/boss flags/absorb points; original public legacy tuple remains",
+        "current_native_and_performance_accepted": false
+      }
+    }
+  },
+  "luajit_lab_implementation_evidence": "_Knowledge/LuaLabImplementation_20261216/FINAL_VERIFICATION.json",
+  "development_candidates": {
+    "MortoizeLuaLab_wrathclassicapi": {
+      "product": "MortoizeLuaLab",
+      "repository": "mortoize/LuaLab-WOTLK",
+      "private": true,
+      "version": "0.6.0-RC1",
+      "commit": "daf08fcffa46f8ed0ca11e01652c0cab84e35259",
+      "branch": "feature/wrathclassicapi-probes",
+      "worktree": "C:\\Users\\LaszloKAISER\\.codex\\worktrees\\wrath-api\\LuaLab-WOTLK",
+      "package": "D:\\WotLK\\Addons\\MortoizeLuaLab\\Package\\0.6.0-RC1\\Candidate-daf08fc\\MortoizeLuaLab-0.6.0-RC1-candidate.zip",
+      "sha256": "3bee6fec9e64c46bdf2462752c87c64943299372eefc9324abe8fad0a93a1730",
+      "roots": [
+        "MortoizeLuaLab"
+      ],
+      "status": "installed_verified_diagnostic_candidate_scoped_native_results_recorded",
+      "installed": true,
+      "native_game_accepted": false,
+      "own_main_merged": false,
+      "release_created": false,
+      "all_payload_equals_Git": true,
+      "crc_and_manifest_SHA_verified": true,
+      "portable_tests": 224,
+      "runtime_engines": [
+        "lupa.lua51",
+        "lupa.luajit21"
+      ],
+      "CI": "https://github.com/mortoize/LuaLab-WOTLK/actions/runs/49805190311",
+      "proof": "_Knowledge/WrathAPIDeepResearch_20261216/FINAL_VERIFICATION.json",
+      "native_observations": "_Knowledge/LuaLabWrathAPI_20261216/NativeUserReports_20261216/OBSERVATIONS.json",
+      "native_acceptance_scope": "Enemy/friendly target direction and camera/runthrough accepted; friendly numeric /50 and explicit enemy/motion attestation. CLEU796/player delta24/sameGUID aliases11/native own timer observed. Melee near/far transition observed. LoC detail unavailable: retain legacy. No blanket production/raid/FPS acceptance.",
+      "target_geometry": {
+        "snapshot": "/ll target",
+        "watch": "/ll target watch",
+        "seconds": 60,
+        "max_Hz": 10,
+        "max_samples": 600,
+        "max_marks": 16
+      },
+      "installed_at_utc": "2026-12-16T13:15:07.629252+00:00",
+      "native_target_geometry_observations": "_Knowledge/WrathAPIDeepResearch_20261216/NATIVE_STATUS.json",
+      "native_target_geometry_observed_scope": "Accepted enemy/friendly4,camera/runthrough; friendly numeric /50, enemy/motion explicit user attestation",
+      "native_deep_observations": "_Knowledge/WrathAPIDeepResearch_20261216/NATIVE_STATUS.json",
+      "deep_observer": {
+        "snapshot": "/ll deep",
+        "watch": "/ll deep watch",
+        "seconds": 60,
+        "max_events": 4096,
+        "combat": "explicit passive mode only"
+      },
+      "research_proof": "_Knowledge/WrathAPIDeepResearch_20261216/RESEARCH_SUMMARY.json",
+      "target_geometry_native_accepted": true,
+      "latest_research_verification": "_Knowledge/WrathAPIDeepResearch_20261216/RESEARCH_CLOSURE_VERIFICATION.json"
+    },
+    "WeakAuras_wrathclassicapi": {
+      "branch": "feature/wrathclassicapi",
+      "source_and_actual_package_verified": true,
+      "user_native_acceptance": false,
+      "release_created": false,
+      "default_branch_merged": false,
+      "proof": "_Knowledge/AttackIndicatorNativeFix_20261217/FINAL_VERIFICATION.json",
+      "report": "_Knowledge/AttackIndicatorNativeFix_20261217/REPORT_HU.md",
+      "product": "WeakAuras-WotLK",
+      "repository": "mortoize/WeakAuras-WotLK",
+      "private": false,
+      "version": "2026.12.17-Mortoize-RC2",
+      "commit": "ab32685796d7cead594b0c1fed048ddeb448e389",
+      "package": "D:\\WotLK\\Addons\\_Releases\\ExternalForkRC_20261217\\WeakAuras-WotLK\\2026.12.17-Mortoize-RC2\\Candidate-ab32685\\WeakAuras-WotLK-2026.12.17-Mortoize-RC2.zip",
+      "sha256": "a93f900f0fa44f44317825894b7ca9f6a83366e8f3e64d553131b33357907837",
+      "runtime_files": 850,
+      "source_checks": 514,
+      "actual_ZIP_checks": 514,
+      "CI": "https://github.com/mortoize/WeakAuras-WotLK/actions/runs/49989248711",
+      "worktree": "C:/Users/LaszloKAISER/.codex/worktrees/wrath-wa/WeakAuras-WotLK",
+      "installed": true,
+      "previous_installed_commit": "6a2b7cb0d1001fb34170b548b6fd69d470683c99",
+      "installed_at_utc": "2026-12-17T06:13:25.860478+00:00",
+      "deployment_proof": "_Knowledge/AttackIndicatorNativeFix_20261217/INSTALLATION.json"
+    },
+    "WeakAuras_managed_private_auras": {
+      "branch": "feature/wrathclassicapi",
+      "source_and_actual_package_verified": true,
+      "user_native_acceptance": false,
+      "release_created": false,
+      "default_branch_merged": false,
+      "proof": "_Knowledge/AttackIndicatorNativeFix_20261217/FINAL_VERIFICATION.json",
+      "report": "_Knowledge/AttackIndicatorNativeFix_20261217/REPORT_HU.md",
+      "product": "WeakAuras-Auras-WOTLK",
+      "repository": "mortoize/WeakAuras-Auras-WOTLK",
+      "private": true,
+      "version": "0.2.0-RC4",
+      "commit": "d29d0a6df3dce4f56f22402c6adca98f168a59ae",
+      "package": "D:\\WotLK\\Addons\\_WeakAuras\\InstalledCollection\\Package\\0.2.0-RC4\\Candidate-d29d0a6\\WeakAuras-Auras-WOTLK-0.2.0-RC4.zip",
+      "sha256": "614fb62a214a3370f6d46cd4db7bf6b1ca15eee076ff4f2405541d507625d2ff",
+      "runtime_files": 25,
+      "exports": 23,
+      "displays": 2226,
+      "custom_sources": 4040,
+      "compiled_each_engine": 4040,
+      "original_UIDs_preserved": 2222,
+      "new_own_children": 4,
+      "source_real_codec_roundtrips": 46,
+      "actual_ZIP_real_codec_roundtrips": 46,
+      "source_and_actual_import_controller_cases_each": 84,
+      "source_and_actual_import_visual_cases_each": 70,
+      "source_collection_cases": 19,
+      "changed_aura_packages": [
+        "Mortoize's Attack Indicator",
+        "Merfin: Range Indicator"
+      ],
+      "installed": false,
+      "candidate_import_applied": false,
+      "exports_prepared_in_game": true,
+      "own_import": "D:\\WotLK\\Addons\\_WeakAuras\\InstalledCollection\\Package\\0.2.0-RC4\\Candidate-d29d0a6\\Exports\\mortoize-s-attack-indicator-79f2d63ec0\\mortoize-s-attack-indicator-79f2d63ec0-import.txt",
+      "exports_directory": "E:\\world of warcraft 3.3.5a hd\\_WeakAuraImports\\0.2.0-RC4_d29d0a6",
+      "CI": "https://github.com/mortoize/WeakAuras-Auras-WOTLK/actions/runs/49989631821",
+      "worktree": "C:/Users/LaszloKAISER/.codex/worktrees/wrath-wa/WeakAuras-Auras-WOTLK",
+      "tested_peer": {
+        "repository": "mortoize/WeakAuras-WotLK",
+        "commit": "ab32685796d7cead594b0c1fed048ddeb448e389",
+        "package_sha256": "a93f900f0fa44f44317825894b7ca9f6a83366e8f3e64d553131b33357907837",
+        "contract": "Capability/schema based; no runtime version lock"
+      },
+      "metadata_changes": "_Knowledge/AttackIndicatorNativeFix_20261217/REQUIREMENTS.json",
+      "own_import_game_path": "E:\\world of warcraft 3.3.5a hd\\_WeakAuraImports\\0.2.0-RC4_d29d0a6\\mortoize-s-attack-indicator-79f2d63ec0\\mortoize-s-attack-indicator-79f2d63ec0-import.txt"
+    },
+    "WrathAPI_helper_first_pass": {
+      "branch": "feature/wrath-api-helper",
+      "products": [
+        "LibMortoizeWrathAPI-1.0",
+        "WeakAuras-WotLK",
+        "Mortoizes_RaidFails",
+        "Mortoizes_RaidCooldowns"
+      ],
+      "implementation_authorized": true,
+      "user_native_acceptance": false,
+      "installed_by_this_task": true,
+      "scope": "Stateless shared helper/CLEU adapters and correctness; ordered aura-cache deferred.",
+      "proof": "_Knowledge/WrathHelperImplementation_20261217/FINAL_VERIFICATION.json",
+      "status": "installed_candidates_pending_user_native_acceptance",
+      "report": "_Knowledge/WrathHelperImplementation_20261217/REPORT_HU.md",
+      "candidates": [
+        {
+          "product": "LibMortoizeWrathAPI-1.0",
+          "repository": "mortoize/LibMortoizeWrathAPI-1.0",
+          "version": "0.1.0-RC1",
+          "commit": "9ca75539a9312aa93e0b2462e94a8124c6114f22",
+          "package": "D:\\WotLK\\Addons\\_Knowledge\\WrathHelperImplementation_20261217\\CIArtifacts\\LibMortoizeWrathAPI-1.0-9ca7553\\Candidate-9ca75539a931\\LibMortoizeWrathAPI-1.0-0.1.0-RC1.zip",
+          "sha256": "8405f02f99aeb802a590d29a557dea098b16f8c15464da3ef8e9137d1361cb51",
+          "payload_files": 5,
+          "CI_runs": [
+            50004605054
+          ],
+          "standalone_addon": false,
+          "branch": "feature/wrath-api-helper",
+          "worktree": "C:\\Users\\LaszloKAISER\\.codex\\worktrees\\wrath-helper\\LibMortoizeWrathAPI-1.0",
+          "source_and_actual_CI_package_verified": true,
+          "installed_by_this_task": false,
+          "user_native_accepted": false,
+          "default_branch_merged": false,
+          "release_created": false
+        },
+        {
+          "product": "WeakAuras-WotLK",
+          "repository": "mortoize/WeakAuras-WotLK",
+          "version": "2026.12.17-Mortoize-RC3",
+          "commit": "722b3dae9a8bbe670f8c61240c3e78fc0806d7ef",
+          "package": "D:\\WotLK\\Addons\\_Knowledge\\WrathHelperImplementation_20261217\\Packages\\WeakAuras-WotLK\\722b3dae9a8b\\WeakAuras-WotLK-2026.12.17-Mortoize-RC3.zip",
+          "sha256": "7193eec8f09dde9e3c78791cce7f14223991d26fa07f252f9f148613620ef325",
+          "payload_files": 855,
+          "CI_runs": [
+            50004036856,
+            50004037157,
+            50004036935
+          ],
+          "branch": "feature/wrath-api-helper",
+          "worktree": "C:\\Users\\LaszloKAISER\\.codex\\worktrees\\wrath-helper\\WeakAuras-WotLK",
+          "source_and_actual_CI_package_verified": true,
+          "installed_by_this_task": false,
+          "user_native_accepted": false,
+          "default_branch_merged": false,
+          "release_created": false
+        },
+        {
+          "product": "Mortoizes_RaidFails",
+          "repository": "mortoize/RaidFails-WOTLK",
+          "version": "0.10.8-RC3",
+          "commit": "d2c634dcbb3cc0f67398397e43fcacad3d6c31ea",
+          "package": "D:\\WotLK\\Addons\\_Knowledge\\WrathHelperImplementation_20261217\\Packages\\Mortoizes_RaidFails\\d2c634dcbb3c\\RaidFails-WOTLK-0.10.8-RC3.zip",
+          "sha256": "dad7727d9a1eb6ff9976834323189924aedb22f137f33cdd1527537ba3cb8694",
+          "payload_files": 214,
+          "CI_runs": [
+            50003894153
+          ],
+          "branch": "feature/wrath-api-helper",
+          "worktree": "C:\\Users\\LaszloKAISER\\.codex\\worktrees\\wrath-helper\\Mortoizes_RaidFails",
+          "source_and_actual_CI_package_verified": true,
+          "installed_by_this_task": false,
+          "user_native_accepted": false,
+          "default_branch_merged": false,
+          "release_created": false
+        },
+        {
+          "product": "Mortoizes_RaidCooldowns",
+          "repository": "mortoize/RaidCooldowns-WOTLK",
+          "version": "0.1.14-RC1",
+          "commit": "9ab3fe74199b130139c2ac8c07d8c9916d975441",
+          "package": "D:\\WotLK\\Addons\\_Knowledge\\WrathHelperImplementation_20261217\\Packages\\Mortoizes_RaidCooldowns\\9ab3fe74199b\\RaidCooldowns-WOTLK-0.1.14-RC1.zip",
+          "sha256": "86c860fea3a6c5bbf0c3c9899279a761d06b9fcb4aae39daf5b4e73e9d723db1",
+          "payload_files": 581,
+          "CI_runs": [
+            50003473141
+          ],
+          "branch": "feature/wrath-api-helper",
+          "worktree": "C:\\Users\\LaszloKAISER\\.codex\\worktrees\\wrath-helper\\Mortoizes_RaidCooldowns",
+          "source_and_actual_CI_package_verified": true,
+          "installed_by_this_task": false,
+          "user_native_accepted": false,
+          "default_branch_merged": false,
+          "release_created": false
+        }
+      ],
+      "native_game_or_FPS_accepted": false,
+      "upstream_operations": false,
+      "deployment_proof": "_Knowledge/WrathHelperImplementation_20261217/Deployment/INSTALLATION.json"
+    },
+    "DBM_WrathAPI_first_pass": {
+      "product": "DBM-Warmane",
+      "repository": "mortoize/DBM-Warmane",
+      "version": "2026.12.17-Mortoize-RC2",
+      "commit": "99b2cc50e72e09c7434d6205e288c1f0bb4fa87d",
+      "sha256": "179b6cc8fe624ce2ce75b458dd43ff65e1ccbc798984e90fbc267440c643ea72",
+      "package": "D:\\WotLK\\Addons\\_Knowledge\\DBMWrathImplementation_20261217\\CI_99b2cc50\\DBM-Warmane-2026.12.17-Mortoize-RC2.zip",
+      "branch": "feature/wrath-api-dbm",
+      "worktree": "C:/Users/LaszloKAISER/.codex/worktrees/wrath-dbm/DBM-Warmane",
+      "status": "installed_candidate_pending_user_native_acceptance",
+      "installed": true,
+      "roots": 36,
+      "files": 1519,
+      "installed_at_utc": "2026-12-17T09:41:06.391738+00:00",
+      "proof": "D:\\WotLK\\Addons\\_Knowledge\\DBMWrathImplementation_20261217\\Deployment\\INSTALLATION.json",
+      "user_accepted": false,
+      "default_branch_merged": false,
+      "release_created": false
+    },
+    "DBM_geometry_display": {
+      "product": "DBM-Warmane",
+      "repository": "mortoize/DBM-Warmane",
+      "version": "2026.12.17-Mortoize-RC3",
+      "commit": "af1d90d50bf842f627b897c7292bb36b55b21274",
+      "sha256": "bcc8312dced563c614699d8172b991dada9de17c3c7468c7d75c79c31a2dd52c",
+      "package": "D:\\WotLK\\Addons\\_Knowledge\\DBMGeometryImplementation_20261217\\CI_af1d90d5\\DBM-Warmane-2026.12.17-Mortoize-RC3.zip",
+      "branch": "feature/wrath-api-dbm",
+      "worktree": "C:/Users/LaszloKAISER/.codex/worktrees/wrath-dbm/DBM-Warmane",
+      "status": "installed_geometry_candidate_pending_user_native_acceptance",
+      "installed": true,
+      "roots": 36,
+      "files": 1521,
+      "installed_at_utc": "2026-12-17T10:09:57.134145+00:00",
+      "proof": "D:\\WotLK\\Addons\\_Knowledge\\DBMGeometryImplementation_20261217\\Deployment\\INSTALLATION.json",
+      "user_accepted": false,
+      "default_branch_merged": false,
+      "release_created": false,
+      "native_geometry_default": false,
+      "native_geometry_pilot": "explicit_session_or_bounded_existing_update_probe"
+    }
+  },
+  "planning_requirements": {
+    "luajit_file_migration_original_first_20261216": {
+      "schema": 1,
+      "date": "2026-12-16",
+      "source": "explicit user instruction in this conversation",
+      "scope": "Future file-backend migration planning for this WotLK addon ecosystem; not unrelated projects",
+      "original_instruction": "első indulásnál az eredeti fájlokat kell olvastni, hogy ne vesszenek el beállítások, csak utána tudunk váltani a saját írás/olvasásra (ha a saját fájljaink nincsenek/üresek)",
+      "mandatory": [
+        "Use the existing original owner-managed loader when own files are absent or zero-byte",
+        "Do not initialize fresh defaults before the original SavedVariables and its decoder are available",
+        "Switch only after complete copy/read-back/schema/scope/value verification and the required durability gate",
+        "Retain the original and recovery backup; migration must be restartable and respect revisions",
+        "Valid intentionally empty committed stores are authoritative; do not resurrect deleted data",
+        "Pending read, corrupted file, future schema and access failure are not missing/empty",
+        "Already-migrated missing stores require freshness-aware recovery, including reading original data"
+      ],
+      "recommendation": "Initially retain small settings/profile bindings in original SV; move only justified cold data/rebuildable caches",
+      "implementation_authorized": false,
+      "plan": "D:\\WotLK\\Addons\\_Knowledge\\LuaJITMigrationPlan_20261216\\LuaJIT-harmadik-kor-atallasi-terv-2026-12-16.json"
+    }
+  },
+  "accepted_development_history": {
+    "MortoizeLuaLab_async_io": {
+      "version": "0.2.0-RC1",
+      "status": "installed_test_candidate_pending_native_acceptance",
+      "branch": "feature/async-file-probe",
+      "commit": "084ed0e7504a48f365a8fa3f69c894fd1415da68",
+      "worktree": "C:\\Users\\LaszloKAISER\\.codex\\worktrees\\lu lab-async\\LuaLab-WOTLK",
+      "package": "D:\\WotLK\\Addons\\_Knowledge\\LuaLabAsyncProbe_20261216\\Candidate-084ed0e\\MortoizeLuaLab-0.2.0-RC1-candidate.zip",
+      "sha256": "988f501300c90c8f57ace704f90dc1b10112e71346274617edb64cd31b68bc2a",
+      "proof": "_Knowledge/LuaLabAsyncProbe_20261216/FINAL_VERIFICATION.json",
+      "validation": "64 portable tests on source and actual ZIP; Lua5.1/LuaJIT compile; real Windows host native IO; Linux+Windows CI success",
+      "native_wow_async_acceptance": false,
+      "release_created": false,
+      "main_commit": "597deb6cdc69e33e996f8660b372f1cded25fb2d",
+      "contract": "C:\\Users\\LaszloKAISER\\.codex\\worktrees\\lu lab-async\\LuaLab-WOTLK\\Development\\integration-architecture.json",
+      "published_product_contract_unchanged": true,
+      "native_observations": {
+        "schema": 1,
+        "recorded_at": "2026-12-16T07:40:31.244737+00:00",
+        "provenance": "three user-pasted native WoW reports",
+        "candidate_commit": "084ed0e7504a48f365a8fa3f69c894fd1415da68",
+        "report_ids": [
+          "2026-12-16T07:36:00Z/23",
+          "2026-12-16T07:36:19Z/24",
+          "2026-12-16T07:38:36Z/25"
+        ],
+        "counts": {
+          "PASS": 30,
+          "UNTESTED": 1,
+          "FAIL": 0
+        },
+        "native_async_roundtrip_passed": true,
+        "native_sync_roundtrip_passed": true,
+        "native_cleanup_passed_all_three": true,
+        "native_cancel_completion_race_observed": true,
+        "native_abort_observed": false,
+        "native_abort_status": "UNTESTED",
+        "report_set_complete": true,
+        "product_acceptance_explicitly_stated": false,
+        "proofs": {
+          "ASYNC.json": "5b711a2990afac63bc85ec3d0db2c7e5e38e92dca61e4f6cc5a46b3399d51cb1",
+          "SYNCFILE.json": "b95e718327e9902cfc88aee1de0aaae5accb255760e72e238d394fdd38f8e979",
+          "ASYNC_CANCEL.json": "8b46c5f6f83ff4a59b20c6ead611eeb5f53ab598ab4346d2b23f7a0b479071a6"
+        },
+        "planning_delta": "Windows x64 overlapped IO now observed in WoW; cold-data store remains a design, not an implemented product migration",
+        "not_established": [
+          "cold-disk and sustained workload latency",
+          "FlushFileBuffers/power-loss durability",
+          "actual addon memory/FPS gains",
+          "more than one outstanding operation",
+          "external persistent data-root permissions",
+          "native ERROR_OPERATION_ABORTED branch",
+          "native shutdown-pending branch",
+          "classic-client IO availability"
+        ],
+        "evidence": "_Knowledge/LuaLabAsyncProbe_20261216/NativeUserReports_20261216/OBSERVATIONS.json"
+      },
+      "accepted_release": {
+        "version": "0.2.0-RC1",
+        "commit": "4532fbfeca05d12032e725102e00ed7a6d688ff0",
+        "sha256": "893ebb999c0e256489ac7b2641b4405968db72cb16ee481389001c096990fa3c",
+        "published_payload_equals_accepted_candidate_and_installed": true,
+        "native_acceptance": "async/sync/cleanup/completion-race; abort unobserved",
+        "accepted_by": "User reports 23,24,25 and positive continuation",
+        "release_url": "https://github.com/mortoize/LuaLab-WOTLK/releases/tag/v0.2.0-RC1"
+      }
+    },
+    "LuaJITFirstPass_20261216": {
+      "at_utc": "2026-12-16T10:15:56.744892+00:00",
+      "scope": [
+        "mortoize/Auctions-WOTLK",
+        "mortoize/CarboniteRevisited-WOTLK",
+        "mortoize/RoleUISync-WOTLK",
+        "mortoize/GRM-WOTLK",
+        "mortoize/GuildDKP-WOTLK",
+        "mortoize/InspectData-WOTLK",
+        "mortoize/RaidFails-WOTLK",
+        "mortoize/DataStore-WOTLK",
+        "mortoize/RaidCooldowns-WOTLK",
+        "mortoize/GearLens-WOTLK",
+        "mortoize/RaidHelper-WOTLK",
+        "mortoize/RealmTools-WOTLK",
+        "mortoize/WotLK-RSA",
+        "mortoize/WeakAuras-WotLK",
+        "mortoize/LuaLab-WOTLK"
+      ],
+      "proof": "_Knowledge/LuaJITAcceptedPublication_20261216/FINAL_VERIFICATION.json",
+      "normal_user_operation_accepted": true,
+      "native_performance_claim": false
+    }
+  },
+  "accepted_releases": {
+    "LuaLab-0.2.0-RC1": {
+      "version": "0.2.0-RC1",
+      "commit": "4532fbfeca05d12032e725102e00ed7a6d688ff0",
+      "sha256": "893ebb999c0e256489ac7b2641b4405968db72cb16ee481389001c096990fa3c",
+      "published_payload_equals_accepted_candidate_and_installed": true,
+      "native_acceptance": "async/sync/cleanup/completion-race; abort unobserved",
+      "accepted_by": "User reports 23,24,25 and positive continuation",
+      "release_url": "https://github.com/mortoize/LuaLab-WOTLK/releases/tag/v0.2.0-RC1"
+    },
+    "LuaJITFirstPass_20261216": [
+      {
+        "slug": "Auctions-WOTLK",
+        "product": "Mortoizes_Auctions",
+        "version": "0.2.6-RC2",
+        "commit": "8d99fd4d5ab02fd4440c93c2f12a4948e2458af5",
+        "branch": "fix/accepted-release-links",
+        "worktree": "C:\\Users\\LaszloKAISER\\.codex\\worktrees\\luajit-release-metadata\\Auctions-WOTLK",
+        "package": "D:\\WotLK\\Addons\\Mortoizes_Auctions\\Package\\0.2.6-RC2\\GitHub\\Auctions-WOTLK-0.2.6-RC2.zip",
+        "sha256": "505f7fb824b0b39a268205f60b59f540a23679ae601c3f513608d8265c52a9a7",
+        "roots": [
+          "Mortoizes_Auctions",
+          "Mortoizes_Auctions_Documentation"
+        ],
+        "canonical_product": "Mortoizes_Auctions",
+        "canonical_repo": "D:\\WotLK\\Addons\\Development\\Mortoizes_Auctions",
+        "default_branch": "main",
+        "main_commit": "4d61b7aa345925b0c9726544e6f7041bb8bb1cd0",
+        "previous_installed_version": "0.2.5-RC2",
+        "previous_matching_packages": [
+          "D:\\WotLK\\Addons\\Mortoizes_Auctions\\Package\\Auctions-WOTLK-0.2.5-RC2.zip"
+        ],
+        "repository": "mortoize/Auctions-WOTLK",
+        "status": "user_accepted_own_default_merged_release_verified_branches_retired",
+        "native_client_accepted": false,
+        "release_created": false,
+        "proof": "_Knowledge/LuaJITAcceptedPublication_20261216/FINAL_VERIFICATION.json",
+        "validation": "Required source/actual-installer checks and changed-code behavior on Lua 5.1/LuaJIT; exact final GitHub CI and payload verification passed.",
+        "public_api_and_storage_ownership_unchanged": true,
+        "kind": "own",
+        "tag": "v0.2.6-RC2",
+        "original_feature_branch": "feature/luajit-runtime-kernels",
+        "original_feature_worktree": "C:\\Users\\LaszloKAISER\\.codex\\worktrees\\luajit-all\\Auctions-WOTLK",
+        "previous_version": "0.2.6-RC1",
+        "previous_release_already_published": true,
+        "previous_accepted_commit": "8f67f5cc1232f778526bd01b1f5ab6f58dc3b9fd",
+        "runtime_algorithm_unchanged": true,
+        "metadata_validate": "D:\\WotLK\\Addons\\_Knowledge\\LuaJITAcceptedPublication_20261216\\Auctions-WOTLK-metadata-validate.log",
+        "release": "https://github.com/mortoize/Auctions-WOTLK/releases/tag/v0.2.6-RC2",
+        "release_verified_at_utc": "2026-12-16T10:04:07.462326+00:00",
+        "prerelease": true,
+        "private": false,
+        "download_verification": "anonymous public asset",
+        "all_payload_equals_commit_after_declared_packaging": true,
+        "all_asset_sha256": {
+          "Auctions-WOTLK-0.2.6-RC2.zip": "505f7fb824b0b39a268205f60b59f540a23679ae601c3f513608d8265c52a9a7",
+          "build-manifest.json": "6b7bc0bc8f5f908f244b4673f3c4b93bec9341594e5396496ccf937c9f0a9ddd",
+          "integration-results.json": "f09cd5a1cb3b2875277c1eaf7774807a09fe591ed279d34b1495629575cfdd74",
+          "SHA256SUMS.txt": "9f4c0411256c1287b9257dec7e3dd80a8e9ff468b8c1065b29fc53eb8c3c9d34"
+        },
+        "user_acceptance": "normal operation of first installed cohort; runtime algorithm unchanged in metadata revision",
+        "production_file_migration": false,
+        "native_FPS_claim": false,
+        "deployed_by_this_verifier": false,
+        "native_acceptance_scope": "User accepted normal operation of the first installed cohort. No quantified FPS/full classical-client acceptance claimed."
+      },
+      {
+        "slug": "CarboniteRevisited-WOTLK",
+        "product": "ElvUI_CarboniteRevisited",
+        "version": "0.4.10-RC2",
+        "commit": "7bcaf9b8a23719a6d2529d6cd845d3dde9d9c4b0",
+        "branch": "fix/accepted-release-links",
+        "worktree": "C:\\Users\\LaszloKAISER\\.codex\\worktrees\\luajit-release-metadata\\CarboniteRevisited-WOTLK",
+        "package": "D:\\WotLK\\Addons\\ElvUI_CarboniteRevisited\\Package\\0.4.10-RC2\\GitHub\\CarboniteRevisited-WOTLK-0.4.10-RC2.zip",
+        "sha256": "08854cbffe24e2c09d0e0d94aa9e6a4b7e3648b642b3e1e7b7c71bc13badc4b0",
+        "roots": [
+          "ElvUI_CarboniteRevisited",
+          "ElvUI_CarboniteRevisited_Documentation",
+          "MCR_IndoorData",
+          "MCR_Items",
+          "MCR_Nodes"
+        ],
+        "canonical_product": "ElvUI_CarboniteRevisited",
+        "canonical_repo": "D:\\WotLK\\Addons\\Development\\ElvUI_CarboniteRevisited",
+        "default_branch": "main",
+        "main_commit": "061b5b8554af443494648f93c6be8df6fe8aeac2",
+        "previous_installed_version": "0.4.9-RC1",
+        "previous_matching_packages": [
+          "D:\\WotLK\\Addons\\ElvUI_CarboniteRevisited\\Package\\Local_20261214_LuaJITFix\\CarboniteRevisited-WOTLK-0.4.9-RC1.zip"
+        ],
+        "repository": "mortoize/CarboniteRevisited-WOTLK",
+        "status": "user_accepted_own_default_merged_release_verified_branches_retired",
+        "native_client_accepted": false,
+        "release_created": false,
+        "proof": "_Knowledge/LuaJITAcceptedPublication_20261216/FINAL_VERIFICATION.json",
+        "validation": "Required source/actual-installer checks and changed-code behavior on Lua 5.1/LuaJIT; exact final GitHub CI and payload verification passed.",
+        "public_api_and_storage_ownership_unchanged": true,
+        "kind": "own",
+        "tag": "v0.4.10-RC2",
+        "original_feature_branch": "feature/luajit-runtime-kernels",
+        "original_feature_worktree": "C:\\Users\\LaszloKAISER\\.codex\\worktrees\\luajit-all\\CarboniteRevisited-WOTLK",
+        "previous_version": "0.4.10-RC1",
+        "previous_release_already_published": true,
+        "previous_accepted_commit": "50f2230651ce23aa20151c1730e99d5a79cbea48",
+        "runtime_algorithm_unchanged": true,
+        "metadata_validate": "D:\\WotLK\\Addons\\_Knowledge\\LuaJITAcceptedPublication_20261216\\CarboniteRevisited-WOTLK-metadata-validate.log",
+        "release": "https://github.com/mortoize/CarboniteRevisited-WOTLK/releases/tag/v0.4.10-RC2",
+        "release_verified_at_utc": "2026-12-16T10:04:10.772372+00:00",
+        "prerelease": true,
+        "private": false,
+        "download_verification": "anonymous public asset",
+        "all_payload_equals_commit_after_declared_packaging": true,
+        "all_asset_sha256": {
+          "build-manifest.json": "5efdf0f7f1b9910351bc990973f7bbb44e54a6261b50187d3c1baf49848dc95f",
+          "CarboniteRevisited-WOTLK-0.4.10-RC2.zip": "08854cbffe24e2c09d0e0d94aa9e6a4b7e3648b642b3e1e7b7c71bc13badc4b0",
+          "integration-results.json": "0c04adfa4e2b73356cc2028fbffabb371502c153735b853a9e11dc71d74121c1",
+          "SHA256SUMS.txt": "5770a36ac3e07d1ddc6f7bcdcc4783a162829bf2406b87e81ea8d27efec42962"
+        },
+        "user_acceptance": "normal operation of first installed cohort; runtime algorithm unchanged in metadata revision",
+        "production_file_migration": false,
+        "native_FPS_claim": false,
+        "deployed_by_this_verifier": false,
+        "native_acceptance_scope": "User accepted normal operation of the first installed cohort. No quantified FPS/full classical-client acceptance claimed."
+      },
+      {
+        "slug": "RoleUISync-WOTLK",
+        "product": "RoleUISync",
+        "version": "0.4.25-RC2",
+        "commit": "054994d34de130007d0befc8a09bf2b0bf8a5967",
+        "branch": "fix/accepted-release-links",
+        "worktree": "C:\\Users\\LaszloKAISER\\.codex\\worktrees\\luajit-release-metadata\\RoleUISync-WOTLK",
+        "package": "D:\\WotLK\\Addons\\RoleUISync\\Package\\0.4.25-RC2\\GitHub\\RoleUISync-WOTLK-0.4.25-RC2.zip",
+        "sha256": "7f3e8c247d4ef4b43568e267be439e0189340e96ed04c6006b83a05436988a61",
+        "roots": [
+          "RoleUISync",
+          "RoleUISync_Documentation"
+        ],
+        "canonical_product": "RoleUISync",
+        "canonical_repo": "D:\\WotLK\\Addons\\Development\\RoleUISync",
+        "default_branch": "main",
+        "main_commit": "97585ef6882b794d30476ce95aadecba2a70160f",
+        "previous_installed_version": "0.4.24-RC1",
+        "previous_matching_packages": [
+          "D:\\WotLK\\Addons\\RoleUISync\\Package\\RoleUISync-WOTLK-0.4.24-RC1.zip"
+        ],
+        "repository": "mortoize/RoleUISync-WOTLK",
+        "status": "user_accepted_own_default_merged_release_verified_branches_retired",
+        "native_client_accepted": false,
+        "release_created": false,
+        "proof": "_Knowledge/LuaJITAcceptedPublication_20261216/FINAL_VERIFICATION.json",
+        "validation": "Required source/actual-installer checks and changed-code behavior on Lua 5.1/LuaJIT; exact final GitHub CI and payload verification passed.",
+        "public_api_and_storage_ownership_unchanged": true,
+        "kind": "own",
+        "tag": "v0.4.25-RC2",
+        "original_feature_branch": "feature/luajit-runtime-kernels",
+        "original_feature_worktree": "C:\\Users\\LaszloKAISER\\.codex\\worktrees\\luajit-all\\RoleUISync-WOTLK",
+        "previous_version": "0.4.25-RC1",
+        "previous_release_already_published": true,
+        "previous_accepted_commit": "777b471c214e9d50599c37d8a1c43a6063b25533",
+        "runtime_algorithm_unchanged": true,
+        "metadata_validate": "D:\\WotLK\\Addons\\_Knowledge\\LuaJITAcceptedPublication_20261216\\RoleUISync-WOTLK-metadata-validate.log",
+        "release": "https://github.com/mortoize/RoleUISync-WOTLK/releases/tag/v0.4.25-RC2",
+        "release_verified_at_utc": "2026-12-16T10:04:07.766221+00:00",
+        "prerelease": true,
+        "private": false,
+        "download_verification": "anonymous public asset",
+        "all_payload_equals_commit_after_declared_packaging": true,
+        "all_asset_sha256": {
+          "build-manifest.json": "8fc8ec2cc5ce85c83af852bcda1cb5cb79fe22f351eae349e62f1858005406c7",
+          "integration-results.json": "738b0ef9cb7696d1aacad78dd48adb77aaf1663ab05266d32772ac6a316a4f62",
+          "RoleUISync-WOTLK-0.4.25-RC2.zip": "7f3e8c247d4ef4b43568e267be439e0189340e96ed04c6006b83a05436988a61",
+          "SHA256SUMS.txt": "e20d9499659ab5342dffcaa3a07a3e68e06445d1b95963f6140abdc0761b0710"
+        },
+        "user_acceptance": "normal operation of first installed cohort; runtime algorithm unchanged in metadata revision",
+        "production_file_migration": false,
+        "native_FPS_claim": false,
+        "deployed_by_this_verifier": false,
+        "native_acceptance_scope": "User accepted normal operation of the first installed cohort. No quantified FPS/full classical-client acceptance claimed."
+      },
+      {
+        "slug": "GRM-WOTLK",
+        "product": "ElvUI_GRM",
+        "version": "2.9.5-RC2",
+        "commit": "c40e20a4e1b756b63599dcaf3c468cc712e7ac93",
+        "branch": "fix/accepted-release-links",
+        "worktree": "C:\\Users\\LaszloKAISER\\.codex\\worktrees\\luajit-release-metadata\\GRM-WOTLK",
+        "package": "D:\\WotLK\\Addons\\ElvUI_GRM\\Package\\2.9.5-RC2\\GitHub\\GRM-WOTLK-2.9.5-RC2.zip",
+        "sha256": "a85aee6aa6f3ca121049e3c2688f591410c1c56db64c2d599a2e22366454a51c",
+        "roots": [
+          "ElvUI_GRM",
+          "ElvUI_GRM_Documentation"
+        ],
+        "canonical_product": "ElvUI_GRM",
+        "canonical_repo": "D:\\WotLK\\Addons\\Development\\ElvUI_GRM",
+        "default_branch": "main",
+        "main_commit": "52e50bf3eeec6d810d0d7d8e1f462846387c870b",
+        "previous_installed_version": "2.9.4-RC2",
+        "previous_matching_packages": [
+          "D:\\WotLK\\Addons\\ElvUI_GRM\\Package\\GRM-WOTLK-2.9.4-RC2.zip"
+        ],
+        "repository": "mortoize/GRM-WOTLK",
+        "status": "user_accepted_own_default_merged_release_verified_branches_retired",
+        "native_client_accepted": false,
+        "release_created": false,
+        "proof": "_Knowledge/LuaJITAcceptedPublication_20261216/FINAL_VERIFICATION.json",
+        "validation": "Required source/actual-installer checks and changed-code behavior on Lua 5.1/LuaJIT; exact final GitHub CI and payload verification passed.",
+        "public_api_and_storage_ownership_unchanged": true,
+        "kind": "own",
+        "tag": "v2.9.5-RC2",
+        "original_feature_branch": "feature/luajit-runtime-kernels",
+        "original_feature_worktree": "C:\\Users\\LaszloKAISER\\.codex\\worktrees\\luajit-all\\GRM-WOTLK",
+        "previous_version": "2.9.5-RC1",
+        "previous_release_already_published": true,
+        "previous_accepted_commit": "e18a765f07f64da808b9c35c2bacb10762e5db4c",
+        "runtime_algorithm_unchanged": true,
+        "metadata_validate": "D:\\WotLK\\Addons\\_Knowledge\\LuaJITAcceptedPublication_20261216\\GRM-WOTLK-metadata-validate.log",
+        "release": "https://github.com/mortoize/GRM-WOTLK/releases/tag/v2.9.5-RC2",
+        "release_verified_at_utc": "2026-12-16T10:04:07.500266+00:00",
+        "prerelease": true,
+        "private": false,
+        "download_verification": "anonymous public asset",
+        "all_payload_equals_commit_after_declared_packaging": true,
+        "all_asset_sha256": {
+          "build-manifest.json": "65e3b459f8a3c032061cf32e91312062cce8c8669731105938edb33ce044cab6",
+          "GRM-WOTLK-2.9.5-RC2.zip": "a85aee6aa6f3ca121049e3c2688f591410c1c56db64c2d599a2e22366454a51c",
+          "integration-results.json": "ee7b5bbfe36b327c0dd0e54cc06e0f3cd8d5645293f298b8b3f30e539ce9266d",
+          "SHA256SUMS.txt": "ac870985efe9c7c818be15bb0f03ff16de2ece933edbd510deb5d12f62b84ef7"
+        },
+        "user_acceptance": "normal operation of first installed cohort; runtime algorithm unchanged in metadata revision",
+        "production_file_migration": false,
+        "native_FPS_claim": false,
+        "deployed_by_this_verifier": false,
+        "native_acceptance_scope": "User accepted normal operation of the first installed cohort. No quantified FPS/full classical-client acceptance claimed."
+      },
+      {
+        "slug": "GuildDKP-WOTLK",
+        "product": "ElvUI_GuildDKP",
+        "version": "0.16.4-RC2",
+        "commit": "1cb09101da479611a5157eb65a29bb39ae02a3ec",
+        "branch": "fix/accepted-release-links",
+        "worktree": "C:\\Users\\LaszloKAISER\\.codex\\worktrees\\luajit-release-metadata\\GuildDKP-WOTLK",
+        "package": "D:\\WotLK\\Addons\\ElvUI_GuildDKP\\Package\\0.16.4-RC2\\GitHub\\GuildDKP-WOTLK-0.16.4-RC2.zip",
+        "sha256": "9b120859649da210b04359556a3fabb0dd1aff7074e314ce5dac50e2e7572ba8",
+        "roots": [
+          "ElvUI_GuildDKP",
+          "ElvUI_GuildDKP_Documentation"
+        ],
+        "canonical_product": "ElvUI_GuildDKP",
+        "canonical_repo": "D:\\WotLK\\Addons\\Development\\ElvUI_GuildDKP",
+        "default_branch": "main",
+        "main_commit": "5e473a514bce87e9aa48a256df2eb3094c65dfab",
+        "previous_installed_version": "0.16.3-RC1",
+        "previous_matching_packages": [
+          "D:\\WotLK\\Addons\\ElvUI_GuildDKP\\Package\\GuildDKP-WOTLK-0.16.3-RC1.zip"
+        ],
+        "repository": "mortoize/GuildDKP-WOTLK",
+        "status": "user_accepted_own_default_merged_release_verified_branches_retired",
+        "native_client_accepted": false,
+        "release_created": false,
+        "proof": "_Knowledge/LuaJITAcceptedPublication_20261216/FINAL_VERIFICATION.json",
+        "validation": "Required source/actual-installer checks and changed-code behavior on Lua 5.1/LuaJIT; exact final GitHub CI and payload verification passed.",
+        "public_api_and_storage_ownership_unchanged": true,
+        "kind": "own",
+        "tag": "v0.16.4-RC2",
+        "original_feature_branch": "feature/luajit-runtime-kernels",
+        "original_feature_worktree": "C:\\Users\\LaszloKAISER\\.codex\\worktrees\\luajit-all\\GuildDKP-WOTLK",
+        "previous_version": "0.16.4-RC1",
+        "previous_release_already_published": true,
+        "previous_accepted_commit": "2b9575b0e144a1760c85a10e8f7e454a2042a4ce",
+        "runtime_algorithm_unchanged": true,
+        "metadata_validate": "D:\\WotLK\\Addons\\_Knowledge\\LuaJITAcceptedPublication_20261216\\GuildDKP-WOTLK-metadata-validate.log",
+        "release": "https://github.com/mortoize/GuildDKP-WOTLK/releases/tag/v0.16.4-RC2",
+        "release_verified_at_utc": "2026-12-16T10:04:14.456256+00:00",
+        "prerelease": true,
+        "private": false,
+        "download_verification": "anonymous public asset",
+        "all_payload_equals_commit_after_declared_packaging": true,
+        "all_asset_sha256": {
+          "build-manifest.json": "f70b26e7edfc0bb8dc44b46cf257b5643b6d957233c30dde7e2cb7eea167d200",
+          "GuildDKP-WOTLK-0.16.4-RC2.zip": "9b120859649da210b04359556a3fabb0dd1aff7074e314ce5dac50e2e7572ba8",
+          "integration-results.json": "e5349ef53fc5582c3ad2598d00133bee91b908a489f36e63f9a86eb6654a38e0",
+          "SHA256SUMS.txt": "35cb8755aa73079e2ac908aa34c7cec727d081bc047242710838a6d658233ce9"
+        },
+        "user_acceptance": "normal operation of first installed cohort; runtime algorithm unchanged in metadata revision",
+        "production_file_migration": false,
+        "native_FPS_claim": false,
+        "deployed_by_this_verifier": false,
+        "native_acceptance_scope": "User accepted normal operation of the first installed cohort. No quantified FPS/full classical-client acceptance claimed."
+      },
+      {
+        "slug": "InspectData-WOTLK",
+        "product": "ElvUI_InspectData",
+        "version": "0.4.16-RC2",
+        "commit": "0857bae7f85ed362514eccf4ddc6bdf13683fd28",
+        "branch": "fix/accepted-release-links",
+        "worktree": "C:\\Users\\LaszloKAISER\\.codex\\worktrees\\luajit-release-metadata\\InspectData-WOTLK",
+        "package": "D:\\WotLK\\Addons\\ElvUI_InspectData\\Package\\0.4.16-RC2\\GitHub\\InspectData-WOTLK-0.4.16-RC2.zip",
+        "sha256": "35801f8cb4f33b83ca8e1c57b710bb7e25d4c9db99a90f8de7022008d8ebb646",
+        "roots": [
+          "ElvUI_InspectData",
+          "ElvUI_InspectData_Documentation"
+        ],
+        "canonical_product": "ElvUI_InspectData",
+        "canonical_repo": "D:\\WotLK\\Addons\\Development\\ElvUI_InspectData",
+        "default_branch": "main",
+        "main_commit": "b6d97b1ccb64a89d7351f1ba2b028838ca242c6c",
+        "previous_installed_version": "0.4.15-RC3",
+        "previous_matching_packages": [
+          "D:\\WotLK\\Addons\\ElvUI_InspectData\\Package\\InspectData-WOTLK-0.4.15-RC3.zip"
+        ],
+        "repository": "mortoize/InspectData-WOTLK",
+        "status": "user_accepted_own_default_merged_release_verified_branches_retired",
+        "native_client_accepted": false,
+        "release_created": false,
+        "proof": "_Knowledge/LuaJITAcceptedPublication_20261216/FINAL_VERIFICATION.json",
+        "validation": "Required source/actual-installer checks and changed-code behavior on Lua 5.1/LuaJIT; exact final GitHub CI and payload verification passed.",
+        "public_api_and_storage_ownership_unchanged": true,
+        "kind": "own",
+        "tag": "v0.4.16-RC2",
+        "original_feature_branch": "feature/luajit-runtime-kernels",
+        "original_feature_worktree": "C:\\Users\\LaszloKAISER\\.codex\\worktrees\\luajit-all\\InspectData-WOTLK",
+        "previous_version": "0.4.16-RC1",
+        "previous_release_already_published": true,
+        "previous_accepted_commit": "0334504d2caed9c649c0e27395958cf3f42c977e",
+        "runtime_algorithm_unchanged": true,
+        "metadata_validate": "D:\\WotLK\\Addons\\_Knowledge\\LuaJITAcceptedPublication_20261216\\InspectData-WOTLK-metadata-validate.log",
+        "release": "https://github.com/mortoize/InspectData-WOTLK/releases/tag/v0.4.16-RC2",
+        "release_verified_at_utc": "2026-12-16T10:04:13.806572+00:00",
+        "prerelease": true,
+        "private": false,
+        "download_verification": "anonymous public asset",
+        "all_payload_equals_commit_after_declared_packaging": true,
+        "all_asset_sha256": {
+          "build-manifest.json": "b3fe8e614e04dca819412187110232c21067eb6cb552046e30e2a525d96bb3e3",
+          "InspectData-WOTLK-0.4.16-RC2.zip": "35801f8cb4f33b83ca8e1c57b710bb7e25d4c9db99a90f8de7022008d8ebb646",
+          "integration-results.json": "9aee2432b98e6e07e63e117a0951a3e72454e78d9e7eb1014770004ea34ef340",
+          "SHA256SUMS.txt": "9367e80dcbbbfe4ef95406c9fb1fa34b84c1e758b3ece79e529871345cd7a44e"
+        },
+        "user_acceptance": "normal operation of first installed cohort; runtime algorithm unchanged in metadata revision",
+        "production_file_migration": false,
+        "native_FPS_claim": false,
+        "deployed_by_this_verifier": false,
+        "native_acceptance_scope": "User accepted normal operation of the first installed cohort. No quantified FPS/full classical-client acceptance claimed."
+      },
+      {
+        "slug": "RaidFails-WOTLK",
+        "product": "Mortoizes_RaidFails",
+        "version": "0.10.3-RC2",
+        "commit": "2b505a327a4338c39211a1542b1938756fcff3c2",
+        "branch": "fix/accepted-release-links",
+        "worktree": "C:\\Users\\LaszloKAISER\\.codex\\worktrees\\luajit-release-metadata\\RaidFails-WOTLK",
+        "package": "D:\\WotLK\\Addons\\Mortoizes_RaidFails\\Package\\0.10.3-RC2\\GitHub\\RaidFails-WOTLK-0.10.3-RC2.zip",
+        "sha256": "69369a9478c2ea3802056fc7eb1763c98e7946118f33cb2de2547be79528e0df",
+        "roots": [
+          "Mortoizes_RaidFails",
+          "Mortoizes_RaidFails_Documentation",
+          "Mortoizes_RaidFails_EyeOfEternity",
+          "Mortoizes_RaidFails_ICC",
+          "Mortoizes_RaidFails_Naxxramas",
+          "Mortoizes_RaidFails_ObsidianSanctum",
+          "Mortoizes_RaidFails_Onyxia",
+          "Mortoizes_RaidFails_RubySanctum",
+          "Mortoizes_RaidFails_TrialOfTheCrusader",
+          "Mortoizes_RaidFails_Ulduar",
+          "Mortoizes_RaidFails_VaultOfArchavon"
+        ],
+        "canonical_product": "Mortoizes_RaidFails",
+        "canonical_repo": "D:\\WotLK\\Addons\\Development\\Mortoizes_RaidFails",
+        "default_branch": "main",
+        "main_commit": "25812f1735a1319ab16303bb7f94cf2de346fa57",
+        "previous_installed_version": "0.10.2-RC1",
+        "previous_matching_packages": [
+          "D:\\WotLK\\Addons\\Mortoizes_RaidFails\\Package\\RaidFails-WOTLK-0.10.2-RC1.zip"
+        ],
+        "repository": "mortoize/RaidFails-WOTLK",
+        "status": "user_accepted_own_default_merged_release_verified_branches_retired",
+        "native_client_accepted": false,
+        "release_created": false,
+        "proof": "_Knowledge/LuaJITAcceptedPublication_20261216/FINAL_VERIFICATION.json",
+        "validation": "Required source/actual-installer checks and changed-code behavior on Lua 5.1/LuaJIT; exact final GitHub CI and payload verification passed.",
+        "public_api_and_storage_ownership_unchanged": true,
+        "kind": "own",
+        "tag": "v0.10.3-RC2",
+        "original_feature_branch": "feature/luajit-runtime-kernels",
+        "original_feature_worktree": "C:\\Users\\LaszloKAISER\\.codex\\worktrees\\luajit-all\\RaidFails-WOTLK",
+        "previous_version": "0.10.3-RC1",
+        "previous_release_already_published": false,
+        "previous_accepted_commit": "16825b5f16f057609651cd1fe2520364049b23dd",
+        "runtime_algorithm_unchanged": true,
+        "metadata_validate": "D:\\WotLK\\Addons\\_Knowledge\\LuaJITAcceptedPublication_20261216\\RaidFails-WOTLK-metadata-validate.log",
+        "release": "https://github.com/mortoize/RaidFails-WOTLK/releases/tag/v0.10.3-RC2",
+        "release_verified_at_utc": "2026-12-16T10:04:14.046070+00:00",
+        "prerelease": true,
+        "private": false,
+        "download_verification": "anonymous public asset",
+        "all_payload_equals_commit_after_declared_packaging": true,
+        "all_asset_sha256": {
+          "build-manifest.json": "5df705e79da8a15aba3ea3a069728ad347bbd2001fdce1a5fe72b3e2220f09da",
+          "integration-results.json": "a48ec20073bcd94364381660001e55719d16bd4c9f2769c78a6c1346af4f2571",
+          "RaidFails-WOTLK-0.10.3-RC2.zip": "69369a9478c2ea3802056fc7eb1763c98e7946118f33cb2de2547be79528e0df",
+          "SHA256SUMS.txt": "db7d2663695731295de51adf59a89a00a99904842f334c02c0fad109ec736122"
+        },
+        "user_acceptance": "normal operation of first installed cohort; runtime algorithm unchanged in metadata revision",
+        "production_file_migration": false,
+        "native_FPS_claim": false,
+        "deployed_by_this_verifier": false,
+        "native_acceptance_scope": "User accepted normal operation of the first installed cohort. No quantified FPS/full classical-client acceptance claimed."
+      },
+      {
+        "slug": "DataStore-WOTLK",
+        "product": "DataStore-WOTLK",
+        "version": "0.2.3-RC2",
+        "commit": "fc5e6fcc5ac39a7d38682405de7e2a7638faf93f",
+        "branch": "fix/accepted-release-links",
+        "worktree": "C:\\Users\\LaszloKAISER\\.codex\\worktrees\\luajit-release-metadata\\DataStore-WOTLK",
+        "package": "D:\\WotLK\\Addons\\DataStore-WOTLK\\Package\\0.2.3-RC2\\GitHub\\DataStore-WOTLK-0.2.3-RC2.zip",
+        "sha256": "0ec4cf74b7aae501478fc079eea1a78beaf0bc9a92cea21c2ae08c34a7cb3e37",
+        "roots": [
+          "DataStore",
+          "DataStore-WOTLK_Documentation",
+          "DataStore_Achievements",
+          "DataStore_Auctions",
+          "DataStore_Characters",
+          "DataStore_Containers",
+          "DataStore_Crafts",
+          "DataStore_Currencies",
+          "DataStore_Inventory",
+          "DataStore_Mails",
+          "DataStore_Pets",
+          "DataStore_Quests",
+          "DataStore_Reputations",
+          "DataStore_Skills",
+          "DataStore_Spells",
+          "DataStore_Stats",
+          "DataStore_Talents"
+        ],
+        "canonical_product": "DataStore-WOTLK",
+        "canonical_repo": "D:\\WotLK\\Addons\\Development\\DataStore-WOTLK",
+        "default_branch": "main",
+        "main_commit": "f6d39a9788d988ae81fd197cb9783bb5539b8e60",
+        "previous_installed_version": "0.2.2-RC1",
+        "previous_matching_packages": [
+          "D:\\WotLK\\Addons\\DataStore-WOTLK\\Package\\Local_20261214_LuaJITFix\\DataStore-WOTLK-0.2.2-RC1.zip"
+        ],
+        "repository": "mortoize/DataStore-WOTLK",
+        "status": "user_accepted_own_default_merged_release_verified_branches_retired",
+        "native_client_accepted": false,
+        "release_created": false,
+        "proof": "_Knowledge/LuaJITAcceptedPublication_20261216/FINAL_VERIFICATION.json",
+        "validation": "Required source/actual-installer checks and changed-code behavior on Lua 5.1/LuaJIT; exact final GitHub CI and payload verification passed.",
+        "public_api_and_storage_ownership_unchanged": true,
+        "kind": "own",
+        "tag": "v0.2.3-RC2",
+        "original_feature_branch": "feature/luajit-runtime-kernels",
+        "original_feature_worktree": "C:\\Users\\LaszloKAISER\\.codex\\worktrees\\luajit-all\\DataStore-WOTLK",
+        "previous_version": "0.2.3-RC1",
+        "previous_release_already_published": true,
+        "previous_accepted_commit": "10d768ac68ea6223cf5ea1800280630abb077661",
+        "runtime_algorithm_unchanged": true,
+        "metadata_validate": "D:\\WotLK\\Addons\\_Knowledge\\LuaJITAcceptedPublication_20261216\\DataStore-WOTLK-metadata-validate.log",
+        "release": "https://github.com/mortoize/DataStore-WOTLK/releases/tag/v0.2.3-RC2",
+        "release_verified_at_utc": "2026-12-16T10:04:18.674243+00:00",
+        "prerelease": true,
+        "private": false,
+        "download_verification": "anonymous public asset",
+        "all_payload_equals_commit_after_declared_packaging": true,
+        "all_asset_sha256": {
+          "build-manifest.json": "ea2b1c6a8f802758f6cb9992f6d5e8f138498ce7c0fd305676bb90d4619990db",
+          "DataStore-WOTLK-0.2.3-RC2.zip": "0ec4cf74b7aae501478fc079eea1a78beaf0bc9a92cea21c2ae08c34a7cb3e37",
+          "integration-results.json": "b032afcce89d99cc099d75c8c426a4df325c52d7cbb07e040d17f527145da6c4",
+          "SHA256SUMS.txt": "2b15bbd834422606625c15d1b632e9d1b9d10f7a06c8d8ddc3f67f7b552703ed"
+        },
+        "user_acceptance": "normal operation of first installed cohort; runtime algorithm unchanged in metadata revision",
+        "production_file_migration": false,
+        "native_FPS_claim": false,
+        "deployed_by_this_verifier": false,
+        "native_acceptance_scope": "User accepted normal operation of the first installed cohort. No quantified FPS/full classical-client acceptance claimed."
+      },
+      {
+        "slug": "RaidCooldowns-WOTLK",
+        "product": "Mortoizes_RaidCooldowns",
+        "version": "0.1.11-RC2",
+        "commit": "5e5d7d131d1322ad5bb237cd568a89cbcf2e163c",
+        "branch": "fix/accepted-release-links",
+        "worktree": "C:\\Users\\LaszloKAISER\\.codex\\worktrees\\luajit-release-metadata\\RaidCooldowns-WOTLK",
+        "package": "D:\\WotLK\\Addons\\Mortoizes_RaidCooldowns\\Package\\0.1.11-RC2\\GitHub\\RaidCooldowns-WOTLK-0.1.11-RC2.zip",
+        "sha256": "9cade5708a31cb43e6f391602fd4af459d16eb881ac6b9a4905bc0d12865c9c7",
+        "roots": [
+          "Mortoizes_RaidCooldowns",
+          "Mortoizes_RaidCooldowns_AQ20",
+          "Mortoizes_RaidCooldowns_AQ40",
+          "Mortoizes_RaidCooldowns_AhnKahet",
+          "Mortoizes_RaidCooldowns_AzjolNerub",
+          "Mortoizes_RaidCooldowns_BWL",
+          "Mortoizes_RaidCooldowns_BlackTemple",
+          "Mortoizes_RaidCooldowns_Documentation",
+          "Mortoizes_RaidCooldowns_DrakTharon",
+          "Mortoizes_RaidCooldowns_EOE",
+          "Mortoizes_RaidCooldowns_ForgeofSouls",
+          "Mortoizes_RaidCooldowns_Gruul",
+          "Mortoizes_RaidCooldowns_Gundrak",
+          "Mortoizes_RaidCooldowns_HallsOfLightning",
+          "Mortoizes_RaidCooldowns_HallsOfReflection",
+          "Mortoizes_RaidCooldowns_HallsOfStone",
+          "Mortoizes_RaidCooldowns_Hyjal",
+          "Mortoizes_RaidCooldowns_ICC",
+          "Mortoizes_RaidCooldowns_Karazhan",
+          "Mortoizes_RaidCooldowns_MC",
+          "Mortoizes_RaidCooldowns_Magtheridon",
+          "Mortoizes_RaidCooldowns_NAXX",
+          "Mortoizes_RaidCooldowns_ONY",
+          "Mortoizes_RaidCooldowns_OS",
+          "Mortoizes_RaidCooldowns_OldStratholme",
+          "Mortoizes_RaidCooldowns_PitofSaron",
+          "Mortoizes_RaidCooldowns_RS",
+          "Mortoizes_RaidCooldowns_Serpentshrine",
+          "Mortoizes_RaidCooldowns_Sunwell",
+          "Mortoizes_RaidCooldowns_TOC",
+          "Mortoizes_RaidCooldowns_TheEye",
+          "Mortoizes_RaidCooldowns_TheNexus",
+          "Mortoizes_RaidCooldowns_TheOculus",
+          "Mortoizes_RaidCooldowns_TrialoftheChampion",
+          "Mortoizes_RaidCooldowns_ULDUAR",
+          "Mortoizes_RaidCooldowns_UtgardeKeep",
+          "Mortoizes_RaidCooldowns_UtgardePinnacle",
+          "Mortoizes_RaidCooldowns_VOA",
+          "Mortoizes_RaidCooldowns_VioletHold",
+          "Mortoizes_RaidCooldowns_Visual",
+          "Mortoizes_RaidCooldowns_ZG",
+          "Mortoizes_RaidCooldowns_ZulAman"
+        ],
+        "canonical_product": "Mortoizes_RaidCooldowns",
+        "canonical_repo": "D:\\WotLK\\Addons\\Development\\Mortoizes_RaidCooldowns",
+        "default_branch": "main",
+        "main_commit": "7c501562a4cc7a6ce470a111ffec897eb7c01562",
+        "previous_installed_version": "0.1.10-RC1",
+        "previous_matching_packages": [
+          "D:\\WotLK\\Addons\\Mortoizes_RaidCooldowns\\Package\\RaidCooldowns-WOTLK-0.1.10-RC1.zip"
+        ],
+        "repository": "mortoize/RaidCooldowns-WOTLK",
+        "status": "user_accepted_own_default_merged_release_verified_branches_retired",
+        "native_client_accepted": false,
+        "release_created": false,
+        "proof": "_Knowledge/LuaJITAcceptedPublication_20261216/FINAL_VERIFICATION.json",
+        "validation": "Required source/actual-installer checks and changed-code behavior on Lua 5.1/LuaJIT; exact final GitHub CI and payload verification passed.",
+        "public_api_and_storage_ownership_unchanged": true,
+        "kind": "own",
+        "tag": "v0.1.11-RC2",
+        "original_feature_branch": "feature/luajit-runtime-kernels",
+        "original_feature_worktree": "C:\\Users\\LaszloKAISER\\.codex\\worktrees\\luajit-all\\RaidCooldowns-WOTLK",
+        "previous_version": "0.1.11-RC1",
+        "previous_release_already_published": true,
+        "previous_accepted_commit": "cc50a52df14386b9e46f3015772225c9a69bcc59",
+        "runtime_algorithm_unchanged": true,
+        "metadata_validate": "D:\\WotLK\\Addons\\_Knowledge\\LuaJITAcceptedPublication_20261216\\RaidCooldowns-WOTLK-metadata-validate.log",
+        "release": "https://github.com/mortoize/RaidCooldowns-WOTLK/releases/tag/v0.1.11-RC2",
+        "release_verified_at_utc": "2026-12-16T10:04:28.318390+00:00",
+        "prerelease": true,
+        "private": false,
+        "download_verification": "anonymous public asset",
+        "all_payload_equals_commit_after_declared_packaging": true,
+        "all_asset_sha256": {
+          "build-manifest.json": "0bdd9ec35b3abebe7ca3efd63ad48dbee37842232b93f051f6fde4dee69cb5ee",
+          "integration-results.json": "4c6b254912590f4884722f86843462a4164fca0dd5983af1b7ce0108abf4d69e",
+          "RaidCooldowns-WOTLK-0.1.11-RC2.zip": "9cade5708a31cb43e6f391602fd4af459d16eb881ac6b9a4905bc0d12865c9c7",
+          "SHA256SUMS.txt": "a4039a14ab981c0db265c0cd35d89d1745844f7039f83070950a2f9175929f04"
+        },
+        "user_acceptance": "normal operation of first installed cohort; runtime algorithm unchanged in metadata revision",
+        "production_file_migration": false,
+        "native_FPS_claim": false,
+        "deployed_by_this_verifier": false,
+        "native_acceptance_scope": "User accepted normal operation of the first installed cohort. No quantified FPS/full classical-client acceptance claimed."
+      },
+      {
+        "product": "ElvUI_GearLens",
+        "repository": "mortoize/GearLens-WOTLK",
+        "version": "0.18.9-RC2",
+        "commit": "352a4712562578e7fd5aebc13d5ebe8c5ebf48c5",
+        "main_commit": "e373ac3b31ebe7912ea0180471a873ddea43caba",
+        "branch": "fix/accepted-release-links",
+        "worktree": "C:\\Users\\LaszloKAISER\\.codex\\worktrees\\luajit-release-metadata\\GearLens-WOTLK",
+        "package": "D:\\WotLK\\Addons\\ElvUI_GearLens\\Package\\0.18.9-RC2\\GitHub\\GearLens-WOTLK-0.18.9-RC2.zip",
+        "sha256": "8491213f28074da7a370d9917cd4f9c088a9733797e30a6a2a8d6cfaf8e91acb",
+        "roots": [
+          "ElvUI_GearLens",
+          "ElvUI_GearLens_Documentation"
+        ],
+        "native_client_accepted": false,
+        "release_created": false,
+        "status": "user_accepted_own_default_merged_release_verified_branches_retired",
+        "proof": "_Knowledge/LuaJITAcceptedPublication_20261216/FINAL_VERIFICATION.json",
+        "validation": "Required product and affected installer integration suites, real Lua5.1/LuaJIT compiler and changed-kernel behavior tests passed. Final GitHub CI and actual ZIP checks passed; no new native WoW acceptance claimed.",
+        "canonical_repo": "D:\\WotLK\\Addons\\Development\\ElvUI_GearLens",
+        "default_branch": "main",
+        "kind": "own",
+        "tag": "v0.18.9-RC2",
+        "original_feature_branch": "feature/luajit-reference-kernel",
+        "original_feature_worktree": "C:\\Users\\LaszloKAISER\\.codex\\worktrees\\luajit-wave1\\GearLens-WOTLK",
+        "previous_version": "0.18.9-RC1",
+        "previous_release_already_published": true,
+        "previous_accepted_commit": "52fb2a31063acc4f771a62325c8a325a72ef91e9",
+        "runtime_algorithm_unchanged": true,
+        "metadata_validate": "D:\\WotLK\\Addons\\_Knowledge\\LuaJITAcceptedPublication_20261216\\GearLens-WOTLK-metadata-validate.log",
+        "release": "https://github.com/mortoize/GearLens-WOTLK/releases/tag/v0.18.9-RC2",
+        "release_verified_at_utc": "2026-12-16T10:04:20.582899+00:00",
+        "prerelease": true,
+        "private": false,
+        "download_verification": "anonymous public asset",
+        "all_payload_equals_commit_after_declared_packaging": true,
+        "all_asset_sha256": {
+          "build-manifest.json": "2bc15254568dca2a6a8e5c96f752b21340012edd7712126b14c2d7667807a6e3",
+          "GearLens-WOTLK-0.18.9-RC2.zip": "8491213f28074da7a370d9917cd4f9c088a9733797e30a6a2a8d6cfaf8e91acb",
+          "integration-results.json": "ac2e70b3b2ca46c816cbf06acbd309b42549dfbc5986bea4f9304abfb654c887",
+          "SHA256SUMS.txt": "794ed4ebb54c9754c05b2dc3693c7e516049d0579ce1d655bc0a5cfbab436779"
+        },
+        "user_acceptance": "normal operation of first installed cohort; runtime algorithm unchanged in metadata revision",
+        "production_file_migration": false,
+        "native_FPS_claim": false,
+        "deployed_by_this_verifier": false,
+        "native_acceptance_scope": "User accepted normal operation of the first installed cohort. No quantified FPS/full classical-client acceptance claimed."
+      },
+      {
+        "product": "Mortoizes_RaidHelper",
+        "repository": "mortoize/RaidHelper-WOTLK",
+        "version": "0.1.6-RC1",
+        "commit": "35936c37b70fdc47571cc614e2a70426ceb389fe",
+        "main_commit": "88f792d2231e7646a5f6916bf64ec2567638cc1a",
+        "branch": "fix/accepted-release-links",
+        "worktree": "C:\\Users\\LaszloKAISER\\.codex\\worktrees\\luajit-release-metadata\\RaidHelper-WOTLK",
+        "package": "D:\\WotLK\\Addons\\Mortoizes_RaidHelper\\Package\\0.1.6-RC1\\GitHub\\RaidHelper-WOTLK-0.1.6-RC1.zip",
+        "sha256": "d42c03837e2e7f1af399ee8d2bd914b0590ffcf1710eae9d2be803997f55f6b9",
+        "roots": [
+          "Mortoizes_RaidHelper",
+          "Mortoizes_RaidHelper_Documentation"
+        ],
+        "native_client_accepted": false,
+        "release_created": false,
+        "status": "user_accepted_own_default_merged_release_verified_branches_retired",
+        "proof": "_Knowledge/LuaJITAcceptedPublication_20261216/FINAL_VERIFICATION.json",
+        "validation": "Required product and affected installer integration suites, real Lua5.1/LuaJIT compiler and changed-kernel behavior tests passed. Final GitHub CI and actual ZIP checks passed; no new native WoW acceptance claimed.",
+        "canonical_repo": "D:\\WotLK\\Addons\\Development\\Mortoizes_RaidHelper",
+        "default_branch": "main",
+        "kind": "own",
+        "tag": "v0.1.6-RC1",
+        "original_feature_branch": "feature/luajit-digest-kernel",
+        "original_feature_worktree": "C:\\Users\\LaszloKAISER\\.codex\\worktrees\\luajit-wave1\\RaidHelper-WOTLK",
+        "previous_version": "0.1.6-RC1",
+        "previous_release_already_published": false,
+        "previous_accepted_commit": "c8a5244efeb30b40cba87bada75d68e7e133839a",
+        "runtime_algorithm_unchanged": true,
+        "metadata_validate": "D:\\WotLK\\Addons\\_Knowledge\\LuaJITAcceptedPublication_20261216\\RaidHelper-WOTLK-metadata-validate.log",
+        "release": "https://github.com/mortoize/RaidHelper-WOTLK/releases/tag/v0.1.6-RC1",
+        "release_verified_at_utc": "2026-12-16T10:09:42.780214+00:00",
+        "prerelease": true,
+        "private": false,
+        "download_verification": "anonymous public asset",
+        "all_payload_equals_commit_after_declared_packaging": true,
+        "all_asset_sha256": {
+          "build-manifest.json": "ba0285aafb118fb41880f77a03766a8c9c1467a0782cb1d8e47982a060508ddf",
+          "integration-results.json": "269d7f2dea991cff9ebe95a7d7e6a11a2af2cb50972ef897af2c9dd4c8235a9e",
+          "RaidHelper-WOTLK-0.1.6-RC1.zip": "d42c03837e2e7f1af399ee8d2bd914b0590ffcf1710eae9d2be803997f55f6b9",
+          "SHA256SUMS.txt": "0e2985872329bbe2da944a264a5c822fcdc8fa40bf83b4dd27fbdf89040f3ff3"
+        },
+        "user_acceptance": "normal operation of first installed cohort; runtime algorithm unchanged in metadata revision",
+        "production_file_migration": false,
+        "native_FPS_claim": false,
+        "deployed_by_this_verifier": false,
+        "native_acceptance_scope": "User accepted normal operation of the first installed cohort. No quantified FPS/full classical-client acceptance claimed."
+      },
+      {
+        "slug": "RealmTools-WOTLK",
+        "product": "Mortoizes_RealmTools",
+        "version": "0.6.1-RC1",
+        "commit": "2646a510e4b8a6ac522a7f6a54e14955a8764510",
+        "branch": "feature/luajit-runtime-kernels",
+        "worktree": "C:\\Users\\LaszloKAISER\\.codex\\worktrees\\luajit-all\\RealmTools-WOTLK",
+        "package": "D:\\WotLK\\Addons\\Mortoizes_RealmTools\\Package\\0.6.1-RC1\\GitHub\\RealmTools-0.6.1-RC1.zip",
+        "sha256": "4647ed053a23d041232be34c301cb2db962c8597c0c9ef87988711f2d8702563",
+        "roots": [
+          "Mortoizes_RealmTools"
+        ],
+        "canonical_product": "Mortoizes_RealmTools",
+        "canonical_repo": "D:\\WotLK\\Addons\\Development\\Mortoizes_RealmTools",
+        "default_branch": "main",
+        "main_commit": "fb0741e9f39ea2e58b6ed6b7f40f4e18fc926123",
+        "generated_metadata_files": [
+          "Mortoizes_RealmTools/build-manifest.json"
+        ],
+        "previous_installed_version": "0.5.0-alpha1",
+        "previous_matching_packages": [
+          "D:\\WotLK\\Addons\\Mortoizes_RealmTools\\Package\\0.5.0-alpha1\\RealmTools-0.5.0-alpha1.zip"
+        ],
+        "repository": "mortoize/RealmTools-WOTLK",
+        "status": "user_accepted_own_default_merged_release_verified_branches_retired",
+        "native_client_accepted": false,
+        "release_created": false,
+        "proof": "_Knowledge/LuaJITAcceptedPublication_20261216/FINAL_VERIFICATION.json",
+        "validation": "Required source/actual-installer checks and changed-code behavior on Lua 5.1/LuaJIT; exact final GitHub CI and payload verification passed.",
+        "public_api_and_storage_ownership_unchanged": true,
+        "kind": "own",
+        "tag": "v0.6.1-RC1",
+        "release": "https://github.com/mortoize/RealmTools-WOTLK/releases/tag/v0.6.1-RC1",
+        "release_verified_at_utc": "2026-12-16T10:04:22.453676+00:00",
+        "prerelease": true,
+        "private": false,
+        "download_verification": "anonymous public asset",
+        "all_payload_equals_commit_after_declared_packaging": true,
+        "all_asset_sha256": {
+          "build-manifest.json": "d3bac0f1360a05826ef2425afccd3c7ffc9f830c03369b5459ca1cc5f647c222",
+          "RealmTools-0.6.1-RC1.zip": "4647ed053a23d041232be34c301cb2db962c8597c0c9ef87988711f2d8702563",
+          "SHA256SUMS.txt": "2c81299131be61d42ee70896e155271ebd201ee764d11f90b913be5622b8525a"
+        },
+        "user_acceptance": "normal operation of first installed cohort; runtime algorithm unchanged in metadata revision",
+        "production_file_migration": false,
+        "native_FPS_claim": false,
+        "deployed_by_this_verifier": false,
+        "native_acceptance_scope": "User accepted normal operation of the first installed cohort. No quantified FPS/full classical-client acceptance claimed."
+      },
+      {
+        "slug": "WotLK-RSA",
+        "product": "WotLK-RSA",
+        "version": "2026.12.16-Mortoize-RC1",
+        "commit": "ff251b56fe858380aac96c1e938bfd630eae9e30",
+        "branch": "fix/luajit-string-escape",
+        "worktree": "C:\\Users\\LaszloKAISER\\.codex\\worktrees\\luajit-all\\WotLK-RSA",
+        "package": "D:\\WotLK\\Addons\\_Releases\\ExternalForkRC_20261216\\WotLK-RSA\\2026.12.16-Mortoize-RC1\\WotLK-RSA-2026.12.16-Mortoize-RC1.zip",
+        "sha256": "e3cc9034851bc425ed0710c62d579d31523cb5f1d133ef563655c6b75ebce944",
+        "roots": [
+          "WotLK-RSA"
+        ],
+        "canonical_product": "WotLK-RSA",
+        "canonical_repo": "D:\\WotLK\\Addons\\Upstream\\WotLK-RSA",
+        "default_branch": "main",
+        "main_commit": "9d0beb09bca391f786fc8fd72f9d662269be66d5",
+        "previous_installed_version": "2026.12.13-RC1",
+        "previous_matching_packages": [
+          "D:\\WotLK\\Addons\\_Releases\\ExternalForkRC_20261213\\WotLK-RSA\\2026.12.13-RC1\\WotLK-RSA-Mortoize-2026.12.13-RC1.zip"
+        ],
+        "repository": "mortoize/WotLK-RSA",
+        "status": "user_accepted_own_default_merged_release_verified_branches_retired",
+        "native_client_accepted": false,
+        "release_created": false,
+        "proof": "_Knowledge/LuaJITAcceptedPublication_20261216/FINAL_VERIFICATION.json",
+        "validation": "Required source/actual-installer checks and changed-code behavior on Lua 5.1/LuaJIT; exact final GitHub CI and payload verification passed.",
+        "public_api_and_storage_ownership_unchanged": true,
+        "kind": "fork",
+        "tag": "v2026.12.16-Mortoize-RC1",
+        "release": "https://github.com/mortoize/WotLK-RSA/releases/tag/v2026.12.16-Mortoize-RC1",
+        "release_verified_at_utc": "2026-12-16T10:04:28.319749+00:00",
+        "prerelease": true,
+        "private": false,
+        "download_verification": "anonymous public asset",
+        "all_payload_equals_commit_after_declared_packaging": true,
+        "all_asset_sha256": {
+          "build-manifest.json": "807ed9c5313a8032aeebfb29c8558fc6ba6dc99e8baf0114c7264d6412cf720e",
+          "SHA256SUMS.txt": "35557f4e7493b7b8d36131450243925c17607388a1caae6a505689af633f3c4c",
+          "test-results.json": "69a9ce95ff8eee9cd43658ae10311cd4681405d14ba0ccc443fc4616b028758a",
+          "WotLK-RSA-2026.12.16-Mortoize-RC1.zip": "e3cc9034851bc425ed0710c62d579d31523cb5f1d133ef563655c6b75ebce944"
+        },
+        "user_acceptance": "normal operation of first installed cohort; runtime algorithm unchanged in metadata revision",
+        "production_file_migration": false,
+        "native_FPS_claim": false,
+        "deployed_by_this_verifier": false,
+        "native_acceptance_scope": "User accepted normal operation of the first installed cohort. No quantified FPS/full classical-client acceptance claimed."
+      },
+      {
+        "slug": "WeakAuras-WotLK",
+        "product": "WeakAuras-WotLK",
+        "version": "2026.12.16-Mortoize-RC1",
+        "commit": "4827ab3a010250e72a555b3a3d0704065f1417bf",
+        "branch": "feature/luajit-aura-filter-index",
+        "worktree": "C:\\Users\\LaszloKAISER\\.codex\\worktrees\\luajit-all\\WeakAuras-WotLK",
+        "package": "D:\\WotLK\\Addons\\_Releases\\ExternalForkRC_20261216\\WeakAuras-WotLK\\2026.12.16-Mortoize-RC1\\WeakAuras-WotLK-2026.12.16-Mortoize-RC1.zip",
+        "sha256": "df28ec7be969d94809a4eeb24c789addb5dc6aea685bc73c646310bd3130a5f2",
+        "roots": [
+          "WeakAuras",
+          "WeakAurasArchive",
+          "WeakAurasModelPaths",
+          "WeakAurasOptions",
+          "WeakAurasStopMotion",
+          "WeakAurasTemplates"
+        ],
+        "canonical_product": "WeakAuras-WotLK",
+        "canonical_repo": "D:\\WotLK\\Addons\\Upstream\\WeakAuras-WotLK",
+        "default_branch": "master",
+        "main_commit": "649acea0a9ded6d822ef3ce341efe2fd49ad39a0",
+        "previous_installed_version": "2026.12.13-RC1",
+        "previous_matching_packages": [
+          "D:\\WotLK\\Addons\\_Releases\\ExternalForkRC_20261213\\WeakAuras-WotLK\\2026.12.13-RC1\\WeakAuras-WotLK-Mortoize-2026.12.13-RC1.zip"
+        ],
+        "repository": "mortoize/WeakAuras-WotLK",
+        "status": "user_accepted_own_default_merged_release_verified_branches_retired",
+        "native_client_accepted": false,
+        "release_created": false,
+        "proof": "_Knowledge/LuaJITAcceptedPublication_20261216/FINAL_VERIFICATION.json",
+        "validation": "Required source/actual-installer checks and changed-code behavior on Lua 5.1/LuaJIT; exact final GitHub CI and payload verification passed.",
+        "public_api_and_storage_ownership_unchanged": true,
+        "kind": "fork",
+        "tag": "v2026.12.16-Mortoize-RC1",
+        "release": "https://github.com/mortoize/WeakAuras-WotLK/releases/tag/v2026.12.16-Mortoize-RC1",
+        "release_verified_at_utc": "2026-12-16T10:04:33.718278+00:00",
+        "prerelease": true,
+        "private": false,
+        "download_verification": "anonymous public asset",
+        "all_payload_equals_commit_after_declared_packaging": true,
+        "all_asset_sha256": {
+          "build-manifest.json": "c39e88f4f8a0ddcbfea2f400c1f86fbf5c4a7d0ee38000e1f97e8aadf1ae9d3b",
+          "SHA256SUMS.txt": "336fbe4066d59290c4bd6d4363a6f8a7177f3476e5bc0a3246fdfa169cbd6753",
+          "test-results.json": "f3fcab13c49f260d7a567cddf88a3752479b4a15cdb7eec598e0c51d0aaa2902",
+          "WeakAuras-WotLK-2026.12.16-Mortoize-RC1.zip": "df28ec7be969d94809a4eeb24c789addb5dc6aea685bc73c646310bd3130a5f2"
+        },
+        "user_acceptance": "normal operation of first installed cohort; runtime algorithm unchanged in metadata revision",
+        "production_file_migration": false,
+        "native_FPS_claim": false,
+        "deployed_by_this_verifier": false,
+        "native_acceptance_scope": "User accepted normal operation of the first installed cohort. No quantified FPS/full classical-client acceptance claimed."
+      },
+      {
+        "product": "MortoizeLuaLab",
+        "repository": "mortoize/LuaLab-WOTLK",
+        "version": "0.3.0-RC2",
+        "commit": "58768e9ef5e25693f5ac9e6cf8045feb5e0987d0",
+        "main_commit": "4532fbfeca05d12032e725102e00ed7a6d688ff0",
+        "branch": "feature/persistent-storage-probe",
+        "worktree": "C:\\Users\\LaszloKAISER\\.codex\\worktrees\\luajit-wave1\\LuaLab-WOTLK",
+        "package": "D:\\WotLK\\Addons\\MortoizeLuaLab\\Package\\0.3.0-RC2\\GitHub\\MortoizeLuaLab-0.3.0-RC2.zip",
+        "sha256": "eb2996ad54a65e91d0c754359a15f30d2c8db0c0a9156c396e1b12b4749ec15b",
+        "roots": [
+          "MortoizeLuaLab"
+        ],
+        "native_client_accepted": false,
+        "release_created": false,
+        "status": "user_accepted_own_default_merged_release_verified_branches_retired",
+        "proof": "_Knowledge/LuaJITAcceptedPublication_20261216/FINAL_VERIFICATION.json",
+        "validation": "82 portable source/actual ZIP tests; real Windows IO and known invalid-token recovery through installer; both CI jobs passed",
+        "native_functional_observations": "_Knowledge/LuaJITWave1_20261216/LuaLabRC2Fix/NATIVE_OBSERVATIONS.json",
+        "native_persist_and_reload_passes": 9,
+        "native_persist_and_reload_failures": 0,
+        "canonical_repo": "D:\\WotLK\\Addons\\Development\\MortoizeLuaLab",
+        "default_branch": "main",
+        "kind": "own",
+        "tested_runtime_commit": "f606ace7361d61a35d104d82b617b1c06bbb6911",
+        "tag": "v0.3.0-RC2",
+        "release": "https://github.com/mortoize/LuaLab-WOTLK/releases/tag/v0.3.0-RC2",
+        "release_verified_at_utc": "2026-12-16T10:04:24.839036+00:00",
+        "prerelease": true,
+        "private": true,
+        "download_verification": "authenticated private asset",
+        "all_payload_equals_commit_after_declared_packaging": true,
+        "all_asset_sha256": {
+          "build-manifest.json": "ff06eabde6b541f5ca4963a3e029d9a578b0ea7942d9df6726f189eaa7a8b3ef",
+          "MortoizeLuaLab-0.3.0-RC2.zip": "eb2996ad54a65e91d0c754359a15f30d2c8db0c0a9156c396e1b12b4749ec15b",
+          "MortoizeLuaLab-0.3.0-RC2.zip.sha256": "ee529bdc4508e62429679fb1e3ced53817b8a3bb1a943eceeadcc56122d99926"
+        },
+        "user_acceptance": "normal operation of first installed cohort; runtime algorithm unchanged in metadata revision",
+        "production_file_migration": false,
+        "native_FPS_claim": false,
+        "deployed_by_this_verifier": false,
+        "native_acceptance_scope": "User accepted normal operation of the first installed cohort. No quantified FPS/full classical-client acceptance claimed."
+      }
+    ]
+  },
+  "accepted_followup_releases": {
+    "LuaJITArchiveWriter_20261216": {
+      "repository": "mortoize/RaidFails-WOTLK",
+      "version": "0.10.4-RC1",
+      "tag": "v0.10.4-RC1",
+      "commit": "fd586453d89ef17be0ddc01fc3bec5b6ed1d2409",
+      "release": "https://github.com/mortoize/RaidFails-WOTLK/releases/tag/v0.10.4-RC1",
+      "package": "D:\\WotLK\\Addons\\Mortoizes_RaidFails\\Package\\0.10.4-RC1\\GitHub\\RaidFails-WOTLK-0.10.4-RC1.zip",
+      "sha256": "4618824dcc4b97e7891a773262a7a6d1151942c0439517edf2a340c1a573a642",
+      "roots": [
+        "Mortoizes_RaidFails",
+        "Mortoizes_RaidFails_EyeOfEternity",
+        "Mortoizes_RaidFails_ICC",
+        "Mortoizes_RaidFails_Naxxramas",
+        "Mortoizes_RaidFails_ObsidianSanctum",
+        "Mortoizes_RaidFails_Onyxia",
+        "Mortoizes_RaidFails_RubySanctum",
+        "Mortoizes_RaidFails_TrialOfTheCrusader",
+        "Mortoizes_RaidFails_Ulduar",
+        "Mortoizes_RaidFails_VaultOfArchavon",
+        "Mortoizes_RaidFails_Documentation"
+      ],
+      "prerelease": true,
+      "anonymous_public_asset_verified": true,
+      "at_utc": "2026-12-16T10:40:46.711378+00:00",
+      "runtime_Lua_equal_tested_5608d58": true,
+      "native_acceptance": "Explicit user all-ok message; detailed native timing/individual path counts not supplied.",
+      "pending_next_feature": "feature/luajit-streaming-file-export",
+      "status": "user_accepted_own_main_merged_integrated_CI_release_download_verified_branches_retired",
+      "normal_user_operation_accepted": true,
+      "proof": "_Knowledge/LuaJITArchiveWriterPublication_20261216/FINAL_VERIFICATION.json",
+      "quantified_native_performance_claim": false,
+      "game_full_classical_client_claim": false
+    },
+    "Mortoizes_RaidFails_luajit_wave3": {
+      "product": "Mortoizes_RaidFails",
+      "repository": "mortoize/RaidFails-WOTLK",
+      "version": "0.10.5-RC1",
+      "commit": "58b791997a2f5d3c33dfb61e66e81b662ca789d0",
+      "branch": "feature/luajit-streaming-file-export",
+      "worktree": "C:\\Users\\LaszloKAISER\\.codex\\worktrees\\luajit-wave3\\RaidFails-WOTLK",
+      "package": "D:\\WotLK\\Addons\\Mortoizes_RaidFails\\Package\\0.10.5-RC1\\Candidate-GitHub\\RaidFails-WOTLK-0.10.5-RC1.zip",
+      "sha256": "e0d3f7a9dc55f509123a997116123420e337cfff6fb66397cee66ca06e92adda",
+      "roots": [
+        "Mortoizes_RaidFails",
+        "Mortoizes_RaidFails_EyeOfEternity",
+        "Mortoizes_RaidFails_ICC",
+        "Mortoizes_RaidFails_Naxxramas",
+        "Mortoizes_RaidFails_ObsidianSanctum",
+        "Mortoizes_RaidFails_Onyxia",
+        "Mortoizes_RaidFails_RubySanctum",
+        "Mortoizes_RaidFails_TrialOfTheCrusader",
+        "Mortoizes_RaidFails_Ulduar",
+        "Mortoizes_RaidFails_VaultOfArchavon",
+        "Mortoizes_RaidFails_Documentation"
+      ],
+      "status": "merged_RC_published_branches_retired",
+      "native_game_accepted": false,
+      "own_main_merged": false,
+      "release_created": false,
+      "all_payload_equals_Git": true,
+      "crc_and_manifest_SHA_verified": true,
+      "verified_at_utc": "2026-12-16T11:02:19.932839+00:00",
+      "installed": true,
+      "published_product_ownership_unchanged": true,
+      "closure_proof": "_Knowledge/LuaJITClose_20261216/FINAL_VERIFICATION.json"
+    },
+    "ElvUI_GRM_luajit_wave3": {
+      "product": "ElvUI_GRM",
+      "repository": "mortoize/GRM-WOTLK",
+      "version": "2.9.6-RC1",
+      "commit": "eb6a1f1b84cf2fc47deccc9d58d45d852439865c",
+      "branch": "feature/luajit-json-string-writer",
+      "worktree": "C:\\Users\\LaszloKAISER\\.codex\\worktrees\\luajit-wave3\\GRM-WOTLK",
+      "package": "D:\\WotLK\\Addons\\ElvUI_GRM\\Package\\2.9.6-RC1\\Candidate-GitHub\\GRM-WOTLK-2.9.6-RC1.zip",
+      "sha256": "83e31623d042afd269af30b44cf6bee9105da852a05cd20d95dd68f7ffdf2454",
+      "roots": [
+        "ElvUI_GRM",
+        "ElvUI_GRM_Documentation"
+      ],
+      "status": "merged_RC_published_branches_retired",
+      "native_game_accepted": false,
+      "own_main_merged": false,
+      "release_created": false,
+      "all_payload_equals_Git": true,
+      "crc_and_manifest_SHA_verified": true,
+      "verified_at_utc": "2026-12-16T11:15:50.259830+00:00",
+      "installed": true,
+      "published_product_ownership_unchanged": true,
+      "closure_proof": "_Knowledge/LuaJITClose_20261216/FINAL_VERIFICATION.json"
+    },
+    "ElvUI_GuildDKP_luajit_wave4": {
+      "product": "ElvUI_GuildDKP",
+      "repository": "mortoize/GuildDKP-WOTLK",
+      "version": "0.16.5-RC1",
+      "commit": "83aa453b96ad84e54c889168c5159156b4618311",
+      "branch": "feature/luajit-config-byte-buffer",
+      "worktree": "C:\\Users\\LaszloKAISER\\.codex\\worktrees\\luajit-wave4\\GuildDKP-WOTLK",
+      "package": "D:\\WotLK\\Addons\\ElvUI_GuildDKP\\Package\\0.16.5-RC1\\Candidate-GitHub\\GuildDKP-WOTLK-0.16.5-RC1.zip",
+      "sha256": "1cc5f3d568461e0aecd3e378898b70068233cce0c698665a0619d79e9f71e2e8",
+      "roots": [
+        "ElvUI_GuildDKP",
+        "ElvUI_GuildDKP_Documentation"
+      ],
+      "status": "merged_RC_published_branches_retired",
+      "native_game_accepted": false,
+      "own_main_merged": false,
+      "release_created": false,
+      "all_payload_equals_Git": true,
+      "crc_and_manifest_SHA_verified": true,
+      "verified_at_utc": "2026-12-16T11:27:48.708837+00:00",
+      "ci": "https://github.com/mortoize/GuildDKP-WOTLK/actions/runs/49785799141",
+      "installed": true,
+      "installation_proof": "_Knowledge/LuaJITWave4_20261216/INSTALLATION.json",
+      "contract": {
+        "producer": "existing config serializer and input string",
+        "consumer": "ConfigPack/ConfigUnpack own byte buffer",
+        "storage_owner": "original config/preferences loader and explicit apply flow",
+        "capability": "own positive FFI uint8 buffer reserve/commit self-test",
+        "freshness": "per-call owned buffer, no cached personal input",
+        "absence": "original Lua5.1/buffer path",
+        "native_owner_return": "original schema/checksum/parser/size/permission/apply flow unchanged",
+        "foreign_memory_or_Dll_file_access": false
+      },
+      "published_product_ownership_unchanged": true,
+      "closure_proof": "_Knowledge/LuaJITClose_20261216/FINAL_VERIFICATION.json"
+    },
+    "ElvUI_CarboniteRevisited_minimap_services": {
+      "product": "ElvUI_CarboniteRevisited",
+      "repository": "mortoize/CarboniteRevisited-WOTLK",
+      "version": "0.4.11-RC1",
+      "commit": "8cdab96dd8628b1203a5c9d3cf5dc9b88b00b584",
+      "branch": "fix/carbonite-minimap-services",
+      "worktree": "C:\\Users\\LaszloKAISER\\.codex\\worktrees\\carbonite-minimap-services\\CarboniteRevisited-WOTLK",
+      "package": "D:\\WotLK\\Addons\\ElvUI_CarboniteRevisited\\Package\\0.4.11-RC1\\Candidate-GitHub\\CarboniteRevisited-WOTLK-0.4.11-RC1.zip",
+      "sha256": "88ccc4d379a486d6465ed08eed50a619517ca7c85d77dbbd6700b7b544105e72",
+      "roots": [
+        "ElvUI_CarboniteRevisited",
+        "MCR_Items",
+        "MCR_Nodes",
+        "MCR_IndoorData",
+        "ElvUI_CarboniteRevisited_Documentation"
+      ],
+      "status": "merged_RC_published_branches_retired",
+      "native_game_accepted": false,
+      "own_main_merged": false,
+      "release_created": false,
+      "all_payload_equals_Git": true,
+      "crc_and_manifest_SHA_verified": true,
+      "ci": "https://github.com/mortoize/CarboniteRevisited-WOTLK/actions/runs/49793479628",
+      "verified_at_utc": "2026-12-16T12:13:54.823032+00:00",
+      "installed": true,
+      "published_product_ownership_unchanged": true,
+      "native_adapter": {
+        "producer": "Native FrameXML instance/tracking/TimeManager state; ElvUI native hide/geometry requests",
+        "consumer": "Carbonite minimap header while MapMMButOwn=true",
+        "storage": "Existing ElvUI profile dock settings; no new SavedVariables or schema",
+        "capabilities": "Native Frame and child Button methods/events; native dropdown and difficulty state; no LuaJIT requirement",
+        "freshness": "Current native visibility events and profile; combat geometry deferred",
+        "absence": "Missing native control omitted and rediscovered by normal scan/events",
+        "return_of_owner": "Release restores native/ElvUI requested parent/anchors/scale/visibility; child callbacks/events untouched"
+      },
+      "proof": "_Knowledge/CarboniteMinimapFix_20261216/FINAL_VERIFICATION.json",
+      "closure_proof": "_Knowledge/LuaJITClose_20261216/FINAL_VERIFICATION.json"
     }
   },
   "embedded_libraries": {
@@ -1472,7 +3452,30 @@
       "runtime_addon_roots": [],
       "user_accepted": false,
       "release_created": false,
-      "installed": false
+      "installed": true,
+      "candidate_commit": "9ca75539a9312aa93e0b2462e94a8124c6114f22",
+      "version": "0.1.0-RC1",
+      "proof": "_Knowledge/WrathHelperImplementation_20261217/FINAL_VERIFICATION.json",
+      "installed_in": [
+        "WeakAuras-WotLK",
+        "Mortoizes_RaidFails",
+        "Mortoizes_RaidCooldowns",
+        "DBM-Warmane"
+      ],
+      "deployment_proof": "_Knowledge/WrathHelperImplementation_20261217/Deployment/INSTALLATION.json",
+      "deployment_proofs": [
+        "_Knowledge/WrathHelperImplementation_20261217/Deployment/INSTALLATION.json",
+        "D:\\WotLK\\Addons\\_Knowledge\\DBMWrathImplementation_20261217\\Deployment\\INSTALLATION.json"
+      ],
+      "development_candidate": {
+        "source_pin": "15905be1be891756861607235b7cf7ac5bd936b6",
+        "api": 1,
+        "minor": 2,
+        "version": "0.2.0-RC1",
+        "installed": false,
+        "user_accepted": false,
+        "separate_addon": false
+      }
     }
   }
 }

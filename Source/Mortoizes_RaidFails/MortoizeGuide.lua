@@ -9,11 +9,16 @@ function L:EnsureGuide()
  if InCombatLockdown and InCombatLockdown()then return false end
  self.guideState="loading"
  local ok,reason
- if LoadAddOn then
+ local owner=_G.MortoizesRaidFails
+ if type(owner)=="table"and type(owner.LoadOwnedAddOn)=="function"then
+  local success,value,err,native=owner:LoadOwnedAddOn(self.guideDataAddon)
+  if native and not success and not self.guideDataReady and LoadAddOn then success,value,err=pcall(LoadAddOn,self.guideDataAddon)end
+  ok=success and value;reason=success and err or value
+ elseif LoadAddOn then
   local success,value,err=pcall(LoadAddOn,self.guideDataAddon)
   ok=success and value;reason=success and err or value
  end
- if ok and self.guideDataReady then self.guideState="ready";self.guideError=nil;return true end
+ if self.guideDataReady then self.guideState="ready";self.guideError=nil;return true end
  self.guideState="error";self.guideError=tostring(reason or"MISSING");return false
 end
 local function page(code,id,title)

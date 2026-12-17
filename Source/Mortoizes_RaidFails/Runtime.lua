@@ -33,9 +33,17 @@ function M:MechanicUnits()
     for n=1,math.min(40,GetNumRaidMembers()) do add('raid'..n) end;add('player')
     live.units,live.tokens,live.unitAt=units,tokens,now;return units,tokens
 end
+function M:MechanicUnit(guid)
+    local resolve=rawget(_G,'UnitTokenFromGUID')
+    if type(resolve)=='function' then
+        local ok,unit=pcall(resolve,guid)
+        if ok and type(unit)=='string' and unit~='' and UnitGUID and UnitGUID(unit)==guid then return unit end
+    end
+    local units=self:MechanicUnits();return units[guid]
+end
 function M:MechanicRole(guid)
     local p,live,epoch=mechanicContext(self)
-    local units=self:MechanicUnits();local unit=units[guid]
+    local unit=self:MechanicUnit(guid)
     if not unit or not mechanicFresh(self,p,live,epoch,unit,guid) or UnitIsDeadOrGhost and UnitIsDeadOrGhost(unit) then return nil,'Role unavailable' end
     local result,via
     if GetPartyAssignment then local assigned=GetPartyAssignment('MAINTANK',unit);if assigned==true or assigned==1 then result,via=true,'Raid MAINTANK assignment' end end
@@ -76,9 +84,14 @@ function M:ReadMechanicTank(sourceGUID,tankNPC,at)
 end
 local defensives={[48707]=true,[48792]=true,[498]=true,[642]=true,[871]=true,[2565]=true,[12975]=true,[61336]=true,[22812]=true,[47585]=true,[19263]=true,[33206]=true,[47788]=true,[6940]=true}
 function M:MechanicDefensives(guid)
-    if not UnitBuff then return end
     local p,live,epoch=mechanicContext(self)
-    local units=self:MechanicUnits();local unit=units[guid];if not unit or not mechanicFresh(self,p,live,epoch,unit,guid) then return end
+    local unit=self:MechanicUnit(guid);if not unit or not mechanicFresh(self,p,live,epoch,unit,guid) then return end
+    if self.ReadDefensiveBuffs then
+        local result=self:ReadDefensiveBuffs(unit,defensives,function()return mechanicFresh(self,p,live,epoch,unit,guid)end)
+        if mechanicFresh(self,p,live,epoch,unit,guid) then return result end
+        return
+    end
+    if not UnitBuff then return end
     local result={}
     for n=1,40 do local name,_,_,_,_,_,expires,_,_,_,spell=UnitBuff(unit,n)
         if not name then break end
@@ -255,6 +268,10 @@ frame:RegisterEvent("PLAYER_LEAVING_WORLD")
 frame:RegisterEvent("ZONE_CHANGED_NEW_AREA")
 frame:RegisterEvent("RAID_INSTANCE_WELCOME")
 frame:RegisterEvent("RAID_ROSTER_UPDATE")
+-- Registration alone is not dispatch proof. Legacy notifications stay active;
+-- only an actually delivered modern callback uses this same guarded route.
+local groupEvents={GROUP_JOINED=true,GROUP_FORMED=true,GROUP_LEFT=true,GROUP_ROSTER_UPDATE=true}
+for event in pairs(groupEvents) do pcall(frame.RegisterEvent,frame,event) end
 frame:RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED")
 frame:RegisterEvent("PLAYER_DEAD")
 frame:RegisterEvent("PLAYER_ALIVE")
@@ -267,7 +284,7 @@ local function observeCombatLog(p,epoch,...)
 end
 frame:SetScript("OnEvent",function(_,event,...)
     if event=="PLAYER_ENTERING_WORLD" or event=="PLAYER_LEAVING_WORLD" or event=="ZONE_CHANGED_NEW_AREA" or event=="RAID_INSTANCE_WELCOME" then M:ResetMechanicContext()
-    elseif event=="RAID_ROSTER_UPDATE" then M:InvalidateMechanicUnits() end
+    elseif event=="RAID_ROSTER_UPDATE" or groupEvents[event] then M:InvalidateMechanicUnits() end
     if (event=="PLAYER_ENTERING_WORLD" or event=="PLAYER_LEAVING_WORLD") and M.ObserveRaidWorld then M:ObserveRaidWorld(event) end
     if event=="ADDON_LOADED" then
         local addon=...
@@ -287,7 +304,7 @@ frame:SetScript("OnEvent",function(_,event,...)
         local p,epoch=M.db.current,M.mechanicQueryEpoch
         if M.GetCombatLogEventInfo then observeCombatLog(p,epoch,M:GetCombatLogEventInfo(...))
         else observeCombatLog(p,epoch,...) end
-    elseif M.db and event=="RAID_ROSTER_UPDATE" and M.db.current then
+    elseif M.db and (event=="RAID_ROSTER_UPDATE" or groupEvents[event]) and M.db.current then
         if M.mechanicLive then M.mechanicLive.units=nil end
         for guid,name in pairs(M:Roster()) do M.db.current.roster[guid]=name end
     end
@@ -311,7 +328,11 @@ SLASH_MORTOIZESRAIDFAILS1="/mrf"
 SlashCmdList.MORTOIZESRAIDFAILS=function(msg)
     if not M.db then return end
     local cmd,arg=msg:match("^(%S*)%s*(.-)$")
-    if cmd=="start" then
+    if cmd=="wrath" then
+        if arg=="native" then M:SetNativeDefensiveAurasEnabled(true)
+        elseif arg=="legacy" then M:SetNativeDefensiveAurasEnabled(false) end
+        M:Print("/mrf wrath native | legacy | status: "..(M:IsNativeDefensiveAurasEnabled() and "native" or "legacy"))
+    elseif cmd=="start" then
         if InCombatLockdown() or not M:CanReview() then return end
         local supported=false;for _,r in pairs(M.rules) do if r.boss==arg then supported=true end end
         if not supported then M:Print(__m("/mrf start Halion|Mimiron|Jaraxxus|Champions|Emalon|GeneralVezax|Kel'Thuzad|Anub'arak_Coliseum"));return end

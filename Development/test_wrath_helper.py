@@ -161,8 +161,8 @@ assert(lib:GetContractVersion()==1);local status=lib:GetCapability('combatlog');
 
     def test_vendor_payload_is_exact_pinned_source_with_original_bootstrap(self):
         lock=json.loads((D/'wrath-helper-lock.json').read_text('utf-8'))
-        self.assertEqual('8a270fff4c4d6d269be722edecc1dfe3570c288d',lock['commit'])
-        self.assertEqual((1,1),(lock['api_version'],lock['minor']))
+        self.assertEqual('15905be1be891756861607235b7cf7ac5bd936b6',lock['commit'])
+        self.assertEqual((1,2),(lock['api_version'],lock['minor']))
         data=payload();self.assertEqual(5,len(lock['files']))
         for name,expected in lock['files'].items():
             self.assertEqual(expected,hashlib.sha256(data['Mortoizes_RaidFails/Libs/LibMortoizeWrathAPI-1.0/'+name]).hexdigest(),name)

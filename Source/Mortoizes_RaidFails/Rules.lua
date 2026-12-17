@@ -61,8 +61,12 @@ function M:EnsureRaidPack(key)
     if not descriptor then return nil,'Unknown raid module' end
     if self.loadingRaidModules[key] then return nil,'Raid module load already in progress' end
     self.loadingRaidModules[key]=true
-    local ok,loaded,why
-    if LoadAddOn then ok,loaded,why=pcall(LoadAddOn,descriptor.addon) else why='LoadAddOn unavailable' end
+    local ok,loaded,why,native
+    if self.LoadOwnedAddOn then ok,loaded,why,native=self:LoadOwnedAddOn(descriptor.addon)
+    elseif LoadAddOn then ok,loaded,why=pcall(LoadAddOn,descriptor.addon) else why='LoadAddOn unavailable' end
+    -- A loader may register then throw. Registration is authoritative, and a
+    -- legitimate native refusal is never retried as a second load operation.
+    if native and not ok and not self.raidPacks[key] and LoadAddOn then ok,loaded,why=pcall(LoadAddOn,descriptor.addon) end
     self.loadingRaidModules[key]=nil
     if self.raidPacks[key] then self.raidModuleErrors[key]=nil;return true end
     why=not ok and loaded or self.raidModuleErrors[key] or why or (loaded and 'Module did not register' or 'Load failed')

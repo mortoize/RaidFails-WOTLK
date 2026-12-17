@@ -1,5 +1,13 @@
 # Testing
 
+## 0.10.9-RC1: remaining Wrath capabilities and bounded aura pilot
+
+`python -X utf8 -B Development/test_wrath_backlog.py` exercises the actual complete TOC, runtime incident/classification, exports, owned UI build/detail rendering, pack/documentation loaders and native/legacy group callbacks under Lua5.1 and LuaJIT. It includes all14defensive IDs,40scan/8output bounds, ordering/duplicates, true empty data, partial/error/full legacy restart, GUID/pull/epoch/provider invalidation and same-arity incorrect shared CLEU results. Positive controls precede targeted detached-provider mutations.
+
+Set `MRF_WRATH_HELPER_ARCHIVE` to the actual installer; publication CI runs this suite and the existing helper suite from package bytes. API1/minor2 is embedded, but runtime compatibility remains method/contract-based, with complete legacy behavior when absent or partial. The session-only aura pilot is off by default: `/mrf wrath native`, `/mrf wrath legacy`, `/mrf wrath status`; reload resets it. Other narrow supported native adapters remain capability-selected. No global shim, aura-cache, new timer, LoC-based judgment, graph/wire/storage change or foreign state takeover is added.
+
+Whole incident host work measured the native table path as extra work at equal getter counts; this supports a qualification pilot, not native C/FPS acceptance. A current aura sample is current context, not proof it existed at the original combat-log timestamp. Native schema/cost/event/render acceptance remains a separate gate; no manual game test is required to continue the remaining implementation list.
+
 ## 0.10.8-RC3: callback-local shared helper and unit-query correctness
 
 `python -X utf8 -B Development/test_wrath_helper.py` loads the actual main TOC and LoD raid payloads on both real Lua5.1/LuaJIT engines. It checks standalone LibStub/API1 bootstrapping, partial/missing/error/stale provider fallback, full arity/nils, native-only rejection, nested and identical events, and role/threat/defensive GUID/pull/world/roster rebinds through actual incident/evidence consumers. Every527owned route is compared under legacy/native and five invalid-provider profiles, with identical full pull state and manual-review boundaries.

@@ -34,3 +34,8 @@ This is a feature-branch test candidate, not an accepted stable release.
 Reviewed with Mortoize ElvUI 7.01, `2026.12.17-Mortoize-RC4`, source `690863b950af8e8dbc40f799b5273ffed6795882`. Install all three ElvUI roots from the same package. `optionsNavigation=1` is optional: deep routes retain the product tree; absent/partial core uses the original native route. Release labels are not runtime compatibility gates.
 
 SavedVariables owners, GUID/snapshot freshness, inspect/score/Note guards, protocols and native operational panels are unchanged. Missing optional partners do not authorize a replacement data owner. Offline Lua5.1/LuaJIT and installer checks are separate from pending native font/scale/combat acceptance.
+## Wrath backlog candidate 0.10.9-RC1
+
+The optional shared API1/minor2 aura method is used only for explicit incident-demand reads. The existing HELPFUL/source-order40scan,14spell whitelist and8result limit remain. A true empty native result is valid; malformed/error/partial results restart the complete original legacy query, and changed unit/pull/epoch bindings return unknown. No observer-only control or geometry API creates raidwide responsibility or a penalty.
+
+Native defensive aura reads are a session-only qualification pilot, disabled by default after full incident host measurements showed extra work at equal reads. `/mrf wrath native` enables it until reload; `/mrf wrath legacy` disables it; `/mrf wrath status` prints the current mode. Other supported native spell-name, owned widget/LoD and actual group-event adapters retain legacy fallback. Historical pull rosters, review authority, codec, scheduler and MRC/DBM ownership remain unchanged.

@@ -327,6 +327,7 @@
 !/Source/Mortoizes_RaidFails/Libs/LibMortoizeWrathAPI-1.0/
 !/Source/Mortoizes_RaidFails/Libs/LibMortoizeWrathAPI-1.0/LibStub/
 !/Development/test_wrath_helper.py
+!/Development/test_wrath_backlog.py
 !/Development/wrath_helper_fixture.py
 !/Development/wrath-helper-lock.json
 !/Source/Mortoizes_RaidFails/WrathAPI.lua

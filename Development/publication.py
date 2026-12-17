@@ -120,6 +120,7 @@ def ci(repo=REPO):
     subprocess.run([sys.executable,'-X','utf8','-B',str(repo/'Development/test_file_export.py')],cwd=repo,env=env,check=True)
     env=dict(os.environ,MRF_WRATH_HELPER_ARCHIVE=str(repo/'dist'/result['asset']))
     subprocess.run([sys.executable,'-X','utf8','-B',str(repo/'Development/test_wrath_helper.py')],cwd=repo,env=env,check=True)
+    subprocess.run([sys.executable,'-X','utf8','-B',str(repo/'Development/test_wrath_backlog.py')],cwd=repo,env=env,check=True)
     print(json.dumps({'version':result['version'],'files':len(result['files']),'sha256':result['sha256']},indent=2))
 
 def dependencies(repo=REPO):

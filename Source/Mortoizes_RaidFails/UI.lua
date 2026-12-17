@@ -10,6 +10,14 @@ end
 local function __m(value) local L=_G["Mortoizes_RaidFails_DocumentationLocale"];return L and L:Source(value)or value end
 -- UI implementation stays in the original TOC entry for cached-client compatibility.
 local M=MortoizesRaidFails
+local function colorTexture(texture,...)
+    if M.WrathSetColor then return M:WrathSetColor(texture,...) end
+    return texture:SetTexture(...)
+end
+local function spellName(id)
+    if M.WrathSpellName then return M:WrathSpellName(id) end
+    return GetSpellInfo and GetSpellInfo(id)
+end
 function M:NotifyView(...)return self:Notify(...)end
 local U={fonts={},frames={}};M.UI=U
 local C={gold={215/255,181/255,109/255},blue={118/255,184/255,231/255},warning={225/255,191/255,117/255},good={134/255,206/255,155/255},bad={225/255,146/255,146/255}}
@@ -143,7 +151,7 @@ function M:Section(parent,key,title,x,y,w,h)
     point(f,parent,x,y,w,h);f:Show();f:SetBackdropColor(0,0,0,0);f:SetBackdropBorderColor(C.gold[1],C.gold[2],C.gold[3],1)
     point(f.caption,f,9,-8,w-18,18);f.caption:SetText(title)
     local e=elv();local bg=e and e.media and e.media.backdropcolor or {.125,.125,.125,1}
-    point(f.mask,f,5,-8,math.min(w-10,f.caption:GetStringWidth()+12),18);f.mask:SetTexture(bg[1],bg[2],bg[3],1)
+    point(f.mask,f,5,-8,math.min(w-10,f.caption:GetStringWidth()+12),18);colorTexture(f.mask,bg[1],bg[2],bg[3],1)
     return f
 end
 function M:HideSections(parent)
@@ -219,7 +227,7 @@ local function list(parent)
         for n=1,self.capacity do
             local row=self.rows[n]
             if not row then
-                row=CreateFrame("Button",nil,self);row.cells={};row.highlight=row:CreateTexture(nil,"BACKGROUND");row.highlight:SetAllPoints();row.highlight:SetTexture(unpack(C.blue));row.highlight:SetAlpha(0.16)
+                row=CreateFrame("Button",nil,self);row.cells={};row.highlight=row:CreateTexture(nil,"BACKGROUND");row.highlight:SetAllPoints();colorTexture(row.highlight,unpack(C.blue));row.highlight:SetAlpha(0.16)
                 row:SetScript("OnClick",function() if row.item and self.onClick then self.onClick(row.item) end end)
                 row:SetScript("OnEnter",function()
                     if not row.item then return end;row.highlight:Show()
@@ -227,7 +235,7 @@ local function list(parent)
                 end)
                 row:SetScript("OnLeave",function() if not row.selected then row.highlight:Hide() end;if GameTooltip then GameTooltip:Hide() end;if self.tooltipOwner==row then self.tooltipOwner=nil end end)
                 row.rule=row:CreateTexture(nil,"BORDER");row.rule:SetPoint("BOTTOMLEFT",0,0);row.rule:SetPoint("BOTTOMRIGHT",0,0);row.rule:SetHeight(1)
-                local e=elv();row.rule:SetTexture(unpack(e and e.media and e.media.bordercolor or {0,0,0,1}));row.rule:SetAlpha(.65);self.rows[n]=row
+                local e=elv();colorTexture(row.rule,unpack(e and e.media and e.media.bordercolor or {0,0,0,1}));row.rule:SetAlpha(.65);self.rows[n]=row
             end
             point(row,self,0,23+(n-1)*rowHeight,width-25,rowHeight-1)
             for j,col in ipairs(columns) do
@@ -451,7 +459,7 @@ end
 function M:DetailText(p,i,section)
     local lines={}
     if section=="EVIDENCE" then
-        for _,e in ipairs(i.evidence or {}) do local name=e.spellName or (e.spellId and GetSpellInfo and GetSpellInfo(e.spellId)) or tostring(e.spellId or "")
+        for _,e in ipairs(i.evidence or {}) do local name=e.spellName or (e.spellId and spellName(e.spellId)) or tostring(e.spellId or "")
             local amount=e.amount and " damage="..e.amount or e.healAmount and " healing="..e.healAmount or e.drained and " drained="..e.drained or ""
             lines[#lines+1]=self:PullTime(p,e.time).."  "..(e.event or "Observation").."  "..name.."\n"..(e.sourceName or e.sourceGUID or "?").." -> "..(e.destName or e.destGUID or "?")..amount..(e.outcome and " "..e.outcome or "")..(e.extraSpellId and " extraSpell="..e.extraSpellId or "")..(e.mechanic and '\n'..self:MechanicLabel(e.mechanic)..': '..e.mechanic.reason or '')
         end
@@ -619,7 +627,7 @@ function M:BuildUI()
         self.char.previousReviewGeometry={width=self.char.uiWidth,height=self.char.uiHeight};self.char.uiWidth=math.min(self.char.uiWidth or 760,760);self.char.uiHeight=math.min(self.char.uiHeight or 520,520);self.char.compactLayoutVersion=1
     end
     local width=math.max(480,math.min(self.char.uiWidth or 760,UIParent:GetWidth()-24));local height=math.max(420,math.min(self.char.uiHeight or 520,UIParent:GetHeight()-24))
-    local f=window("MortoizesRaidFailsWindow",width,height,"main");self.window=f;f:SetResizable(true);f:SetMinResize(480,420)
+    local f=window("MortoizesRaidFailsWindow",width,height,"main");self.window=f;f:SetResizable(true);if self.WrathSetResize then self:WrathSetResize(f,480,420) else f:SetMinResize(480,420) end
     f.resize=button(f,"/",20,function() end);f.resize:SetPoint("BOTTOMRIGHT",-4,4);f.resize:SetScript("OnMouseDown",function() f:StartSizing("BOTTOMRIGHT") end);f.resize:SetScript("OnMouseUp",function() f:StopMovingOrSizing();self:ReflowSidekick(f);self.char.uiWidth,self.char.uiHeight=f:GetWidth(),f:GetHeight() end)
     self.scopeLabel=label(f,"gold");self.scopeLabel:SetText(__m("Review scope"))
     self.scopeChoice=dropdown(f,"MortoizesRaidFailsScope",500,function() local values={};for _,p in ipairs(self:UIPulls()) do values[#values+1]={value=p.id,text=p.name.." | "..self:ModeText(p).." | "..p.result.." | "..self:PullTime(p).." | "..(p.epoch and p.epoch>0 and date and date("%m-%d %H:%M",p.epoch) or "DEMO")} end;return values end,function(id) for _,p in ipairs(self:UIPulls()) do if p.id==id then self:SetUIScope({p});break end end end)

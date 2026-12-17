@@ -1,3 +1,10 @@
+## 0.10.9-RC1 - 2026-12-17
+
+- Add a typed, source-ordered defensive aura demand adapter using shared API1/minor2, capped at40buffs, the existing14spell IDs and8results. Failed/partial native queries restart the full legacy scan; GUID/pull/epoch changes discard the result. No raid aura cache or incident-time claim is introduced.
+- Keep defensive aura reads legacy by default after whole incident host measurements showed extra native work at the same read counts. Explicit session pilot: `/mrf wrath native`; restore with `/mrf wrath legacy`, inspect with `/mrf wrath status`. The switch is not saved and resets on reload. Current native cost/contract acceptance remains pending.
+- Handle actual modern group notifications alongside the original roster event; preserve historical participants and guarded token resolution. Add narrow spell-name, own color/resize and own raid/documentation load adapters with exact legacy fallback and registration authority.
+- Reject same-arity incorrect shared CLEU results by full raw field equality. Preserve graph/archive/wire formats, cooperative scheduler, manual review and MRC/DBM task ownership; unsupported LoC/geometry information creates no automatic decisions.
+
 ## 0.10.8-RC3 - 2026-12-17
 
 - Re-read the shared combat-log capability on each callback and bypass the protected result-pack path when the provider is legacy. Missing/partial/failing capability still preserves the supplied tuple; late native install/removal recovers without cached failure or frame deduplication.

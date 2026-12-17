@@ -1,7 +1,7 @@
 {
   "addon": "Mortoizes_RaidFails",
   "repository": "mortoize/RaidFails-WOTLK",
-  "version": "0.10.8-RC3",
+  "version": "0.10.9-RC1",
   "previous_version": "0.10.7-RC1",
   "roots": [
     "Mortoizes_RaidFails",
@@ -387,6 +387,9 @@
     ],
     [
       "Development/test_wrath_helper.py"
+    ],
+    [
+      "Development/test_wrath_backlog.py"
     ]
   ],
   "ci_dependencies": [
@@ -397,7 +400,7 @@
     }
   ],
   "dependency_addons": [],
-  "release_notes": "Embedded LibMortoizeWrathAPI API1/minor1; callback-local CLEU adapter with complete legacy fallback and native-only disabled. Guard role/threat/defensive query GUID/pull/epoch freshness and drop empty ingress. No aura cache, wire or SavedVariables change; native game/performance acceptance pending.",
+  "release_notes": "Typed incident-demand defensive aura read with complete legacy fallback and GUID/pull/epoch guards; real modern group notifications retain legacy listeners, narrow spell/owned widget and LoD adapters. Complete same-arity CLEU equality. No raid aura cache, LoC-based decisions, wire/storage/scheduler or owner change. Native current-build/performance acceptance remains separate.",
   "previous_local_candidate": "0.10.0-RC2",
   "integration": {
     "required": true,

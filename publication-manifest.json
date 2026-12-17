@@ -56,6 +56,7 @@
     "Development/test_raid_runs.py",
     "Development/test_release_integration_gate.py",
     "Development/test_terminology_layout.py",
+    "Development/test_wrath_backlog.py",
     "Development/test_wrath_helper.py",
     "Development/tests/cleu335.lua",
     "Development/tests/export_before.lua",

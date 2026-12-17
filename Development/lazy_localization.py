@@ -81,6 +81,19 @@ local function page(code,id,title)
   rawset(t,"text",value);return value
  end})
 end''']
+    if addon == 'Mortoizes_RaidFails':
+        stub[-1] = stub[-1].replace(''' if LoadAddOn then
+  local success,value,err=pcall(LoadAddOn,self.guideDataAddon)
+  ok=success and value;reason=success and err or value
+ end''', ''' local owner=_G.MortoizesRaidFails
+ if type(owner)=="table"and type(owner.LoadOwnedAddOn)=="function"then
+  local success,value,err,native=owner:LoadOwnedAddOn(self.guideDataAddon)
+  if native and not success and not self.guideDataReady and LoadAddOn then success,value,err=pcall(LoadAddOn,self.guideDataAddon)end
+  ok=success and value;reason=success and err or value
+ elseif LoadAddOn then
+  local success,value,err=pcall(LoadAddOn,self.guideDataAddon)
+  ok=success and value;reason=success and err or value
+ end''').replace('if ok and self.guideDataReady then', 'if self.guideDataReady then')
     data = ['-- Generated complete help bodies; only LoadAddOn parses this file.', prefix,
             'local factories={}']
     for code, chapters in pages.items():
