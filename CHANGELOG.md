@@ -1,5 +1,11 @@
 ## 0.10.9-RC1 - 2026-12-17
 
+## 0.10.10-RC1 — 2026-12-26
+
+- Repair audited Hungarian authoring text; preserve original English game names, technical tokens and user/native data.
+- Verify actual locale routes in Lua 5.1 and LuaJIT; reject stale reviewed translations and invalid extraction bindings where a catalog is used.
+- Native rendering and live raid/server acceptance remain separate.
+
 - Add a typed, source-ordered defensive aura demand adapter using shared API1/minor2, capped at40buffs, the existing14spell IDs and8results. Failed/partial native queries restart the full legacy scan; GUID/pull/epoch changes discard the result. No raid aura cache or incident-time claim is introduced.
 - Keep defensive aura reads legacy by default after whole incident host measurements showed extra native work at the same read counts. Explicit session pilot: `/mrf wrath native`; restore with `/mrf wrath legacy`, inspect with `/mrf wrath status`. The switch is not saved and resets on reload. Current native cost/contract acceptance remains pending.
 - Handle actual modern group notifications alongside the original roster event; preserve historical participants and guarded token resolution. Add narrow spell-name, own color/resize and own raid/documentation load adapters with exact legacy fallback and registration authority.

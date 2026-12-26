@@ -337,3 +337,8 @@
 !/Source/Mortoizes_RaidFails/Libs/LibMortoizeWrathAPI-1.0/THIRD_PARTY.json
 !/Source/Mortoizes_RaidFails/Libs/LibMortoizeWrathAPI-1.0/LibStub/LibStub.lua
 !/Development/WRATH_HELPER_REVIEW_HU.md
+
+# Reviewed Hungarian localization regression inputs.
+!/Development/hungarian_review.py
+!/Development/test_hungarian_review.py
+!/docs/hungarian-review.json

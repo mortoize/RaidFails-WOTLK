@@ -1,0 +1,221 @@
+{
+  "schema": 1,
+  "policy": "wotlk-hungarian-localization/2026-12-26",
+  "reviewed_messages": {
+    "CONTEXT_2E9A7284": {
+      "enUS": " | Context: ",
+      "huHU": " | Környezet: ",
+      "audit_id": "HU-012",
+      "category": "unrelated_content"
+    },
+    "PENALTIES_62FE62A4": {
+      "enUS": " | Penalties: ",
+      "huHU": " | Büntetések: ",
+      "audit_id": "HU-013",
+      "category": "unrelated_content"
+    },
+    "PENDING_A533ABF8": {
+      "enUS": " | Pending: ",
+      "huHU": " | Függőben: ",
+      "audit_id": "HU-014",
+      "category": "unrelated_content"
+    },
+    "PLAYERS_CF5CA418": {
+      "enUS": " | Players: ",
+      "huHU": " | Játékosok: ",
+      "audit_id": "HU-015",
+      "category": "unrelated_content"
+    },
+    "MRF_START_HALION_MIMIRON_JARAXXUS_CHAMPIONS_EMALON_G_E53B0026": {
+      "enUS": "/mrf start Halion|Mimiron|Jaraxxus|Champions|Emalon|GeneralVezax|Kel'Thuzad|Anub'arak_Coliseum",
+      "huHU": "/mrf start Halion|Mimiron|Jaraxxus|Champions|Emalon|GeneralVezax|Kel'Thuzad|Anub'arak_Coliseum",
+      "audit_id": "HU-016",
+      "category": "unrelated_content",
+      "verbatim_tokens": [
+        "/mrf start Halion|Mimiron|Jaraxxus|Champions|Emalon|GeneralVezax|Kel'Thuzad|Anub'arak_Coliseum"
+      ]
+    },
+    "CANCEL_19766ED6": {
+      "enUS": "Cancel",
+      "huHU": "Mégse",
+      "audit_id": "HU-217",
+      "category": "meaning_or_operation"
+    },
+    "CLEAR_APPROVED_PENALTIES_AND_RECORD_NO_PENALTY_DECIS_846F02A6": {
+      "enUS": "Clear approved penalties and record No penalty decisions for involved players.",
+      "huHU": "Jóváhagyott büntetések törlése és Nincs büntetés döntés rögzítése az érintett játékosoknak.",
+      "audit_id": "HU-218",
+      "category": "meaning_or_operation"
+    },
+    "CLEAR_SELECTED_MECHANIC_ASSIGNMENTS_3210EB5E": {
+      "enUS": "Clear selected mechanic assignments",
+      "huHU": "Kijelölt bossmechanika-kiosztások törlése",
+      "audit_id": "HU-219",
+      "category": "meaning_or_operation"
+    },
+    "CLOSE_THIS_ENCOUNTER_AND_RECORD_NO_PENALTY_DECISIONS_771A8234": {
+      "enUS": "Close this encounter and record No penalty decisions for involved players. No reason is required.",
+      "huHU": "Encounter lezárása és Nincs büntetés döntés az érintett játékosoknak. Indok nem szükséges.",
+      "audit_id": "HU-220",
+      "category": "meaning_or_operation"
+    },
+    "DKP_DEDUCTION_UNAVAILABLE_GUILDDKP_PENALTY_ADAPTER_I_00CC343F": {
+      "enUS": "DKP deduction unavailable: GuildDKP penalty adapter is missing. Caps apply per encounter.",
+      "huHU": "DKP-levonás nem elérhető: hiányzik a GuildDKP-büntetésadapter. A korlátok encounterenként érvényesek.",
+      "audit_id": "HU-221",
+      "category": "meaning_or_operation"
+    },
+    "DRAG_TO_MOVE_THE_MINIMAP_ICON_B4821140": {
+      "enUS": "Drag to move the minimap icon.",
+      "huHU": "Húzással mozgatható a minimapikon.",
+      "audit_id": "HU-222",
+      "category": "meaning_or_operation"
+    },
+    "EVIDENCE_BASED_REVIEW_DKP_PENALTIES_ARE_PREVIEWS_ONL_5D6DC0DD": {
+      "enUS": "Evidence-based review. DKP penalties are previews only; no DKP has been deducted.",
+      "huHU": "Bizonyítékon alapuló áttekintés. A DKP-büntetések csak előnézetek; DKP-levonás nem történt.",
+      "audit_id": "HU-223",
+      "category": "meaning_or_operation"
+    },
+    "FIND_MECHANIC_PLAYER_B1CD0E4B": {
+      "enUS": "Find mechanic / player",
+      "huHU": "Bossmechanika / játékos keresése",
+      "audit_id": "HU-224",
+      "category": "meaning_or_operation"
+    },
+    "FIND_MECHANIC_OR_PLAYER_C5C63A45": {
+      "enUS": "Find mechanic or player",
+      "huHU": "Bossmechanika vagy játékos keresése",
+      "audit_id": "HU-225",
+      "category": "meaning_or_operation"
+    },
+    "FINISH_REVIEW_83E0427D": {
+      "enUS": "Finish review",
+      "huHU": "Áttekintés befejezése",
+      "audit_id": "HU-226",
+      "category": "meaning_or_operation"
+    },
+    "GUILDDKP_PENALTY_ADAPTER_IS_UNAVAILABLE_NO_DKP_DEDUC_806BC0E5": {
+      "enUS": "GuildDKP penalty adapter is unavailable. No DKP deducted.",
+      "huHU": "A GuildDKP-büntetésadapter nem elérhető. DKP-levonás nem történt.",
+      "audit_id": "HU-227",
+      "category": "meaning_or_operation"
+    },
+    "LOAD_DEMO_DATA_OUTSIDE_AN_ACTIVE_ENCOUNTER_AND_COMBA_A84162D2": {
+      "enUS": "Load demo data outside an active encounter and combat.",
+      "huHU": "Demóadat betöltése aktív encounteren és harcon kívül.",
+      "audit_id": "HU-228",
+      "category": "meaning_or_operation"
+    },
+    "LOCAL_PRODUCERS_REGISTERED_IN_THIS_SESSION_RULE_AMOU_937CBC39": {
+      "enUS": "Local producers registered in this session. Rule amounts and monitoring are under Rules > External addons. A producer report never approves a penalty.",
+      "huHU": "Helyi adatforrások ebben a munkamenetben. A szabályösszegek és figyelés a Szabályok > Külső addonok alatt állíthatók. Az adatforrás jelentése nem jóváhagyás.",
+      "audit_id": "HU-229",
+      "category": "meaning_or_operation"
+    },
+    "MECHANIC_57D04C69": {
+      "enUS": "Mechanic",
+      "huHU": "Bossmechanika",
+      "audit_id": "HU-230",
+      "category": "meaning_or_operation"
+    },
+    "MECHANIC_ROLES_CADB3724": {
+      "enUS": "Mechanic roles",
+      "huHU": "Bossmechanika szerepei",
+      "audit_id": "HU-231",
+      "category": "meaning_or_operation"
+    },
+    "NATIVE_ELVUI_PROFILE_FONT_AND_TEMPLATES_GOLD_SECTION_EB395244": {
+      "enUS": "Native ElvUI profile font and templates. Gold sections, blue selection and active text input. Existing window size and position are retained; fonts are not scaled down.",
+      "huHU": "Natív ElvUI profilfont és sablonok. A méret és pozíció megmarad; a betűméretet nem csökkenti.",
+      "audit_id": "HU-232",
+      "category": "meaning_or_operation"
+    },
+    "NO_BANKING_ADAPTER_IN_THIS_BETA_MINOR_10_MEDIUM_25_M_3F8821D1": {
+      "enUS": "No banking adapter in this beta. Minor: 10; Medium: 25; Major: 50; Wipe-causing: 100. Selecting severity fills the amount; type any whole-number override from 0 to 100. A wipe does not automatically establish who caused it.",
+      "huHU": "Ebben a bétában nincs könyvelési adapter. Enyhe: 10; közepes: 25; súlyos: 50; wipe-ot okozó: 100. A súlyosság kiválasztása kitölti az összeget; 0 és 100 közötti egész számmal felülírhatod. A wipe önmagában nem állapítja meg, ki okozta.",
+      "audit_id": "HU-233",
+      "category": "meaning_or_operation"
+    },
+    "NO_PENALTIES_CLOSE_ENCOUNTER_F0C7D4A7": {
+      "enUS": "No penalties - close encounter",
+      "huHU": "Büntetés nélkül — encounter lezárása",
+      "audit_id": "HU-234",
+      "category": "meaning_or_operation"
+    },
+    "NO_PENALTIES_CLOSE_INCIDENT_2D29C75F": {
+      "enUS": "No penalties - close incident",
+      "huHU": "Büntetés nélkül — incidens lezárása",
+      "audit_id": "HU-235",
+      "category": "meaning_or_operation"
+    },
+    "OWN_32_PX_ROUND_ARTWORK_AN_ACTIVE_BUTTON_DOCK_OWNS_I_374BF2BE": {
+      "enUS": "Own 32 px round artwork. An active button dock owns its position; existing minimap position is retained.",
+      "huHU": "Saját 32 px-es kerek ikon. Aktív gombdokkoló esetén az kezeli a pozíciót; a korábbi minimappozíció megmarad.",
+      "audit_id": "HU-236",
+      "category": "meaning_or_operation"
+    },
+    "POSITION_OWNED_BY_THE_BUTTON_DOCK_410500B1": {
+      "enUS": "Position owned by the button dock.",
+      "huHU": "A pozíciót a gombdokkoló kezeli.",
+      "audit_id": "HU-237",
+      "category": "meaning_or_operation"
+    },
+    "PROCESS_RESULTS_67B73ED7": {
+      "enUS": "Process results",
+      "huHU": "Eredmények feldolgozása",
+      "audit_id": "HU-238",
+      "category": "meaning_or_operation"
+    },
+    "REASON_REQUIRED_FOR_PENALTY_ONLY_4D1C520C": {
+      "enUS": "Reason (required for penalty only)",
+      "huHU": "Indok (csak büntetéshez kötelező)",
+      "audit_id": "HU-239",
+      "category": "meaning_or_operation"
+    },
+    "REASON_REQUIRED_TO_CLEAR_PENALTIES_5AF62F61": {
+      "enUS": "Reason (required to clear penalties)",
+      "huHU": "Indok (büntetések törléséhez kötelező)",
+      "audit_id": "HU-240",
+      "category": "meaning_or_operation"
+    },
+    "SEARCH_RULES_0CFD5DDD": {
+      "enUS": "Search rules",
+      "huHU": "Szabályok keresése",
+      "audit_id": "HU-241",
+      "category": "meaning_or_operation"
+    },
+    "SEARCH_THIS_BOSS_5141BF77": {
+      "enUS": "Search this boss",
+      "huHU": "Keresés ennél a Bossnál",
+      "audit_id": "HU-242",
+      "category": "meaning_or_operation"
+    },
+    "SELECT_RETAINED_ENCOUNTERS_TO_REVIEW_TOGETHER_KILLS_9719FA2D": {
+      "enUS": "Select retained encounters to review together. Kills and wipes are both available.",
+      "huHU": "Válaszd ki az együtt áttekintendő encountereket. Kill és wipe is elérhető.",
+      "audit_id": "HU-243",
+      "category": "meaning_or_operation"
+    },
+    "SELECT_THE_CHARACTERS_ASSIGNED_TO_THIS_MECHANIC_INCL_B32D7913": {
+      "enUS": "Select the characters assigned to this mechanic, including co-tanks or a non-tank Big Bang soaker. This is specific to the selected mechanic and expected NPC source, not a general tank exemption. No inspect requests are made. Clear assignments when the strategy changes.",
+      "huHU": "Válaszd ki az ehhez a bossmechanikához rendelt karaktereket, a co-tankokat és a nem Tank Big Bang soakert is. A kiosztás az adott mechanikára és a várt NPC-forrásra vonatkozik; nem általános Tank-mentesség. Inspect-lekérést nem indít. Stratégiamódosításkor töröld a korábbi kiosztást.",
+      "audit_id": "HU-244",
+      "category": "meaning_or_operation"
+    },
+    "SHOW_MINIMAP_BUTTON_9F2D9805": {
+      "enUS": "Show minimap button",
+      "huHU": "Minimapgomb megjelenítése",
+      "audit_id": "HU-245",
+      "category": "meaning_or_operation"
+    },
+    "STORED_PULL_UNAVAILABLE_ORIGINAL_ARCHIVE_RETAINED_458DCD5E": {
+      "enUS": "Stored pull unavailable; original archive retained",
+      "huHU": "A tárolt pull nem elérhető; az eredeti archívum megmaradt",
+      "audit_id": "HU-246",
+      "category": "meaning_or_operation"
+    }
+  },
+  "excluded_source_literals": {},
+  "native_aliases": []
+}

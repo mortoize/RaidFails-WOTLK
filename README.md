@@ -1,4 +1,4 @@
-> Current development candidate: `0.10.8-RC3`: standalone embedded Wrath API1 helper and guarded CLEU/unit queries. Legacy operation remains complete; native raid/performance acceptance is pending. ElvUI presentation compatibility remains documented in [compatibility](COMPATIBILITY.md).
+> Current release candidate: `0.10.10-RC1`. Hungarian localization repaired and checked in Lua 5.1 and LuaJIT. Native rendering and live raid/server acceptance remain separate.
 
 <div align="center">
 
@@ -18,7 +18,7 @@
 
 **Review encounter incidents, mechanic context and reasoned decisions in one workspace.**
 
-[Download](https://github.com/mortoize/RaidFails-WOTLK/releases/download/v0.10.5-RC1/RaidFails-WOTLK-0.10.5-RC1.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/RaidFails-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
+[Download](https://github.com/mortoize/RaidFails-WOTLK/releases/download/v0.10.10-RC1/RaidFails-WOTLK-0.10.10-RC1.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/RaidFails-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
 
 [Features](#features) · [Quick start](#quick-start) · [Install](#install-and-update) · [Languages](#documentation-and-languages) · [Help](#help-and-support)
 
@@ -49,7 +49,7 @@ Original, unmodified native-client capture from an earlier development candidate
 **Original World of Warcraft 3.3.5a · build 12340 · Interface 30300 · Lua 5.1.**
 
 <!-- installer-download:start -->
-**Download the installable RC ZIP:** [RaidFails-WOTLK-0.10.4-RC1.zip](https://github.com/mortoize/RaidFails-WOTLK/releases/download/v0.10.5-RC1/RaidFails-WOTLK-0.10.5-RC1.zip)
+**Download the installable RC ZIP:** [RaidFails-WOTLK-0.10.4-RC1.zip](https://github.com/mortoize/RaidFails-WOTLK/releases/download/v0.10.10-RC1/RaidFails-WOTLK-0.10.10-RC1.zip)
 
 Latest published installer: **0.10.4-RC1** — RC prerelease. [Release notes and SHA256 checksums](https://github.com/mortoize/RaidFails-WOTLK/releases/tag/v0.10.4-RC1). Use the installer ZIP; GitHub's automatic source archive is for development.
 <!-- installer-download:end -->
