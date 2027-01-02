@@ -2,6 +2,24 @@
 -- Own optional API1 adapter. Combat-log reads are callback-local; aura reads
 -- are explicit incident-demand queries, never a background raid subscription.
 local M=MortoizesRaidFails
+-- Optional Lua Lab v1. Only constant keys and aggregate counts cross this boundary.
+function M.LabMeter()
+    local m=rawget(_G,"MortoizeLabMeter")
+    if type(m)=="table" and rawget(m,"version")==1 and type(rawget(m,"Count"))=="function" then return m end
+end
+function M.LabCount(m,key,n)
+    pcall(rawget(m,"Count"),m,"RF",key,n or 1)
+end
+function M.LabStart(m,key)
+    local start=rawget(m,"Start")
+    if type(start)=="function" and type(rawget(m,"Finish"))=="function" then
+        local ok,t=pcall(start,m,"RF",key)
+        if ok then return t end
+    end
+end
+function M.LabFinish(m,key,t)
+    if t~=nil then pcall(rawget(m,"Finish"),m,"RF",key,t) end
+end
 local MAJOR='LibMortoizeWrathAPI-1.0'
 local function capture(...) return {n=select('#',...),...} end
 local function shared()
@@ -15,22 +33,33 @@ local function shared()
     end
 end
 function M:GetCombatLogEventInfo(...)
+    local m=M.LabMeter()
     local count=select('#',...)
     -- A latest-event getter alone cannot establish this callback's identity.
     if count<8 then return end
     local lib,getter,capability=shared()
     if lib then
-        if type(capability)~='function' then return ... end
+        if type(capability)~='function' then if m then M.LabCount(m,'cleuFallback') end;return ... end
         local ok,status,provider=pcall(capability,lib,'combatlog')
         -- No result pack on the healthy no-native path. Presence is re-read on
         -- every callback so late native installation/removal remains observable.
-        if not ok or status~='available' or provider~='native' then return ... end
+        if not ok or status~='available' or provider~='native' then
+            if m then M.LabCount(m,ok and 'cleuLegacy' or 'cleuError') end
+            return ...
+        end
+        if m then M.LabCount(m,'cleuGetter') end
         local result=capture(pcall(getter,lib,...))
         if result[1] and result.n==count+1 then
-            for n=1,count do if not rawequal(result[n+1],(select(n,...))) then return ... end end
+            for n=1,count do if not rawequal(result[n+1],(select(n,...))) then
+                if m then M.LabCount(m,'cleuFallback') end
+                return ...
+            end end
+            if m then M.LabCount(m,'cleuMatch') end
             return unpack(result,2,result.n)
         end
+        if m and not result[1] then M.LabCount(m,'cleuError') end
     end
+    if m then M.LabCount(m,'cleuFallback') end
     return ...
 end
 
@@ -84,9 +113,10 @@ local function readLegacyAura(unit,index)
     local name,_,_,_,_,_,expires,_,_,_,spell=UnitBuff(unit,index)
     return name,expires,spell
 end
-local function scanLegacyDefensives(unit,whitelist)
+local function scanLegacyDefensives(unit,whitelist,m)
     local result={}
     for index=1,40 do
+        if m then M.LabCount(m,'defRows') end
         local name,expires,spell=readLegacyAura(unit,index)
         if not name then break end
         if whitelist[spell] then result[#result+1]={spellId=spell,name=name,expires=expires};if #result>=8 then break end end
@@ -98,14 +128,18 @@ function M:ReadDefensiveBuffs(unit,whitelist,current)
     -- Full incident host measurements show extra work for the native table path
     -- at equal read counts. Keep it a session pilot pending native qualification.
     local result
+    local m=M.LabMeter()
     if self.wrathNativeDefensives then
+      if m then M.LabCount(m,'defNative') end
       result={}
       for index=1,40 do
         if not current() then return end
+        if m then M.LabCount(m,'defRows') end
         local status,name,expires,spell=readNativeAura(unit,index)
         if not current() then return end
         if status=='end' then return result end
         if status~='ok' then
+            if m then M.LabCount(m,'defRestart') end
             result=nil;break -- restart the entire original scan; no mixed list
         end
         if whitelist[spell] then result[#result+1]={spellId=spell,name=name,expires=expires};if #result>=8 then return result end end
@@ -114,7 +148,8 @@ function M:ReadDefensiveBuffs(unit,whitelist,current)
     end
     if type(UnitBuff)~='function' then return end
     if not current() then return end
-    local ok;ok,result=pcall(scanLegacyDefensives,unit,whitelist)
+    if m then M.LabCount(m,'defLegacy') end
+    local ok;ok,result=pcall(scanLegacyDefensives,unit,whitelist,m)
     if not ok or not current() then return end
     return result
 end

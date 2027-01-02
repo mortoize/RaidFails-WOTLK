@@ -1,3 +1,9 @@
+## 0.10.11-RC1 optional diagnostics
+
+Run `python -X utf8 -B Development/test_wrath_backlog.py` from source and again with `MRF_WRATH_HELPER_ARCHIVE` set to the installer. Both Lua VMs run. The Lua Lab version 1 meter receives only fixed counters and sampled durations. cleuGetter counts calls to the helper. cleuMatch confirms the adapter output against the callback, including any internal helper fallback. The meter cannot distinguish a fallback inside the unchanged helper. Baseline, candidate and verify retain the same decisions for this addon. Measurement overhead is included. No live performance claim.
+
+The assignment and expected-tank branches both return immediately. A controlled real damage rule yields one read. A forced duplicate and nested callback validate repetition boundaries. defRepeat counts repeated requests on the same GUID, unit, encounter, live state and epoch within one callback. A repeat does not prove equal evidence. defRows includes the end probe. The meter never stores a result for a later event or writes to the incident. Do not infer a missing defense from defUnknown.
+
 # Testing
 
 ## 0.10.9-RC1: remaining Wrath capabilities and bounded aura pilot

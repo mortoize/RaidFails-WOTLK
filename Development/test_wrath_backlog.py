@@ -227,4 +227,59 @@ TankPull();Damage();assert(calls==0 and M.db.current.incidents[1].review=='PENDI
      l=client(engine);l.execute(changed);l.execute(HOST)
      with self.assertRaises(Exception):l.execute(probe)
 
+ def test_lab_counts_real_incident_positives_empty_invalid_and_repeat_isolation(self):
+  self.run_lua('''
+local m={version=1,mode='baseline',counts={},starts={},finishes={}}
+function m:Count(owner,k,n)
+ assert(owner=='RF' and k:match('^[A-Za-z0-9_]+$') and #k<=24 and type(n)=='number')
+ self.counts[k]=(self.counts[k] or 0)+n
+end
+function m:Start(owner,k)
+ assert(owner=='RF');self.starts[k]=(self.starts[k] or 0)+1;return 0
+end
+function m:Finish(owner,k,t)
+ assert(owner=='RF' and t==0);self.finishes[k]=(self.finishes[k] or 0)+1
+end
+MortoizeLabMeter=m
+local c=m.counts
+
+TankPull();Buffs.P1={{'Aura48707',nil,nil,nil,nil,nil,110,nil,nil,nil,48707}}
+M:SetNativeDefensiveAurasEnabled(false)
+Damage()
+assert(c.cleu==1 and c.defRequest==1 and c.defLegacy==1 and c.defPositive==1 and c.defMatches==1 and c.defRows==2)
+assert(not c.defRepeat and m.finishes.cleu==1 and m.finishes.defense==1)
+local baseline=Canon(M.db.current);local report=M:Export(M.db.current,true)
+for _,mode in ipairs({'candidate','verify'})do
+ m.mode=mode;TankPull();Damage()
+ assert(Canon(M.db.current)==baseline and M:Export(M.db.current,true)==report)
+end
+assert(c.defRequest==3 and not c.defRepeat)
+local observe=M.Observe
+local nested=false
+M.Observe=function(self,e)
+ self:MechanicDefensives('P1')
+ if not nested then nested=true;Damage();nested=false end
+ self:MechanicDefensives('P1')
+end
+Damage()
+assert(c.defRepeat==2 and c.defRequest==7 and c.cleu==5)
+M.Observe=observe
+TankPull();Buffs.P1={};Damage()
+assert(c.defEmpty==1 and c.defRepeat==2)
+assert(#M.db.current.incidents[1].mechanicPlayers.P1.defensives==0)
+M:SetNativeDefensiveAurasEnabled(true);InstallAura('partial');AuraRows={Aura(48707)}
+TankPull();Damage()
+assert(c.defNative==1 and c.defRestart==1 and c.defEmpty==2)
+GUID.raid1='P2';M:InvalidateMechanicUnits()
+assert(not M:MechanicDefensives('P1') and c.defUnknown==1 and c.defInvalid==1)
+M.frame.scripts.OnEvent(M.frame,'COMBAT_LOG_EVENT_UNFILTERED')
+assert(c.cleuShort==1)
+local total=c.cleu
+for _,bad in ipairs({true,{},{version=1},{version=2,Count=m.Count},{version=1,Count=error,Start=error,Finish=error}}) do
+ MortoizeLabMeter=bad;TankPull();Damage();assert(#M.db.current.incidents==1)
+end
+MortoizeLabMeter=nil;TankPull();Damage()
+assert(c.cleu==total and #M.db.current.incidents==1)
+''')
+
 if __name__=='__main__':unittest.main()

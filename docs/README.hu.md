@@ -1,15 +1,17 @@
 # RaidFails-WOTLK
 
-> A 0.10.10 stabil verzió dokumentációja.
+> A 0.10.11-RC1 tesztverzió dokumentációja.
+
+A Lua Lab külön méri a harci napló feldolgozását és az egy eseményen belüli ismételt védelmi lekérdezéseket. A hiányzó adat, az üres lista és a tényleges védelem külön számlálót kap. A mérés csak külön indítás után aktív. A döntések és az alapbeállítások változatlanok.
 
 Raid-run history, encounter observations and reviewable incident evidence.
 
-Original WoW 3.3.5a / build 12340 / Interface 30300 / Lua 5.1. Verzió: 0.10.10.
+Original WoW 3.3.5a / build 12340 / Interface 30300 / Lua 5.1. Verzió: 0.10.11-RC1.
 
 <!-- installer-download:start -->
-**Telepíthető stabil ZIP** [RaidFails-WOTLK-0.10.10.zip](https://github.com/mortoize/RaidFails-WOTLK/releases/download/v0.10.10/RaidFails-WOTLK-0.10.10.zip)
+**Telepíthető RC ZIP** [RaidFails-WOTLK-0.10.11-RC1.zip](https://github.com/mortoize/RaidFails-WOTLK/releases/download/v0.10.11-RC1/RaidFails-WOTLK-0.10.11-RC1.zip)
 
-[Kiadási leírás és SHA256-ellenőrzőösszeg](https://github.com/mortoize/RaidFails-WOTLK/releases/tag/v0.10.10)
+[Kiadási leírás és SHA256-ellenőrzőösszeg](https://github.com/mortoize/RaidFails-WOTLK/releases/tag/v0.10.11-RC1)
 <!-- installer-download:end -->
 
 

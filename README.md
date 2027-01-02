@@ -1,4 +1,4 @@
-> Stable release 0.10.10.
+> Release candidate 0.10.11-RC1. Opt-in Lua Lab measurements for defensive evidence, repeated requests and combat log callbacks. No new cache or native pilot activation. Legacy behavior is preserved.
 
 <div align="center">
 
@@ -18,7 +18,7 @@
 
 **Review encounter incidents, mechanic context and reasoned decisions in one workspace.**
 
-[Download](https://github.com/mortoize/RaidFails-WOTLK/releases/download/v0.10.10/RaidFails-WOTLK-0.10.10.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/RaidFails-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
+[Download](https://github.com/mortoize/RaidFails-WOTLK/releases/download/v0.10.11-RC1/RaidFails-WOTLK-0.10.11-RC1.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/RaidFails-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
 
 [Features](#features) · [Quick start](#quick-start) · [Install](#install-and-update) · [Languages](#documentation-and-languages) · [Help](#help-and-support)
 
@@ -49,9 +49,9 @@ Original, unmodified native-client capture from an earlier development candidate
 **Original World of Warcraft 3.3.5a · build 12340 · Interface 30300 · Lua 5.1.**
 
 <!-- installer-download:start -->
-**Stable installer** [RaidFails-WOTLK-0.10.10.zip](https://github.com/mortoize/RaidFails-WOTLK/releases/download/v0.10.10/RaidFails-WOTLK-0.10.10.zip)
+**RC installer** [RaidFails-WOTLK-0.10.11-RC1.zip](https://github.com/mortoize/RaidFails-WOTLK/releases/download/v0.10.11-RC1/RaidFails-WOTLK-0.10.11-RC1.zip)
 
-[Release notes and SHA256 checksums](https://github.com/mortoize/RaidFails-WOTLK/releases/tag/v0.10.10)
+[Release notes and SHA256 checksums](https://github.com/mortoize/RaidFails-WOTLK/releases/tag/v0.10.11-RC1)
 <!-- installer-download:end -->
 
 Close WoW completely, extract every addon folder from the ZIP directly into `Interface/AddOns`, enable the addon and its dependencies, then restart the entire client. Keep your own WTF/SavedVariables when updating.

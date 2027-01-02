@@ -1,3 +1,7 @@
+## 0.10.11-RC1 — 2027-01-02
+
+- Opt-in Lua Lab measurements for defensive evidence, repeated requests and combat log callbacks. No new cache or native pilot activation. Legacy behavior is preserved.
+
 ## 0.10.10 — 2027-01-02
 
 - Stable release based on 0.10.10-RC1. Includes the tested addon behavior with updated version metadata and installation links.

@@ -83,12 +83,30 @@ function M:ReadMechanicTank(sourceGUID,tankNPC,at)
     return found,observed
 end
 local defensives={[48707]=true,[48792]=true,[498]=true,[642]=true,[871]=true,[2565]=true,[12975]=true,[61336]=true,[22812]=true,[47585]=true,[19263]=true,[33206]=true,[47788]=true,[6940]=true}
-function M:MechanicDefensives(guid)
+-- Diagnostics live only inside the current callback, including on reentry.
+local diagnostic
+local function readDefenses(self,guid,m)
     local p,live,epoch=mechanicContext(self)
-    local unit=self:MechanicUnit(guid);if not unit or not mechanicFresh(self,p,live,epoch,unit,guid) then return end
+    local unit=self:MechanicUnit(guid)
+    if m and unit then M.LabCount(m,"defCheck") end
+    if not unit or not mechanicFresh(self,p,live,epoch,unit,guid) then
+        if m then M.LabCount(m,"defInvalid") end
+        return
+    end
+    if m and diagnostic and diagnostic.meter==m and diagnostic.pull==p and diagnostic.epoch==epoch then
+        local previous=diagnostic[guid]
+        if previous and previous.unit==unit and previous.live==live then M.LabCount(m,"defRepeat") end
+        diagnostic[guid]={unit=unit,live=live}
+    end
     if self.ReadDefensiveBuffs then
-        local result=self:ReadDefensiveBuffs(unit,defensives,function()return mechanicFresh(self,p,live,epoch,unit,guid)end)
+        local result=self:ReadDefensiveBuffs(unit,defensives,function()
+            local fresh=mechanicFresh(self,p,live,epoch,unit,guid)
+            if m then M.LabCount(m,"defCheck");if not fresh then M.LabCount(m,"defInvalid") end end
+            return fresh
+        end)
+        if m then M.LabCount(m,"defCheck") end
         if mechanicFresh(self,p,live,epoch,unit,guid) then return result end
+        if m then M.LabCount(m,"defInvalid") end
         return
     end
     if not UnitBuff then return end
@@ -99,6 +117,17 @@ function M:MechanicDefensives(guid)
     end
     if not mechanicFresh(self,p,live,epoch,unit,guid) then return end
     return result
+end
+function M:MechanicDefensives(guid)
+    local m=self.LabMeter and self.LabMeter()
+    if not m then return readDefenses(self,guid) end
+    local t=M.LabStart(m,"defense")
+    M.LabCount(m,"defRequest")
+    local result=readDefenses(self,guid,m)
+    M.LabCount(m,not result and "defUnknown" or #result>0 and "defPositive" or "defEmpty")
+    if result then M.LabCount(m,"defMatches",#result) end
+    M.LabFinish(m,"defense",t)
+    if result then return result end
 end
 function M:GroupAllDead()
     if not UnitGUID or not UnitIsConnected or not UnitIsDeadOrGhost then return false end
@@ -282,6 +311,10 @@ local function observeCombatLog(p,epoch,...)
     local e=M:Normalize(...)
     if M.db.current==p and M.mechanicQueryEpoch==epoch then M:Observe(e) end
 end
+local function dispatchCombatLog(p,epoch,...)
+    if M.GetCombatLogEventInfo then observeCombatLog(p,epoch,M:GetCombatLogEventInfo(...))
+    else observeCombatLog(p,epoch,...) end
+end
 frame:SetScript("OnEvent",function(_,event,...)
     if event=="PLAYER_ENTERING_WORLD" or event=="PLAYER_LEAVING_WORLD" or event=="ZONE_CHANGED_NEW_AREA" or event=="RAID_INSTANCE_WELCOME" then M:ResetMechanicContext()
     elseif event=="RAID_ROSTER_UPDATE" or groupEvents[event] then M:InvalidateMechanicUnits() end
@@ -299,11 +332,25 @@ frame:SetScript("OnEvent",function(_,event,...)
     elseif M.db and event=="PLAYER_LOGIN" then M:AttachMinimap();M:LoadRaidForZone()
     elseif M.db and (event=="PLAYER_ENTERING_WORLD" or event=="ZONE_CHANGED_NEW_AREA" or event=="RAID_INSTANCE_WELCOME") then M:ReconcileLocalWipe(clock());M:LoadRaidForZone()
     elseif M.db and (event=="PLAYER_DEAD" or event=="PLAYER_ALIVE" or event=="PLAYER_UNGHOST" or event=="UNIT_FLAGS") then M:ReconcileLocalWipe(clock())
-    elseif M.db and event=="COMBAT_LOG_EVENT_UNFILTERED" and M.db.current then
-        if select('#',...)<8 then return end
-        local p,epoch=M.db.current,M.mechanicQueryEpoch
-        if M.GetCombatLogEventInfo then observeCombatLog(p,epoch,M:GetCombatLogEventInfo(...))
-        else observeCombatLog(p,epoch,...) end
+    elseif event=="COMBAT_LOG_EVENT_UNFILTERED" then
+        local p,epoch=M.db and M.db.current,M.mechanicQueryEpoch
+        local m=M.LabMeter and M.LabMeter()
+        if not m then
+            if p and select('#',...)>=8 then dispatchCombatLog(p,epoch,...) end
+            return
+        end
+        local t=M.LabStart(m,"cleu")
+        M.LabCount(m,"cleu")
+        if not p then M.LabCount(m,"cleuInactive")
+        elseif select('#',...)<8 then M.LabCount(m,"cleuShort")
+        else
+            local parent=diagnostic
+            diagnostic={meter=m,pull=p,epoch=epoch}
+            local ok,err=pcall(dispatchCombatLog,p,epoch,...)
+            diagnostic=parent
+            if not ok then error(err,0) end
+        end
+        M.LabFinish(m,"cleu",t)
     elseif M.db and (event=="RAID_ROSTER_UPDATE" or groupEvents[event]) and M.db.current then
         if M.mechanicLive then M.mechanicLive.units=nil end
         for guid,name in pairs(M:Roster()) do M.db.current.roster[guid]=name end

@@ -1,8 +1,8 @@
 {
   "addon": "Mortoizes_RaidFails",
   "repository": "mortoize/RaidFails-WOTLK",
-  "version": "0.10.10",
-  "previous_version": "0.10.10-RC1",
+  "version": "0.10.11-RC1",
+  "previous_version": "0.10.10",
   "roots": [
     "Mortoizes_RaidFails",
     "Mortoizes_RaidFails_EyeOfEternity",
@@ -409,7 +409,7 @@
     }
   ],
   "dependency_addons": [],
-  "release_notes": "Stable release based on 0.10.10-RC1. Includes the tested addon behavior with updated version metadata and installation links.",
+  "release_notes": "Opt-in Lua Lab measurements for defensive evidence, repeated requests and combat log callbacks. No new cache or native pilot activation. Legacy behavior is preserved.",
   "previous_local_candidate": "0.10.0-RC2",
   "integration": {
     "required": true,
