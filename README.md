@@ -1,4 +1,4 @@
-> Current release candidate: `0.10.10-RC1`. Hungarian localization repaired and checked in Lua 5.1 and LuaJIT. Native rendering and live raid/server acceptance remain separate.
+> Stable release 0.10.10.
 
 <div align="center">
 
@@ -18,7 +18,7 @@
 
 **Review encounter incidents, mechanic context and reasoned decisions in one workspace.**
 
-[Download](https://github.com/mortoize/RaidFails-WOTLK/releases/download/v0.10.10-RC1/RaidFails-WOTLK-0.10.10-RC1.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/RaidFails-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
+[Download](https://github.com/mortoize/RaidFails-WOTLK/releases/download/v0.10.10/RaidFails-WOTLK-0.10.10.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/RaidFails-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
 
 [Features](#features) · [Quick start](#quick-start) · [Install](#install-and-update) · [Languages](#documentation-and-languages) · [Help](#help-and-support)
 
@@ -49,9 +49,9 @@ Original, unmodified native-client capture from an earlier development candidate
 **Original World of Warcraft 3.3.5a · build 12340 · Interface 30300 · Lua 5.1.**
 
 <!-- installer-download:start -->
-**Download the installable RC ZIP:** [RaidFails-WOTLK-0.10.4-RC1.zip](https://github.com/mortoize/RaidFails-WOTLK/releases/download/v0.10.10-RC1/RaidFails-WOTLK-0.10.10-RC1.zip)
+**Stable installer** [RaidFails-WOTLK-0.10.10.zip](https://github.com/mortoize/RaidFails-WOTLK/releases/download/v0.10.10/RaidFails-WOTLK-0.10.10.zip)
 
-Latest published installer: **0.10.4-RC1** — RC prerelease. [Release notes and SHA256 checksums](https://github.com/mortoize/RaidFails-WOTLK/releases/tag/v0.10.4-RC1). Use the installer ZIP; GitHub's automatic source archive is for development.
+[Release notes and SHA256 checksums](https://github.com/mortoize/RaidFails-WOTLK/releases/tag/v0.10.10)
 <!-- installer-download:end -->
 
 Close WoW completely, extract every addon folder from the ZIP directly into `Interface/AddOns`, enable the addon and its dependencies, then restart the entire client. Keep your own WTF/SavedVariables when updating.
